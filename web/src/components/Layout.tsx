@@ -15,12 +15,14 @@ export function Wordmark({ className = '' }: { className?: string }) {
   );
 }
 
-/** The existing S-mark. It is drawn for a light background, so it sits on a Paper tile. */
-function BrandMark({ size = 'h-7' }: { size?: string }) {
+/** The Super Semantics S-mark: a dark tile of its own, so it sits straight on the Ink header. */
+function BrandMark({ size = 'h-9 w-9' }: { size?: string }) {
   return (
-    <span className="bg-verba-paper rounded-md p-1 inline-flex items-center justify-center">
-      <img src={publicAsset('super-semantics-logo.png')} alt="" className={`${size} w-auto`} />
-    </span>
+    <img
+      src={publicAsset('super-semantics-logo.png')}
+      alt=""
+      className={`${size} rounded-md border border-verba-border shrink-0`}
+    />
   );
 }
 
@@ -81,7 +83,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             rel="noopener noreferrer"
             className="flex items-center gap-3 hover:text-white transition-colors"
           >
-            <BrandMark size="h-5" />
+            <BrandMark size="h-7 w-7" />
             <Wordmark className="text-sm text-white" />
           </a>
           <span className="font-mono" title="Free Scan app version and the x-verba scan engine it runs">

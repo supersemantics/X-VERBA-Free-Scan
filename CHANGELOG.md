@@ -39,7 +39,7 @@ Free Scan now follows supersemantics.org.
 - **Severity colours:** the site has no red or amber, so the finding and score-band colours are muted versions that sit with the palette.
 - **Type:** DM Sans for headings and body, with headings at weight 480 and −0.05em tracking. IBM Plex Mono for code, labels and metadata. Body copy at a 1.7 line height.
 - **Shapes:** square-cornered buttons (lime fill, ink text), 8px card corners, and small square badges instead of pills.
-- **Brand:** the Super Semantics mark and the "Super Semantics." wordmark (600/400, lime period) in the header and footer.
+- **Brand:** the new Super Semantics mark (grey and lime S on its own dark tile, no longer on a light chip) and the "Super Semantics." wordmark (600/400, lime period) in the header and footer. The mark is also the favicon and touch icon, replacing the Vite placeholder.
 - **Background and motion:**
   - The drifting gradient blobs and glow shadows are gone. In their place are a fine-line grid, one faint lime glow, and a soft cursor glow.
   - Motion is gentle and is switched off under `prefers-reduced-motion`.
