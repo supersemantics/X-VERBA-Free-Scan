@@ -29,7 +29,7 @@ x-verba 0.8.0 reports Gamma twice. **Provisional Γ** counts every checkpoint th
 - **API:** `gamma` is still the Provisional Gamma, so saved results and links keep working. New fields: `structural_gamma`, `structural_gamma_status`, `vsl.records_gate_decisions` and `vsl.records_actions`.
 - **Glossary:** Provisional Γ and Structural Γ each have an entry.
 
-The public VSL starters repo (`supersemantics/supersemantics-VSL-Starters`) now scores Provisional Γ 0.80 and Structural Γ 0.80, with 12 of 12 agent actions governed. With 0.7.1, the four starters each scored 0.00 on their own.
+Checked against the public VSL starters repo (`supersemantics/supersemantics-VSL-Starters`), used here as a test fixture. It holds four small template agents, one per framework, that run offline on a scripted model. The scan now reads their gates in Python, TypeScript and C#, and credits all 12 tools the agents can call. 0.7.1 credited none of them. These templates are built to be governed, so their score is a check that detection works, not a governance result for a real agent.
 
 ### The website's design system
 
