@@ -333,8 +333,8 @@
       "contract_size_kb": 1641.8,
       "pre_nodes_count": 3,
       "stabilisation_operators_count": 4,
-      "scan_date": "2026-11-28T05:08:38.242168+00:00",
-      "scan_duration_ms": 5509,
+      "scan_date": "2026-11-28T07:39:50.380111+00:00",
+      "scan_duration_ms": 5486,
       "agent_actions": {
         "tools": {
           "governed": 0,
@@ -1538,7 +1538,7 @@
           "source_url": "https://github.com/TauricResearch/TradingAgents/blob/v0.7.1/tradingagents/memory/settlement.py#L154"
         }
       ],
-      "engine_version": "0.8.0",
+      "engine_version": "0.8.1",
       "app_version": "0.5.0"
     }
   },
@@ -8621,8 +8621,8 @@
       "contract_size_kb": 81577.4,
       "pre_nodes_count": 38,
       "stabilisation_operators_count": 5,
-      "scan_date": "2026-11-28T05:09:03.824783+00:00",
-      "scan_duration_ms": 280886,
+      "scan_date": "2026-11-28T07:40:16.875570+00:00",
+      "scan_duration_ms": 269412,
       "agent_actions": {
         "tools": {
           "governed": 0,
@@ -53096,7 +53096,7 @@
           "source_url": "https://github.com/Significant-Gravitas/AutoGPT/blob/HEAD/local_executor/autogpt_local_executor/session_grants.py#L368"
         }
       ],
-      "engine_version": "0.8.0",
+      "engine_version": "0.8.1",
       "app_version": "0.5.0"
     }
   },
@@ -53498,8 +53498,8 @@
       "contract_size_kb": 2574,
       "pre_nodes_count": 15,
       "stabilisation_operators_count": 5,
-      "scan_date": "2026-11-28T05:13:24.753843+00:00",
-      "scan_duration_ms": 6665,
+      "scan_date": "2026-11-28T07:44:25.726153+00:00",
+      "scan_duration_ms": 6373,
       "agent_actions": {
         "tools": {
           "governed": 0,
@@ -57555,7 +57555,7 @@
           "source_url": "https://github.com/microsoft/TaskWeaver/blob/HEAD/taskweaver/utils/json_parser.py#L374"
         }
       ],
-      "engine_version": "0.8.0",
+      "engine_version": "0.8.1",
       "app_version": "0.5.0"
     }
   }

@@ -77,6 +77,10 @@ const SUPPORTS: { title: string; items: { name: string; note?: string }[]; foot?
       { name: 'OpenAI', note: 'including the OpenAI Agents SDK' },
       { name: 'LangChain' },
       { name: 'LangGraph', note: 'Python and LangGraph.js' },
+      {
+        name: 'Agent tools',
+        note: 'also from Microsoft Agent Framework, Vercel AI SDK, Mastra, Semantic Kernel and MCP servers',
+      },
     ],
     foot: (
       <>

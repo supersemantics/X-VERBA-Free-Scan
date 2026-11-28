@@ -2,9 +2,9 @@
 
 All notable changes to X-VERBA Free Scan. Versions follow [semantic versioning](https://semver.org/); the API and web packages share one version.
 
-## 0.5.0: x-verba 0.8.0, Provisional and Structural Gamma, the website's design
+## 0.5.0: x-verba 0.8.1, Provisional and Structural Gamma, the website's design
 
-**Engine:** x-verba 0.8.0 (pinned in the Dockerfile; was 0.7.1).
+**Engine:** x-verba 0.8.1 (pinned in the Dockerfile; was 0.7.1). 0.8.0 brought Provisional and Structural Gamma and every VSL package. 0.8.1 also counts the tools an agent's model can call in TypeScript and C#, governed or not: LangChain.js, OpenAI Agents SDK, Vercel AI SDK, Mastra and MCP servers, and in C# `AIFunctionFactory`, Semantic Kernel and MCP. Before, a scan of a TypeScript or .NET agent missed its ungated tools.
 
 ### How to, how it works and what it supports, up front
 
@@ -46,9 +46,9 @@ Free Scan now follows supersemantics.org.
 
 ### Featured scans
 
-Refreshed with 0.8.0 (scan IDs kept). TradingAgents released 1.0 on 2026-11-25 without LangChain or LangGraph, so its featured scan is now pinned to **v0.7.1**, the LangGraph version its card describes.
+Refreshed with 0.8.1 (scan IDs kept); 0.8.0 gave the same numbers, as none of the three has TypeScript or C# tools. TradingAgents released 1.0 on 2026-11-25 without LangChain or LangGraph, so its featured scan is now pinned to **v0.7.1**, the LangGraph version its card describes.
 
-| Repo | 0.7.1 | 0.8.0 |
+| Repo | 0.7.1 | 0.8.1 |
 |---|---|---|
 | TradingAgents (v0.7.1) | Γ 0.05 (4/77), 0/23 agent actions, 23 fixes | Provisional Γ 0.05 (4/77), 0/23, 23 fixes; Structural n/a |
 | TaskWeaver | Γ 0.18 (44/239), 0/18, 28 fixes | Provisional Γ 0.18 (44/239), 0/18, 28 fixes; Structural n/a |
