@@ -5,6 +5,25 @@ import { getHealth } from '../api/client';
 
 const publicAsset = (name: string) => `${import.meta.env.BASE_URL}${name}`;
 
+/** The website's wordmark: "Super" at 600, "Semantics" at 400, a lime period. */
+export function Wordmark({ className = '' }: { className?: string }) {
+  return (
+    <span className={`tracking-heading ${className}`}>
+      <span className="font-semibold">Super</span> <span className="font-normal">Semantics</span>
+      <span className="text-verba-accent">.</span>
+    </span>
+  );
+}
+
+/** The existing S-mark. It is drawn for a light background, so it sits on a Paper tile. */
+function BrandMark({ size = 'h-7' }: { size?: string }) {
+  return (
+    <span className="bg-verba-paper rounded-md p-1 inline-flex items-center justify-center">
+      <img src={publicAsset('super-semantics-logo.png')} alt="" className={`${size} w-auto`} />
+    </span>
+  );
+}
+
 export default function Layout({ children }: { children: ReactNode }) {
   // The engine version comes from the running server, so the footer always
   // names the engine that will actually scan, not the one we built against.
@@ -15,49 +34,36 @@ export default function Layout({ children }: { children: ReactNode }) {
       .catch(() => {});
   }, []);
 
+  const navLink = 'font-mono text-xs uppercase tracking-[0.08em] text-verba-muted hover:text-white transition-colors';
+
   return (
     <div className="relative z-10 min-h-screen flex flex-col">
       <AmbientBackground />
-      {/* bg-verba-bg (solid, not transparent): without it, the ambient
-          grid/blob texture behind the header showed straight through and
-          visually competed with the logo's fine linework — looked like the
-          background was "masking" part of the logo, even though nothing
-          was actually clipped (confirmed via computed layout: logo sits
-          fully inside the header box with ~8-9px clearance before the
-          border). A solid backing here fixes that without touching the
-          ambient system itself. */}
-      <header className="bg-verba-bg border-b border-verba-border px-6 py-2 print:hidden">
-        <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-3 group">
-            {/* Sep 2026 rebrand lockup, split into two assets: the S-mark
-                icon is genuinely black-filled (two-tone, light-background
-                design, matching the standalone Super Semantics mark) and
-                was disappearing into the dark header. It gets the same
-                light chip treatment as the footer's S-mark. The wordmark
-                portion (white "VERBA" + green "X", zero black) stays
-                directly on the dark header, where it already has full
-                contrast. */}
-            <div className="bg-white rounded-lg p-1 flex items-center justify-center opacity-95 group-hover:opacity-100 transition-opacity">
-              <img src={publicAsset('x-verba-icon.png')} alt="" className="h-9 w-auto" />
-            </div>
-            <img
-              src={publicAsset('x-verba-wordmark.png')}
-              alt="X-VERBA — powered by Super Semantics"
-              className="h-14 w-auto opacity-95 group-hover:opacity-100 transition-opacity"
-            />
+      <header className="bg-verba-bg/90 backdrop-blur border-b border-verba-border px-4 sm:px-6 py-3 print:hidden sticky top-0 z-40">
+        <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
+          <Link to="/" className="flex items-center gap-3 group min-w-0" aria-label="X-VERBA Free Scan, home">
+            <BrandMark />
+            <Wordmark className="text-base text-white hidden sm:inline" />
+            <span className="hidden sm:inline h-4 w-px bg-verba-border" aria-hidden="true" />
+            <span className="font-mono text-xs uppercase tracking-[0.08em] whitespace-nowrap text-verba-olive group-hover:text-white transition-colors">
+              X-VERBA <span className="hidden min-[400px]:inline">Free Scan</span>
+            </span>
           </Link>
-          <nav className="flex items-center gap-4">
-            <Link to="/" className="text-sm text-verba-muted hover:text-white transition-colors">
-              Home
+          <nav className="flex items-center gap-3 sm:gap-5 shrink-0">
+            <Link to="/#how-it-works" className={`${navLink} hidden md:inline`}>
+              How it works
             </Link>
-            <Link to="/docs" className="text-sm text-verba-muted hover:text-white transition-colors">
+            <Link to="/#supports" className={`${navLink} hidden md:inline`}>
+              Supports
+            </Link>
+            <Link to="/docs" className={navLink}>
               Docs
             </Link>
             <a
               href="https://github.com/supersemantics/X-VERBA-Free-Scan"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-verba-muted hover:text-white transition-colors"
+              className={navLink}
             >
               GitHub
             </a>
@@ -65,29 +71,20 @@ export default function Layout({ children }: { children: ReactNode }) {
         </div>
       </header>
       <main className="flex-1">
-        <div className="max-w-5xl mx-auto px-6 py-8">
-          {children}
-        </div>
+        <div className="max-w-6xl mx-auto px-6 py-10">{children}</div>
       </main>
-      <footer className="border-t border-verba-border px-6 py-4 print:hidden">
-        <div className="max-w-5xl mx-auto flex items-center justify-between text-xs text-verba-muted">
+      <footer className="border-t border-verba-border px-6 py-6 print:hidden">
+        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs text-verba-muted">
           <a
             href="https://www.supersemantics.org/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 hover:text-white transition-colors"
+            className="flex items-center gap-3 hover:text-white transition-colors"
           >
-            {/* The standalone S-mark is black/light-gray — designed for a
-                light background (matches the live marketing site), not
-                this dark footer directly. A small light chip gives it its
-                own correct backdrop instead of inverting the true brand
-                colors. */}
-            <div className="bg-white rounded-lg p-1.5 flex items-center justify-center">
-              <img src={publicAsset('super-semantics-logo.png')} alt="Super Semantics" className="h-6 w-auto" />
-            </div>
-            <span>supersemantics.org</span>
+            <BrandMark size="h-5" />
+            <Wordmark className="text-sm text-white" />
           </a>
-          <span title="Free Scan app version and the x-verba scan engine it runs">
+          <span className="font-mono" title="Free Scan app version and the x-verba scan engine it runs">
             Free Scan v{__APP_VERSION__}
             {engine && <> &middot; x-verba {engine}</>}
           </span>

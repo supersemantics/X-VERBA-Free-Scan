@@ -85,10 +85,10 @@ function InnerTerm({ id, children, variant = 'interactive' }: { id: string; chil
               ref={refs.setFloating}
               style={floatingStyles}
               {...getFloatingProps()}
-              className="z-50 w-80 max-w-[90vw] bg-verba-surface border border-verba-border rounded-xl shadow-2xl p-4 text-left"
+              className="z-50 w-80 max-w-[90vw] bg-verba-surface border border-verba-border rounded-lg p-4 text-left"
             >
               <div className="flex items-start justify-between gap-2 mb-2">
-                <h4 className="text-sm font-semibold text-white leading-snug">{entry.term}</h4>
+                <h4 className="text-sm font-medium text-white leading-snug">{entry.term}</h4>
                 {entry.tier && (
                   <span className={`shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded border ${TIER_COLORS[entry.tier]}`}>
                     Tier {entry.tier}

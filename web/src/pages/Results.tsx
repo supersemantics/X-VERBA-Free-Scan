@@ -88,7 +88,7 @@ export default function Results() {
     }
     return (
       <div className="text-center py-20 max-w-md mx-auto">
-        <p className="text-white font-semibold mb-2">
+        <p className="text-white font-medium mb-2">
           {loadState === 'error' ? 'Couldn’t reach Free Scan to load this report.' : 'This report is no longer available.'}
         </p>
         <p className="text-sm text-verba-muted">
@@ -114,7 +114,7 @@ export default function Results() {
           <span>/</span>
           <span className="text-white">{result.repo_name}</span>
         </div>
-        <h1 className="font-display text-2xl font-bold text-white tracking-tight">X-VERBA Governance Report</h1>
+        <h1 className="font-display text-2xl text-white">X-VERBA Governance Report</h1>
         {(result.branch || result.subdir) && (
           <p className="text-xs text-verba-muted mt-1 flex flex-wrap gap-x-3 gap-y-1">
             {result.branch && (
@@ -153,7 +153,7 @@ export default function Results() {
           >
             {label}
             {key === 'findings' && result.ungoverned_nodes.length > 0 && (
-              <span className="ml-2 text-xs bg-verba-red/20 text-verba-red px-1.5 py-0.5 rounded-full">
+              <span className="ml-2 text-xs bg-verba-red/20 text-verba-red px-1.5 py-0.5 rounded-sm">
                 {result.ungoverned_nodes.length}
               </span>
             )}
@@ -199,13 +199,13 @@ function AgentActionsCard({
   return (
     <div
       onMouseMove={spotlight.onMouseMove}
-      className={`bg-verba-surface border border-verba-border rounded-xl p-5 ${spotlight.className}`}
+      className={`bg-verba-surface border border-verba-border rounded-lg p-5 ${spotlight.className}`}
     >
       <h3 className="text-sm font-medium text-white mb-3">Agent Actions Governed</h3>
       <button
         type="button"
         onClick={() => showItem(null)}
-        className={`text-3xl font-bold hover:underline ${allGoverned ? 'text-verba-green' : total.governed === 0 ? 'text-verba-red' : 'text-verba-amber'}`}
+        className={`text-3xl font-medium hover:underline ${allGoverned ? 'text-verba-green' : total.governed === 0 ? 'text-verba-red' : 'text-verba-amber'}`}
         title="Show every agent action in the breakdown"
       >
         {total.governed} / {total.total}
@@ -258,6 +258,12 @@ const CONSEQUENCE_LABELS: Record<string, string> = {
 };
 
 const GOVERNED_BAR = 0.7;
+/** The one checkpoint type Structural Gamma counts (x-verba 0.8.0). */
+const STRUCTURAL_CHECKPOINT = 'vsl_gate';
+
+function structuralCount(items: BreakdownItem[]): number {
+  return items.filter((i) => i.governed && i.checkpoint?.type === STRUCTURAL_CHECKPOINT).length;
+}
 const BREAKDOWN_PAGE = 100;
 
 function isAgentAction(item: BreakdownItem): boolean {
@@ -327,7 +333,7 @@ function GovernanceBreakdown({
     { key: 'governed', label: `Governed ${governed}` },
   ];
   return (
-    <section id="breakdown" className="bg-verba-surface border border-verba-border rounded-xl p-5 mb-6 scroll-mt-6">
+    <section id="breakdown" className="bg-verba-surface border border-verba-border rounded-lg p-5 mb-6 scroll-mt-6">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-1">
         <h3 className="text-sm font-medium text-white">What the Governance Score counts</h3>
         <div className="flex gap-1">
@@ -336,9 +342,9 @@ function GovernanceBreakdown({
               key={v.key}
               type="button"
               onClick={() => setView(v.key)}
-              className={`text-xs px-2.5 py-1 rounded-full transition-all ${
+              className={`text-xs px-2.5 py-1 rounded-none transition-all ${
                 view === v.key
-                  ? 'bg-verba-accent text-verba-bg font-semibold'
+                  ? 'bg-verba-accent text-verba-bg font-medium'
                   : 'bg-verba-bg border border-verba-border text-verba-muted hover:text-white'
               }`}
             >
@@ -348,9 +354,12 @@ function GovernanceBreakdown({
         </div>
       </div>
       <p className="text-xs text-verba-muted mb-4">
-        {governed} of {items.length} consequential decision points have a governance check: places where code calls a
-        model, runs an agent tool, or changes data, files or outside systems. Governance Score = {governed} &divide;{' '}
-        {items.length}.{agentCount > 0 && <> The agent&apos;s own actions ({agentCount}) are listed first.</>}
+        {governed} of {items.length} consequential decision points have a checkpoint: places where code calls a model,
+        runs an agent tool, or changes data, files or outside systems. Provisional Γ = {governed} &divide; {items.length}
+        {structuralCount(items) > 0 && (
+          <>; Structural Γ counts the {structuralCount(items)} behind a VSL gate</>
+        )}
+        .{agentCount > 0 && <> The agent&apos;s own actions ({agentCount}) are listed first.</>}
       </p>
       {shown.length === 0 && <p className="text-xs text-verba-muted">Nothing in this view.</p>}
       <ul className="divide-y divide-verba-border">
@@ -369,6 +378,9 @@ function GovernanceBreakdown({
                     {item.kind === 'agent_tool' ? `${item.name}()` : item.name}
                   </span>
                   <span className="text-xs text-verba-muted">{kindLabel(item)}</span>
+                  {item.checkpoint?.type === STRUCTURAL_CHECKPOINT && (
+                    <span className="label-mono !text-verba-accent">VSL gate</span>
+                  )}
                 </div>
                 <div className={`text-xs mt-1 ${item.governed ? 'text-verba-green' : 'text-verba-amber'}`}>
                   {checkpointText(item)}
@@ -407,11 +419,11 @@ function VslGatesCard({
   return (
     <div
       onMouseMove={spotlight.onMouseMove}
-      className={`bg-verba-surface border border-verba-accent/40 rounded-xl p-5 ${spotlight.className}`}
+      className={`bg-verba-surface border border-verba-accent/40 rounded-lg p-5 ${spotlight.className}`}
     >
       <h3 className="text-sm font-medium text-white mb-3">VSL Gates Recognised</h3>
       <div className="flex items-baseline gap-3">
-        <div className="text-3xl font-bold text-verba-accent">{vsl.gates_total}</div>
+        <div className="text-3xl font-medium text-verba-accent">{vsl.gates_total}</div>
         <div className="text-xs text-verba-muted">{kinds.map(([k, n]) => `${n} ${k}`).join(' · ')}</div>
       </div>
       <ul className="mt-3 space-y-2">
@@ -439,7 +451,11 @@ function VslGatesCard({
         })}
       </ul>
       <p className="text-xs text-verba-muted mt-3">
-        Credited from their wiring. Not verified: declared F1/F2 assurance, Gamma monitors, or runtime behaviour.
+        {vsl.records_actions
+          ? 'The code records gate decisions and actions, so a VSL ledger can show whether each gate decided before its action ran.'
+          : vsl.records_gate_decisions
+            ? 'The code records gate decisions but not the actions, so a ledger cannot yet show that each gate decided first.'
+            : 'Credited from their wiring, and counted in Structural Γ. Whether they hold at runtime is shown by a VSL ledger, not by a scan.'}
       </p>
     </div>
   );
@@ -449,7 +465,7 @@ function HumanAuthorisationCard({ items, spotlight }: { items: HumanAuthorisatio
   return (
     <div
       onMouseMove={spotlight.onMouseMove}
-      className={`bg-verba-surface border border-verba-green/40 rounded-xl p-5 ${spotlight.className}`}
+      className={`bg-verba-surface border border-verba-green/40 rounded-lg p-5 ${spotlight.className}`}
     >
       <h3 className="text-sm font-medium text-white mb-3">Human Authorisation</h3>
       <ul className="space-y-2">
@@ -472,7 +488,32 @@ const STATUS_LABELS: Record<string, { label: string; className: string }> = {
   ABOVE_THRESHOLD: { label: 'Well governed', className: 'text-verba-green' },
   PARTIAL_COVERAGE: { label: 'Partial coverage', className: 'text-verba-amber' },
   BELOW_THRESHOLD: { label: 'Significant gaps', className: 'text-verba-red' },
+  NO_CONSEQUENTIAL_ACTIONS: { label: 'Nothing to score', className: 'text-verba-muted' },
 };
+
+/**
+ * The Structural Gamma line: a score where the code declares VSL gates, "not
+ * available" where it declares none, or nothing for scans from before 0.8.0.
+ */
+function StructuralLine({ result, breakdown }: { result: ScanResult; breakdown: BreakdownItem[] }) {
+  if (result.structural_gamma === undefined) return null;
+  if (result.structural_gamma === null) {
+    return (
+      <li className="text-verba-muted">
+        <GlossaryTerm id="STRUCTURAL_GAMMA">Structural Γ</GlossaryTerm>: not available. The code declares no VSL gates,
+        the only checkpoints that count toward it.
+      </li>
+    );
+  }
+  const behindGate = structuralCount(breakdown);
+  return (
+    <li>
+      <strong className="text-white">{behindGate} of {breakdown.length}</strong> are behind a declared VSL gate, so{' '}
+      <GlossaryTerm id="STRUCTURAL_GAMMA">Structural Γ</GlossaryTerm> is{' '}
+      <strong className="text-white">{result.structural_gamma.toFixed(2)}</strong>.
+    </li>
+  );
+}
 
 // ── Overview tab ──────────────────────────────────────────────────────────────
 
@@ -482,7 +523,13 @@ const BAND_TEXT: Record<string, string> = {
   ABOVE_THRESHOLD: 'Γ is 0.9 or more, the bar for well governed.',
   PARTIAL_COVERAGE: 'Γ is between 0.5 and 0.9; 0.9 or more counts as well governed.',
   BELOW_THRESHOLD: 'Γ is below 0.5; 0.9 or more counts as well governed.',
+  NO_CONSEQUENTIAL_ACTIONS: 'No consequential decision points were found, so there is nothing to score. That is not a failing score.',
 };
+
+/** "0.75", or "n/a" when there was nothing to score. */
+function gammaText(result: ScanResult): string {
+  return result.gamma_status === 'NO_CONSEQUENTIAL_ACTIONS' ? 'n/a' : result.gamma.toFixed(2);
+}
 
 function fixesBySeverity(result: ScanResult): string {
   return (['critical', 'high', 'medium'] as const)
@@ -512,28 +559,34 @@ function Verdict({
   const status = STATUS_LABELS[result.gamma_status] ?? STATUS_LABELS.BELOW_THRESHOLD;
   const border = allClear
     ? 'border-verba-green/40'
-    : result.gamma_status === 'PARTIAL_COVERAGE'
-      ? 'border-verba-amber/40'
-      : 'border-verba-red/40';
+    : result.gamma_status === 'NO_CONSEQUENTIAL_ACTIONS'
+      ? 'border-verba-border'
+      : result.gamma_status === 'PARTIAL_COVERAGE'
+        ? 'border-verba-amber/40'
+        : 'border-verba-red/40';
 
   return (
-    <div className={`mb-6 bg-verba-surface border rounded-2xl p-6 ${border}`}>
-      <h2 className={`font-display text-lg font-semibold mb-2 ${allClear ? 'text-verba-green' : status.className}`}>
+    <div className={`mb-6 bg-verba-surface border rounded-lg p-6 ${border}`}>
+      <h2 className={`font-display text-lg mb-2 ${allClear ? 'text-verba-green' : status.className}`}>
         {allClear ? 'No governance gaps found' : status.label}
       </h2>
       <ul className="text-sm text-gray-300 space-y-1">
         {breakdown.length > 0 ? (
           <li>
             <strong className="text-white">{governed} of {breakdown.length}</strong> consequential decision points have a
-            governance check, so the Governance Score is <strong className="text-white">Γ {result.gamma.toFixed(2)}</strong>.{' '}
+            checkpoint the scan can see, so the Governance Score (
+            <GlossaryTerm id="GAMMA">Provisional Γ</GlossaryTerm>) is{' '}
+            <strong className="text-white">{gammaText(result)}</strong>.{' '}
             <span className="text-verba-muted">{BAND_TEXT[result.gamma_status] ?? ''}</span>
           </li>
         ) : (
           <li>
-            Governance Score <strong className="text-white">Γ {result.gamma.toFixed(2)}</strong>.{' '}
+            Governance Score (<GlossaryTerm id="GAMMA">Provisional Γ</GlossaryTerm>){' '}
+            <strong className="text-white">{gammaText(result)}</strong>.{' '}
             <span className="text-verba-muted">{BAND_TEXT[result.gamma_status] ?? ''}</span>
           </li>
         )}
+        <StructuralLine result={result} breakdown={breakdown} />
         {actions && actions.total > 0 && (
           <li>
             <strong className={actions.governed === actions.total ? 'text-verba-green' : actions.governed === 0 ? 'text-verba-red' : 'text-verba-amber'}>
@@ -559,7 +612,7 @@ function Verdict({
             <button
               type="button"
               onClick={showUngoverned}
-              className="bg-verba-accent hover:bg-verba-accent/90 text-verba-bg px-4 py-2 rounded-lg text-sm font-semibold"
+              className="bg-verba-accent hover:bg-verba-accent-hover text-verba-bg px-4 py-2 rounded-none text-sm font-medium"
             >
               See what isn&apos;t governed ({ungoverned})
             </button>
@@ -612,16 +665,16 @@ function OverviewTab({
 
   if (noAi) {
     return (
-      <div className="bg-verba-surface border border-verba-border rounded-2xl p-8 text-center">
+      <div className="bg-verba-surface border border-verba-border rounded-lg p-8 text-center">
         <div className="text-4xl mb-4">&#x1F50D;</div>
-        <h2 className="font-display text-lg font-semibold text-white mb-2">No AI Integrations Detected</h2>
+        <h2 className="font-display text-lg text-white mb-2">No AI Integrations Detected</h2>
         <p className="text-sm text-verba-muted max-w-md mx-auto mb-4">
           X-Verba scanned <strong className="text-white">{result.files_scanned} files</strong> in{' '}
           <strong className="text-white">{result.repo_name}</strong> and found no AI SDK calls.
         </p>
         <button
           onClick={() => navigate('/')}
-          className="bg-verba-accent hover:bg-verba-accent/90 text-verba-bg px-6 py-2.5 rounded-lg transition-all text-sm font-semibold"
+          className="bg-verba-accent hover:bg-verba-accent-hover text-verba-bg px-6 py-2.5 rounded-none transition-all text-sm font-medium"
         >
           Scan Another Repo
         </button>
@@ -642,14 +695,26 @@ function OverviewTab({
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-6">
         <div
           onMouseMove={spotlight.onMouseMove}
-          className={`bg-verba-surface border border-verba-border rounded-xl p-4 sm:col-span-1 transition-transform hover:-translate-y-0.5 ${spotlight.className}`}
+          className={`bg-verba-surface border border-verba-border rounded-lg p-4 sm:col-span-1 transition-transform hover:-translate-y-0.5 ${spotlight.className}`}
         >
-          <GammaGauge value={result.gamma} size="sm" />
+          <p className="label-mono mb-2">Governance Score</p>
+          <GammaGauge
+            value={result.gamma_status === 'NO_CONSEQUENTIAL_ACTIONS' ? null : result.gamma}
+            size="sm"
+            label="Provisional Γ"
+          />
+          {result.structural_gamma !== undefined && (
+            <div className="mt-1">
+              <GammaGauge
+                value={result.structural_gamma}
+                size="sm"
+                label="Structural Γ"
+                glossaryId="STRUCTURAL_GAMMA"
+              />
+            </div>
+          )}
           <div className="text-xs text-verba-muted mt-2">
-            <GlossaryTerm id="GAMMA">Governance Score</GlossaryTerm>
-          </div>
-          <div className="text-xs text-verba-muted mt-1">
-            Share of consequential decision points with a governance check
+            Share of consequential decision points with a checkpoint; Structural counts declared VSL gates only
           </div>
           {breakdown.length > 0 && (
             <button type="button" onClick={() => showItem(null)} className="text-xs text-verba-accent hover:underline mt-1">
@@ -663,9 +728,9 @@ function OverviewTab({
             onMouseMove={spotlight.onMouseMove}
             onClick={() => showItem(null, 'ungoverned')}
             disabled={breakdown.length === governedCount}
-            className={`flex flex-col items-start justify-start text-left bg-verba-surface border border-verba-border rounded-xl p-4 transition-transform enabled:hover:-translate-y-0.5 enabled:hover:border-verba-accent ${spotlight.className}`}
+            className={`flex flex-col items-start justify-start text-left bg-verba-surface border border-verba-border rounded-lg p-4 transition-transform enabled:hover:-translate-y-0.5 enabled:hover:border-verba-accent ${spotlight.className}`}
           >
-            <div className={`text-3xl font-bold ${breakdown.length === governedCount ? 'text-verba-green' : 'text-white'}`}>
+            <div className={`text-3xl font-medium ${breakdown.length === governedCount ? 'text-verba-green' : 'text-white'}`}>
               {breakdown.length - governedCount}
             </div>
             <div className="text-sm text-verba-muted">Not governed</div>
@@ -673,7 +738,7 @@ function OverviewTab({
             {breakdown.length > governedCount && <div className="text-xs text-verba-accent mt-1">See which &rarr;</div>}
           </button>
         ) : (
-          <div className="bg-verba-surface border border-verba-border rounded-xl p-4">
+          <div className="bg-verba-surface border border-verba-border rounded-lg p-4">
             <div className="text-sm text-verba-muted">Not governed</div>
             <div className="text-xs text-verba-muted mt-1">
               Not reported for this scan (needs x-verba 0.7.0 or later).
@@ -682,7 +747,7 @@ function OverviewTab({
         )}
         <div
           onMouseMove={spotlight.onMouseMove}
-          className={`bg-verba-surface border border-verba-border rounded-xl p-4 transition-transform hover:-translate-y-0.5 ${spotlight.className}`}
+          className={`bg-verba-surface border border-verba-border rounded-lg p-4 transition-transform hover:-translate-y-0.5 ${spotlight.className}`}
         >
           <button
             type="button"
@@ -690,7 +755,7 @@ function OverviewTab({
             disabled={result.ungoverned_nodes.length === 0}
             className="text-left enabled:hover:underline"
           >
-            <div className="text-3xl font-bold text-white">{result.ungoverned_nodes.length}</div>
+            <div className="text-3xl font-medium text-white">{result.ungoverned_nodes.length}</div>
             <div className="text-sm text-verba-muted">Recommended fixes</div>
           </button>
           {result.ungoverned_nodes.length > 0 && (
@@ -725,9 +790,9 @@ function OverviewTab({
         </div>
         <div
           onMouseMove={spotlight.onMouseMove}
-          className={`bg-verba-surface border border-verba-border rounded-xl p-4 transition-transform hover:-translate-y-0.5 ${spotlight.className}`}
+          className={`bg-verba-surface border border-verba-border rounded-lg p-4 transition-transform hover:-translate-y-0.5 ${spotlight.className}`}
         >
-          <div className={`text-xl font-bold ${(STATUS_LABELS[result.gamma_status] ?? STATUS_LABELS.BELOW_THRESHOLD).className}`}>
+          <div className={`text-xl font-medium ${(STATUS_LABELS[result.gamma_status] ?? STATUS_LABELS.BELOW_THRESHOLD).className}`}>
             {STATUS_LABELS[result.gamma_status]?.label ?? result.gamma_status}
           </div>
           <div className="text-sm text-verba-muted">Governance Status</div>
@@ -758,7 +823,7 @@ function OverviewTab({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
         <div
           onMouseMove={spotlight.onMouseMove}
-          className={`bg-verba-surface border border-verba-border rounded-xl p-5 ${spotlight.className}`}
+          className={`bg-verba-surface border border-verba-border rounded-lg p-5 ${spotlight.className}`}
         >
           <h3 className="text-sm font-medium text-white mb-3">Recommended fixes by severity</h3>
           <div className="space-y-2">
@@ -776,7 +841,7 @@ function OverviewTab({
                   title={count ? `Show the ${sev} findings` : undefined}
                 >
                   <span className="w-16 text-left text-xs text-verba-muted capitalize">{sev}</span>
-                  <div className="flex-1 h-2 bg-verba-bg rounded-full overflow-hidden">
+                  <div className="flex-1 h-2 bg-verba-bg rounded-sm overflow-hidden">
                     <div className={`h-full ${color}`} style={{ width: `${(count / max) * 100}%` }} />
                   </div>
                   <span className={`text-xs w-4 text-right ${count ? 'text-verba-accent' : 'text-white'}`}>{count}</span>
@@ -792,7 +857,7 @@ function OverviewTab({
             isn't an agent-orchestration pattern this tool is about. */}
         <div
           onMouseMove={spotlight.onMouseMove}
-          className={`bg-verba-surface border border-verba-border rounded-xl p-5 ${spotlight.className}`}
+          className={`bg-verba-surface border border-verba-border rounded-lg p-5 ${spotlight.className}`}
         >
           <h3 className="text-sm font-medium text-white mb-3">Agent Frameworks Detected</h3>
           <div className="flex flex-wrap gap-2">
@@ -800,7 +865,7 @@ function OverviewTab({
               <span className="text-xs text-verba-muted">No agent frameworks detected</span>
             )}
             {result.frameworks_detected.map((fw) => (
-              <span key={fw} className="text-xs bg-verba-bg border border-verba-border text-gray-300 px-2 py-1 rounded-full">
+              <span key={fw} className="text-xs bg-verba-bg border border-verba-border text-gray-300 px-2 py-1 rounded-sm">
                 {fw}
               </span>
             ))}
@@ -812,7 +877,7 @@ function OverviewTab({
       {dcEntries.length > 0 && (
         <div
           onMouseMove={spotlight.onMouseMove}
-          className={`bg-verba-surface border border-verba-border rounded-xl p-5 mb-6 ${spotlight.className}`}
+          className={`bg-verba-surface border border-verba-border rounded-lg p-5 mb-6 ${spotlight.className}`}
         >
           <h3 className="text-sm font-medium text-white mb-3">Recommended fixes by drift class</h3>
           <div className="space-y-2">
@@ -842,9 +907,9 @@ function OverviewTab({
 
       {/* CTA */}
       {result.ungoverned_nodes.length > 0 && (
-        <div className="bg-verba-surface border-2 border-verba-accent/60 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="bg-verba-surface border-2 border-verba-accent/60 rounded-lg p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h3 className="text-white font-semibold mb-1">
+            <h3 className="text-white font-medium mb-1">
               {result.ungoverned_nodes.length} recommended {result.ungoverned_nodes.length === 1 ? 'fix' : 'fixes'}
               {' '}
               <span className="text-verba-muted font-normal">({fixesBySeverity(result)})</span>
@@ -856,7 +921,7 @@ function OverviewTab({
           </div>
           <button
             onClick={() => openFindings()}
-            className="bg-verba-accent hover:bg-verba-accent/90 text-verba-bg px-5 py-2.5 rounded-lg transition-all text-sm font-semibold whitespace-nowrap"
+            className="bg-verba-accent hover:bg-verba-accent-hover text-verba-bg px-5 py-2.5 rounded-none transition-all text-sm font-medium whitespace-nowrap"
           >
             View recommended fixes
           </button>
@@ -942,7 +1007,7 @@ function FindingsTab({
     <div>
       {/* Contract stats + export — placed above the findings list so it's
           visible without scrolling past every finding card first. */}
-      <div className="bg-verba-surface border border-verba-border rounded-xl p-5 mb-6">
+      <div className="bg-verba-surface border border-verba-border rounded-lg p-5 mb-6">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
           <div className="flex gap-6 text-sm">
             <div>
@@ -961,9 +1026,9 @@ function FindingsTab({
                 <button
                   key={f.value}
                   onClick={() => setFormat(f.value)}
-                  className={`text-xs px-3 py-1.5 rounded-md transition-all ${
+                  className={`text-xs px-3 py-1.5 rounded-none transition-all ${
                     format === f.value
-                      ? 'bg-verba-accent text-verba-bg font-semibold'
+                      ? 'bg-verba-accent text-verba-bg font-medium'
                       : 'text-verba-muted hover:text-white'
                   }`}
                 >
@@ -974,7 +1039,7 @@ function FindingsTab({
             <button
               onClick={handleDownload}
               disabled={!contract}
-              className="bg-verba-accent hover:bg-verba-accent/90 disabled:opacity-50 text-verba-bg px-4 py-2 rounded-lg transition-all text-sm font-semibold"
+              className="bg-verba-accent hover:bg-verba-accent-hover disabled:opacity-50 text-verba-bg px-4 py-2 rounded-none transition-all text-sm font-medium"
             >
               Export
             </button>
@@ -995,7 +1060,7 @@ function FindingsTab({
         </div>
 
         {showPreview && contract && (
-          <pre className="bg-verba-bg border border-verba-border rounded-xl p-4 overflow-x-auto text-xs font-mono text-gray-300 max-h-96 overflow-y-auto">
+          <pre className="bg-verba-bg border border-verba-border rounded-lg p-4 overflow-x-auto text-xs font-mono text-gray-300 max-h-96 overflow-y-auto">
             {contract}
           </pre>
         )}
@@ -1020,9 +1085,9 @@ function FindingsTab({
           <button
             key={key}
             onClick={() => setSortKey(key)}
-            className={`text-xs px-3 py-1 rounded-full transition-all ${
+            className={`text-xs px-3 py-1 rounded-none transition-all ${
               sortKey === key
-                ? 'bg-verba-accent text-verba-bg font-semibold'
+                ? 'bg-verba-accent text-verba-bg font-medium'
                 : 'bg-verba-surface border border-verba-border text-verba-muted hover:text-white'
             }`}
           >
@@ -1039,8 +1104,15 @@ function FindingsTab({
           // same location, so file:line alone collided into duplicate React
           // keys. With duplicate keys, React's reconciliation doesn't reorder
           // the DOM correctly when the sort key changes — this was the actual
-          // cause of "Sort by" appearing to do nothing.
-          <FindingCard key={`${node.file}:${node.line}:${node.drift_class}`} node={node} index={i} />
+          // cause of "Sort by" appearing to do nothing. The engine can also
+          // report two gaps of one type on one line (AutoGPT does), so the
+          // finding's position in the scan result makes the key unique while
+          // still following the finding through a re-sort.
+          <FindingCard
+            key={`${node.file}:${node.line}:${node.drift_class}:${result.ungoverned_nodes.indexOf(node)}`}
+            node={node}
+            index={i}
+          />
         ))}
       </div>
     </div>
@@ -1070,7 +1142,7 @@ function HistoryTab({ repoName }: { repoName: string }) {
 
   if (entries.length < 2) {
     return (
-      <div className="bg-verba-surface border border-verba-border rounded-xl p-8 text-center text-verba-muted text-sm">
+      <div className="bg-verba-surface border border-verba-border rounded-lg p-8 text-center text-verba-muted text-sm">
         Run a second scan on this repo to start tracking your Gamma trend here.
       </div>
     );
@@ -1091,7 +1163,7 @@ function HistoryTab({ repoName }: { repoName: string }) {
         {[...entries].reverse().map((entry) => (
           <div
             key={entry.scan_id}
-            className="bg-verba-surface border border-verba-border rounded-xl p-4 flex items-center justify-between"
+            className="bg-verba-surface border border-verba-border rounded-lg p-4 flex items-center justify-between"
           >
             <div className="flex items-center gap-4">
               <span className="text-sm text-gray-300">
@@ -1104,7 +1176,7 @@ function HistoryTab({ repoName }: { repoName: string }) {
         ))}
       </div>
 
-      <div className="bg-verba-surface border border-verba-border rounded-xl p-4">
+      <div className="bg-verba-surface border border-verba-border rounded-lg p-4">
         <span className="text-sm text-verba-muted">Trend: </span>
         <span className={`text-sm font-medium ${delta > 0 ? 'text-verba-green' : delta < 0 ? 'text-verba-red' : 'text-verba-muted'}`}>
           {trend} ({delta > 0 ? '+' : ''}{delta.toFixed(2)} this scan)

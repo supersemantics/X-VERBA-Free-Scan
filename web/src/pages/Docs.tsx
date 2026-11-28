@@ -54,7 +54,7 @@ function GlossaryRow({ entry }: { entry: GlossaryEntry }) {
           render — so `print:block` can force every entry open in the PDF
           export regardless of what's currently expanded on screen. */}
       <div className={`${open ? 'block' : 'hidden'} print:block mt-3 print:mt-1`}>
-        <p className="hidden print:block text-sm font-semibold text-black mb-1">
+        <p className="hidden print:block text-sm font-medium text-black mb-1">
           {entry.term} {entry.tier ? `— Tier ${entry.tier}` : ''}
         </p>
         {entry.tier && (
@@ -131,7 +131,7 @@ export default function Docs() {
         <span className="text-white">Docs</span>
       </div>
       <div className="mb-6 print:hidden">
-        <h1 className="font-display text-2xl font-bold text-white mb-1 tracking-tight">Glossary &amp; Documentation</h1>
+        <h1 className="font-display text-2xl text-white mb-1">Glossary &amp; Documentation</h1>
         <p className="text-sm text-verba-muted">
           The full X-VERBA taxonomy — Drift Classes, Stabilisation Operators, Compound Drift Modes, and core
           concepts. Grounded in{' '}
@@ -148,7 +148,7 @@ export default function Docs() {
       </div>
 
       <div className="hidden print:block mb-6">
-        <h1 className="font-display text-xl font-bold text-black">X-VERBA Glossary</h1>
+        <h1 className="font-display text-xl text-black">X-VERBA Glossary</h1>
       </div>
 
       <div className="flex flex-wrap items-center gap-3 mb-6 print:hidden">
@@ -164,8 +164,8 @@ export default function Docs() {
             <button
               key={k}
               onClick={() => setKindFilter(k)}
-              className={`text-xs px-2.5 py-1.5 rounded-md transition-all whitespace-nowrap ${
-                kindFilter === k ? 'bg-verba-accent text-verba-bg font-semibold' : 'text-verba-muted hover:text-white'
+              className={`text-xs px-2.5 py-1.5 rounded-none transition-all whitespace-nowrap ${
+                kindFilter === k ? 'bg-verba-accent text-verba-bg font-medium' : 'text-verba-muted hover:text-white'
               }`}
             >
               {k === 'all' ? 'All' : KIND_META[k].plural}
@@ -187,7 +187,7 @@ export default function Docs() {
         ))}
         <button
           onClick={() => window.print()}
-          className="text-xs px-3 py-1.5 rounded-lg bg-verba-accent text-verba-bg font-semibold hover:bg-verba-accent/90 transition-all"
+          className="text-xs px-3 py-1.5 rounded-none bg-verba-accent text-verba-bg font-medium hover:bg-verba-accent-hover transition-all"
         >
           PDF
         </button>
@@ -197,7 +197,7 @@ export default function Docs() {
         const entries = grouped.get(kind);
         if (!entries || entries.length === 0) return null;
         return (
-          <div key={kind} className="bg-verba-surface border border-verba-border rounded-xl p-5 mb-6 print:border-0 print:bg-white print:p-0">
+          <div key={kind} className="bg-verba-surface border border-verba-border rounded-lg p-5 mb-6 print:border-0 print:bg-white print:p-0">
             <h2 className="text-sm font-medium text-white print:text-black print:text-lg mb-1 print:mt-6">
               {KIND_META[kind].plural} <span className="text-verba-muted print:text-gray-500">({entries.length})</span>
             </h2>

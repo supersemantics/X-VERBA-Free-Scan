@@ -42,14 +42,14 @@ export default function FindingCard({ node, index }: { node: UngovernedNode; ind
   return (
     <div
       onMouseMove={spotlight.onMouseMove}
-      className={`rounded-xl border ${style.border} ${style.bg} p-5 transition-all hover:border-opacity-60 ${spotlight.className}`}
+      className={`rounded-lg border ${style.border} ${style.bg} p-5 transition-all hover:border-opacity-60 ${spotlight.className}`}
     >
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-center gap-2">
           <span className="text-verba-muted text-xs font-mono">Finding {index + 1}</span>
           <SourceLink file={node.file} line={node.line} url={node.source_url} className="text-sm font-medium" />
         </div>
-        <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${style.badge}`}>
+        <span className={`text-xs font-medium px-2 py-0.5 rounded-sm ${style.badge}`}>
           {style.label}
         </span>
       </div>

@@ -94,13 +94,13 @@ export default function ScanProgress() {
   if (error) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh]">
-        <div className="bg-verba-surface border border-verba-red/30 rounded-2xl p-8 max-w-md w-full text-center">
+        <div className="bg-verba-surface border border-verba-red/30 rounded-lg p-8 max-w-md w-full text-center">
           <div className="text-4xl mb-4">&#x26A0;</div>
-          <h2 className="font-display text-lg font-semibold text-white mb-2">Scan Failed</h2>
+          <h2 className="font-display text-lg text-white mb-2">Scan Failed</h2>
           <p className="text-sm text-verba-muted mb-6">{error}</p>
           <button
             onClick={() => navigate('/')}
-            className="bg-verba-accent hover:bg-verba-accent/90 text-verba-bg font-semibold px-6 py-2 rounded-lg transition-all"
+            className="bg-verba-accent hover:bg-verba-accent-hover text-verba-bg font-medium px-6 py-2 rounded-none transition-all"
           >
             Try Again
           </button>
@@ -111,16 +111,16 @@ export default function ScanProgress() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh]">
-      <div className="bg-verba-surface border border-verba-border rounded-2xl p-8 max-w-md w-full">
-        <h2 className="font-display text-lg font-semibold text-white mb-1">
+      <div className="bg-verba-surface border border-verba-border rounded-lg p-8 max-w-md w-full">
+        <h2 className="font-display text-lg text-white mb-1">
           Scanning: {repoName}
         </h2>
         <p className="text-sm text-verba-muted mb-6">{currentStep.message}</p>
 
         {/* Progress bar */}
-        <div className="relative w-full h-3 bg-verba-bg rounded-full overflow-hidden mb-4">
+        <div className="relative w-full h-3 bg-verba-bg rounded-sm overflow-hidden mb-4">
           <div
-            className="h-full bg-verba-accent rounded-full transition-all duration-700 ease-out relative progress-shine"
+            className="h-full bg-verba-accent rounded-sm transition-all duration-700 ease-out relative progress-shine"
             style={{ width: `${currentStep.progress}%` }}
           />
         </div>

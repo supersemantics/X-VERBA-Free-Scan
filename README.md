@@ -33,7 +33,7 @@ Open [http://localhost:5174](http://localhost:5174) — the frontend proxies `/a
 
 The pre-scanned examples are stored in `api/data/featured-scans.json`. To refresh them after an engine upgrade, start the API (ideally the Docker image, which matches the hosted site) and run `node api/scripts/refresh-featured.mjs http://localhost:3001`.
 
-How to read a report: the **Governance Score (Γ)** is the share of consequential decision points (model calls, agent tools, and code that changes data, files or outside systems) that have a governance check. 0.9 or more counts as well governed, and below 0.5 as significant gaps. **Not governed** lists the decision points without a check. **Recommended fixes** are specific gaps the engine can explain with a suggested change; they're a separate check, so a repo can have ungoverned decision points and no recommended fixes.
+How to read a report: the **Governance Score** is the share of consequential decision points (model calls, agent tools, and code that changes data, files or outside systems) that have a checkpoint in front of them. It is reported twice. **Provisional Γ** counts every checkpoint the scan can see, guards it infers from the code included; **Structural Γ** counts declared VSL gates only, and shows "n/a" for code that declares none. 0.9 or more counts as well governed, and below 0.5 as significant gaps. A repo with nothing to score shows "n/a", not 0.00. **Not governed** lists the decision points without a check. **Recommended fixes** are specific gaps the engine can explain with a suggested change; they're a separate check, so a repo can have ungoverned decision points and no recommended fixes.
 
 Paste a GitHub link in any of the shapes GitHub gives you:
 
@@ -45,7 +45,7 @@ Paste a GitHub link in any of the shapes GitHub gives you:
 | `…/tree/<branch>/<folder>` | just that folder, with links pointing into it |
 | `…/blob/<branch>/<file>` | the file's branch |
 
-Free Scan reads public repositories only, unless you run it on your own machine with `GIT_USE_LOCAL_CREDENTIALS=1`: git can then use the GitHub login it already has stored, so private repos you can access scan too. Never set it on a shared or public deployment. A private or missing repository, an unknown branch or a missing folder each gets a plain message instead of raw `git` output. With x-verba 0.7.0 or later, the report also shows how many of the agent's actions (tools it can call, model calls) are governed, and any VSL gates recognised. Every report and contract records the x-verba version that produced it.
+Free Scan reads public repositories only, unless you run it on your own machine with `GIT_USE_LOCAL_CREDENTIALS=1`: git can then use the GitHub login it already has stored, so private repos you can access scan too. Never set it on a shared or public deployment. A private or missing repository, an unknown branch or a missing folder each gets a plain message instead of raw `git` output. With x-verba 0.7.0 or later, the report also shows how many of the agent's actions (tools it can call, model calls) are governed, and any VSL gates recognised; with 0.8.0 or later, VSL gates in Python, TypeScript and C#, and whether the code records gate decisions and actions. Every report and contract records the x-verba version that produced it.
 
 Run the API's tests with `npm test` in `api/`.
 
@@ -84,6 +84,7 @@ Settings for a public deployment (all optional):
 | `MAX_STORED_SCANS` | 500 | results kept in memory for shareable `/results/<id>` links; the oldest go first, and all are cleared on redeploy |
 | `TRUST_PROXY` | 1 | proxy hops in front of the app, so each visitor's IP is read correctly |
 | `X_VERBA_BIN` | `x-verba` | path to the engine |
+| `SCAN_TIMEOUT_MS` | 150000 | how long the engine may run on one repo; raise it locally to refresh the featured scans on a slower machine |
 | `GIT_USE_LOCAL_CREDENTIALS` | off | local use only: `1` lets git use this machine's stored GitHub login, for private repos. Never on a public deployment |
 
 Each visitor runs one scan at a time.
@@ -119,7 +120,8 @@ x-verba scan ./my-repo
 → Output: .verba/governance.yaml
 → Critical findings: 3
 → High findings: 2
-→ Structural Gamma (Γ): 0.0 / 1.0  ← no governed decision points detected
+→ Provisional Gamma (Γ): 0.00 / 1.0  ← no governed decision points detected
+→ Structural Gamma (Γ): not available (no declared VSL gates)
 → Next step: open .verba/governance.yaml and complete the policy fields
 ```
 
@@ -129,13 +131,14 @@ The CLI's own source lives in [github.com/supersemantics/X-verba-CLI](https://gi
 
 ## Features at a glance
 
-- Scans Python (AST-based) and JavaScript repos for governance gaps
+- Scans Python (AST-based), TypeScript/JavaScript, C#, Go and Rust repos for governance gaps
+- Recognises VSL gates in Python, TypeScript and C#
 - Covers a complete taxonomy of structural failure patterns
 - Plain-English explanation and real-world example for every finding
 - Recommends what to fix and how to fix it for each gap
 - Flags wrong fixes — responses that make things worse
 - Generates governance contracts in YAML, JSON, and Markdown
-- Computes a transparent Structural Gamma score (Γ)
+- Computes a transparent Gamma score (Γ): Provisional (every checkpoint) and Structural (declared VSL gates only)
 - CI/CD integration with exit codes (`x-verba qa --strict`)
 - Forensics mode for post-mortem decomposition
 - Governed prompt generation for AI coding tools

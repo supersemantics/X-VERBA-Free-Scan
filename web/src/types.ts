@@ -15,7 +15,7 @@ export interface UngovernedNode {
   source_url?: string;
 }
 
-/** One decision point Structural Gamma counts (CLI 0.7.0+). */
+/** One decision point the Governance Score counts (CLI 0.7.0+). */
 export interface BreakdownItem {
   /** "agent_tool", "model_call", or the decision type of other code (e.g. "conditional_branch"). */
   kind: string;
@@ -71,15 +71,33 @@ export interface VslSummary {
   gates_total: number;
   gates_by_kind: Record<string, number>;
   gates: VslGate[];
+  /** The code writes gate decisions to a VSL ledger (x-verba 0.8.0+). */
+  records_gate_decisions?: boolean;
+  /** The code also records the actions themselves, so a ledger can show enforcement. */
+  records_actions?: boolean;
 }
+
+export type GammaStatus =
+  | 'BELOW_THRESHOLD'
+  | 'PARTIAL_COVERAGE'
+  | 'ABOVE_THRESHOLD'
+  | 'NO_AI_INTEGRATIONS'
+  | 'NO_CONSEQUENTIAL_ACTIONS';
 
 export interface ScanResult {
   scan_id: string;
   repo: string;
   repo_name: string;
   branch?: string;
+  /** Provisional Gamma: every checkpoint the scan can see, inferred guards included. */
   gamma: number;
-  gamma_status: 'BELOW_THRESHOLD' | 'PARTIAL_COVERAGE' | 'ABOVE_THRESHOLD' | 'NO_AI_INTEGRATIONS';
+  gamma_status: GammaStatus;
+  /**
+   * Structural Gamma: declared VSL gates only (x-verba 0.8.0+). null when the
+   * code declares none; absent on scans made with an older engine.
+   */
+  structural_gamma?: number | null;
+  structural_gamma_status?: GammaStatus | null;
   files_scanned: number;
   files_affected: number;
   ungoverned_nodes: UngovernedNode[];

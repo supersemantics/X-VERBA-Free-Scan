@@ -158,6 +158,13 @@ function q(value: string): string {
   return JSON.stringify(value);
 }
 
+// Structural Gamma as text: a number, or "null" when the code declares no VSL
+// gates (or the scan predates x-verba 0.8.0, which had no such score).
+function structuralOf(scan: NonNullable<ReturnType<typeof getScan>>): string {
+  if (typeof scan.structural_gamma === 'number') return String(scan.structural_gamma);
+  return 'null';
+}
+
 function generateContractYaml(scan: ReturnType<typeof getScan>): string {
   if (!scan) return '# No scan data';
 
@@ -183,8 +190,11 @@ function generateContractYaml(scan: ReturnType<typeof getScan>): string {
     '  approved: false',
     '',
     'governance_score:',
-    `  structural_gamma: ${scan.gamma}`,
+    '  # Provisional: every checkpoint the scan can see, inferred guards included.',
+    `  provisional_gamma: ${scan.gamma}`,
     `  status: "${scan.gamma_status}"`,
+    '  # Structural: declared VSL gates only (null: the code declares none).',
+    `  structural_gamma: ${structuralOf(scan)}`,
     `  total_ungoverned_nodes: ${scan.ungoverned_nodes.length}`,
     `  files_affected: ${scan.files_affected}`,
     '',
@@ -236,8 +246,10 @@ function generateContractJson(scan: ReturnType<typeof getScan>): string {
         approved: false,
       },
       governance_score: {
-        structural_gamma: scan.gamma,
+        provisional_gamma: scan.gamma,
         status: scan.gamma_status,
+        structural_gamma: scan.structural_gamma ?? null,
+        structural_gamma_status: scan.structural_gamma_status ?? null,
         total_ungoverned_nodes: scan.ungoverned_nodes.length,
         files_affected: scan.files_affected,
       },
@@ -277,7 +289,8 @@ function generateContractTxt(scan: ReturnType<typeof getScan>): string {
     `Scanned: ${scan.scan_date}`,
     `Engine: x-verba ${scan.engine_version ?? '(version not recorded)'}`,
     '',
-    `Gamma:${scan.gamma} (${scan.gamma_status})`,
+    `Provisional Gamma: ${scan.gamma} (${scan.gamma_status})`,
+    `Structural Gamma: ${structuralOf(scan)}`,
     `Files scanned: ${scan.files_scanned}  Files affected: ${scan.files_affected}`,
     `Severity: critical=${scan.severity_breakdown.critical || 0} high=${scan.severity_breakdown.high || 0} medium=${scan.severity_breakdown.medium || 0}`,
     '',
@@ -308,7 +321,9 @@ function generateContractMd(scan: ReturnType<typeof getScan>): string {
     '',
     `Scanned ${scan.files_scanned} files on ${new Date(scan.scan_date).toLocaleDateString()}${scan.engine_version ? ` with x-verba ${scan.engine_version}` : ''}.`,
     '',
-    `**Gamma score: ${scan.gamma}** (${scan.gamma_status})`,
+    `**Provisional Gamma: ${scan.gamma}** (${scan.gamma_status}): every checkpoint the scan can see.`,
+    '',
+    `**Structural Gamma: ${structuralOf(scan)}**: declared VSL gates only.`,
     '',
     `- Files affected: ${scan.files_affected}`,
     `- Critical findings: ${scan.severity_breakdown.critical || 0}`,

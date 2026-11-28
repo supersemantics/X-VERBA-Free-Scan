@@ -200,18 +200,38 @@ const CONCEPTS: GlossaryEntry[] = [
   {
     id: 'GAMMA',
     kind: 'concept',
-    term: 'Structural Gamma (Γ)',
-    shortDefinition: 'The share of consequential decision points in a codebase that have an observable governance checkpoint.',
+    term: 'Provisional Gamma (Γ)',
+    shortDefinition:
+      'The Governance Score: the share of consequential decision points with a checkpoint the scan can see, inferred guards included.',
     definition:
       'Γ = Governed Consequential Decision Points ÷ Total Consequential Decision Points.\n\n' +
       'Consequential decision points are the ones that act: AI model calls, tools an agent can call, ' +
-      'writes, external calls and irreversible actions. Ordinary branching code is not counted.\n\n' +
-      'Γ = 1.0 — every consequential decision point found has a governance check.\n' +
+      'writes, external calls and irreversible actions, and any action a VSL gate is wired in front of. ' +
+      'Ordinary branching code is not counted.\n\n' +
+      'Provisional Γ counts every checkpoint the scan can see: guards it infers from the code (a check that ' +
+      'raises before the action, a permission or schema check) and declared VSL gates. An inferred guard is a ' +
+      'good sign, not a guarantee: the scan cannot tell whether it stops the action or only logs. Structural Γ ' +
+      'counts declared VSL gates only.\n\n' +
+      'Γ = 1.0 — every consequential decision point found has a checkpoint.\n' +
       'Γ < 1.0 — some are ungoverned.\n' +
-      'Γ = 0.00 — consequential decision points were found, and none of them are governed. ' +
-      '(Distinct from repos with no AI calls at all, which show a separate "No AI Integrations ' +
-      'Detected" result rather than a Γ score.)\n\n' +
-      'Bands: Γ ≥ 0.9 well governed, 0.5 to 0.9 partial coverage, below 0.5 significant gaps.',
+      'Γ = 0.00 — consequential decision points were found, and none of them has a checkpoint.\n' +
+      'n/a — nothing to score: no consequential decision points were found. That is not a failing score.\n\n' +
+      'Bands: Γ ≥ 0.9 well governed, 0.5 to 0.9 partial coverage, below 0.5 significant gaps. ' +
+      'Static analysis only: neither Γ is evidence of what happens at runtime.',
+  },
+  {
+    id: 'STRUCTURAL_GAMMA',
+    kind: 'concept',
+    term: 'Structural Gamma (Γ)',
+    shortDefinition:
+      'The share of consequential decision points behind a declared VSL gate. "n/a" when the code declares no VSL gates.',
+    definition:
+      'Structural Γ uses the same decision points as Provisional Γ, but counts only one kind of checkpoint: a ' +
+      'VSL gate, a PreNode or Invariant compiled by a VSL adapter and wired in front of a specific action. A ' +
+      'declared gate is named and placed on purpose, so only it earns a Structural Γ.\n\n' +
+      'Code without VSL gates shows "n/a" here: that means no declared gates, not a score of zero.\n\n' +
+      'X-VERBA reads the wiring only. Whether each gate holds at runtime is shown by a VSL ledger, which ' +
+      'records every gate decision and every action.',
   },
   {
     id: 'PRE_NODE',

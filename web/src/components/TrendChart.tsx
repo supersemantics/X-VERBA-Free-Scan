@@ -25,7 +25,7 @@ export default function TrendChart({ entries }: TrendChartProps) {
   const areaD = pathD + ` L ${points[points.length - 1].x} ${padding.top + plotH} L ${points[0].x} ${padding.top + plotH} Z`;
 
   const getColor = (v: number) => {
-    if (v >= 0.9) return '#67AA38'; // verba.green — brand accent, reused for "governed"
+    if (v >= 0.9) return '#D0FA82'; // verba.green — brand accent, reused for "governed"
     if (v >= 0.5) return '#F59E0B'; // verba.amber
     return '#F43F5E'; // verba.red
   };
@@ -37,7 +37,7 @@ export default function TrendChart({ entries }: TrendChartProps) {
   const yLabels = [0, 0.2, 0.4, 0.6, 0.8, 1.0];
 
   return (
-    <div className="bg-verba-surface border border-verba-border rounded-xl p-6">
+    <div className="bg-verba-surface border border-verba-border rounded-lg p-6">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-sm font-medium text-white">&Gamma; Trend</h3>
         <div className="flex items-center gap-2 text-xs">
@@ -46,7 +46,7 @@ export default function TrendChart({ entries }: TrendChartProps) {
               {delta > 0 ? '+' : ''}{delta.toFixed(2)} this scan
             </span>
           )}
-          <span className={`font-mono font-bold ${
+          <span className={`font-mono font-medium ${
             currentGamma >= 0.9 ? 'text-verba-green' :
             currentGamma >= 0.5 ? 'text-verba-amber' : 'text-verba-red'
           }`}>
@@ -61,7 +61,7 @@ export default function TrendChart({ entries }: TrendChartProps) {
           const y = padding.top + plotH - (v / maxGamma) * plotH;
           return (
             <g key={v}>
-              <line x1={padding.left} y1={y} x2={chartWidth - padding.right} y2={y} stroke="#333333" strokeWidth={1} />
+              <line x1={padding.left} y1={y} x2={chartWidth - padding.right} y2={y} stroke="rgba(240,240,231,0.13)" strokeWidth={1} />
               <text x={padding.left - 6} y={y + 4} textAnchor="end" fill="#9A9A9A" fontSize={10} fontFamily="monospace">
                 {v.toFixed(1)}
               </text>
@@ -75,7 +75,7 @@ export default function TrendChart({ entries }: TrendChartProps) {
           y1={padding.top + plotH - (0.9 / maxGamma) * plotH}
           x2={chartWidth - padding.right}
           y2={padding.top + plotH - (0.9 / maxGamma) * plotH}
-          stroke="#67AA38"
+          stroke="#D0FA82"
           strokeWidth={1}
           strokeDasharray="4 4"
           opacity={0.4}

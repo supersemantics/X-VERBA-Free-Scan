@@ -14,7 +14,15 @@ import data from './featuredScans.json';
 
 export type FeaturedSummary = Pick<
   ScanResult,
-  'scan_id' | 'repo_name' | 'gamma' | 'files_scanned' | 'severity_breakdown' | 'agent_actions' | 'engine_version'
+  | 'scan_id'
+  | 'repo_name'
+  | 'gamma'
+  | 'gamma_status'
+  | 'structural_gamma'
+  | 'files_scanned'
+  | 'severity_breakdown'
+  | 'agent_actions'
+  | 'engine_version'
 >;
 
 export interface FeaturedScan {

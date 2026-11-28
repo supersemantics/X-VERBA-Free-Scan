@@ -2,6 +2,65 @@
 
 All notable changes to X-VERBA Free Scan. Versions follow [semantic versioning](https://semver.org/); the API and web packages share one version.
 
+## 0.5.0: x-verba 0.8.0, Provisional and Structural Gamma, the website's design
+
+**Engine:** x-verba 0.8.0 (pinned in the Dockerfile; was 0.7.1).
+
+### How to, how it works and what it supports, up front
+
+- **Before:** the home page had a title, three example scans and the scan box. What the scan does, how to use it and what it can read were only in the README.
+- **After:** the home page opens with the scan box next to a three-step **How to** (paste a link, press Scan, read the report). Below it:
+  - **How it works:** clone, find, check, score, with a line diagram, and what Provisional and Structural Γ each count.
+  - **What it supports:** languages, AI frameworks, VSL gates by language, and scope (public repos, static analysis, fair-use limit, the CLI for private code).
+
+  The header links to both sections.
+
+### Provisional and Structural Gamma
+
+x-verba 0.8.0 reports Gamma twice. **Provisional Γ** counts every checkpoint the scan can see, inferred guards included; it is what Free Scan showed as Γ before. **Structural Γ** counts declared VSL gates only, and is "n/a" when the code declares none.
+
+- **The report:**
+  - The verdict gives both values; for Structural it says how many decision points sit behind a VSL gate.
+  - The score card shows both.
+  - Each governed row in the breakdown is tagged when a VSL gate governs it.
+  - The VSL card says whether the code records gate decisions and actions. Its "declared F1/F2 assurance" line is gone, since VSL no longer takes an F2 claim.
+- **Nothing to score:** a repo with nothing to score shows "Nothing to score" and "n/a", not a failing 0.00.
+- **Exports:** the YAML, JSON, text and Markdown exports carry `provisional_gamma` and `structural_gamma`. The YAML and JSON field that was `structural_gamma` is now `provisional_gamma`; `structural_gamma` keeps its name with the new meaning, and is `null` without VSL gates.
+- **API:** `gamma` is still the Provisional Gamma, so saved results and links keep working. New fields: `structural_gamma`, `structural_gamma_status`, `vsl.records_gate_decisions` and `vsl.records_actions`.
+- **Glossary:** Provisional Γ and Structural Γ each have an entry.
+
+The public VSL starters repo (`supersemantics/supersemantics-VSL-Starters`) now scores Provisional Γ 0.80 and Structural Γ 0.80, with 12 of 12 agent actions governed. With 0.7.1, the four starters each scored 0.00 on their own.
+
+### The website's design system
+
+Free Scan now follows supersemantics.org.
+
+- **Palette:** Ink background (#11130F), Paper text (#F0F0E7), signature lime (#D0FA82) for actions and "governed", dark surface cards (#191D15) with thin borders.
+- **Severity colours:** the site has no red or amber, so the finding and score-band colours are muted versions that sit with the palette.
+- **Type:** DM Sans for headings and body, with headings at weight 480 and −0.05em tracking. IBM Plex Mono for code, labels and metadata. Body copy at a 1.7 line height.
+- **Shapes:** square-cornered buttons (lime fill, ink text), 8px card corners, and small square badges instead of pills.
+- **Brand:** the Super Semantics mark and the "Super Semantics." wordmark (600/400, lime period) in the header and footer.
+- **Background and motion:**
+  - The drifting gradient blobs and glow shadows are gone. In their place are a fine-line grid, one faint lime glow, and a soft cursor glow.
+  - Motion is gentle and is switched off under `prefers-reduced-motion`.
+
+### Featured scans
+
+Refreshed with 0.8.0 (scan IDs kept). TradingAgents released 1.0 on 2026-11-25 without LangChain or LangGraph, so its featured scan is now pinned to **v0.7.1**, the LangGraph version its card describes.
+
+| Repo | 0.7.1 | 0.8.0 |
+|---|---|---|
+| TradingAgents (v0.7.1) | Γ 0.05 (4/77), 0/23 agent actions, 23 fixes | Provisional Γ 0.05 (4/77), 0/23, 23 fixes; Structural n/a |
+| TaskWeaver | Γ 0.18 (44/239), 0/18, 28 fixes | Provisional Γ 0.18 (44/239), 0/18, 28 fixes; Structural n/a |
+| AutoGPT | Γ 0.22 (512/2313), 0/59, 494 fixes | Provisional Γ 0.22 (612/2736), 0/58, 542 fixes; Structural n/a |
+
+The scores of TradingAgents and TaskWeaver are unchanged. AutoGPT's counts moved because AutoGPT's own `main` has changed since the last refresh.
+
+### Also
+
+- `SCAN_TIMEOUT_MS` sets how long the engine may run on one repo (default 150 s, as before). AutoGPT needs longer than that on some machines when refreshing the featured scans.
+- Findings that the engine reports twice at the same line and type no longer produce duplicate React keys.
+
 ## 0.4.1: x-verba 0.7.1
 
 **Engine:** x-verba 0.7.1 (pinned in the Dockerfile; was 0.7.0).

@@ -28,7 +28,7 @@ for (const f of featured) {
   const body = await res.json();
   if (!res.ok) throw new Error(`${f.slug}: ${res.status} ${body.error}`);
   f.result = { ...body, scan_id: f.result.scan_id };
-  console.log(`Γ ${body.gamma} in ${Math.round((Date.now() - started) / 1000)} s (x-verba ${body.engine_version})`);
+  console.log(`Provisional Γ ${body.gamma}, Structural Γ ${body.structural_gamma ?? 'n/a'} in ${Math.round((Date.now() - started) / 1000)} s (x-verba ${body.engine_version})`);
 }
 
 writeFileSync(fullPath, JSON.stringify(featured, null, 2) + '\n');
@@ -42,6 +42,8 @@ writeFileSync(
         scan_id: r.scan_id,
         repo_name: r.repo_name,
         gamma: r.gamma,
+        gamma_status: r.gamma_status,
+        structural_gamma: r.structural_gamma ?? null,
         files_scanned: r.files_scanned,
         severity_breakdown: r.severity_breakdown,
         agent_actions: r.agent_actions,

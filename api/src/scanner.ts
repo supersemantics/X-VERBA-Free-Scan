@@ -42,6 +42,13 @@ function git(args: string[], timeout: number) {
 // script entry point).
 const XVERBA_BIN = process.env.X_VERBA_BIN || 'x-verba';
 
+// How long the engine may run on one repo. Raise it locally to refresh the
+// featured scans on a slower machine (AutoGPT is the largest).
+const SCAN_TIMEOUT_MS = (() => {
+  const n = parseInt(process.env.SCAN_TIMEOUT_MS ?? '', 10);
+  return Number.isFinite(n) && n > 0 ? n : 150000;
+})();
+
 // The engine's own version (`x-verba --version`), read once and recorded on
 // every report so a result always says which engine produced it.
 let engineVersionPromise: Promise<string | undefined> | undefined;
@@ -129,6 +136,8 @@ interface CliScanResult {
     gates_total?: number;
     gates_by_kind?: Record<string, number>;
     gates?: { kind: string; name: string | null; location: string }[];
+    records_gate_decisions?: boolean;
+    records_actions?: boolean;
   };
   primitives?: {
     ai_integrations?: CliAiIntegration[];
@@ -143,7 +152,11 @@ interface CliScanResult {
     files_scanned?: number;
     ai_integrations_detected?: number;
     decision_points_detected?: number;
+    /** x-verba 0.8.0+: every checkpoint the scan can see (what structural_gamma held before). */
+    provisional_gamma?: number | null;
+    /** x-verba 0.8.0+: declared VSL gates only; null without any. Up to 0.7.x: the one Gamma. */
     structural_gamma?: number | null;
+    structural_gamma_status?: string | null;
     governance_status?: string;
     agent_actions?: AgentActions;
     vsl?: { human_authorisations?: HumanAuthorisation[] };
@@ -269,7 +282,7 @@ export async function runScan(repoUrl: string): Promise<ScanResult> {
       await execFileAsync(
         XVERBA_BIN,
         ['scan', scanDir, '--format', 'json', '--context-profile', 'ai-app', '-o', reportPath],
-        { timeout: 150000, maxBuffer: 1024 * 1024 * 32 },
+        { timeout: SCAN_TIMEOUT_MS, maxBuffer: 1024 * 1024 * 32 },
       );
     } catch (err) {
       const detail = `${(err as { stderr?: string }).stderr ?? ''}\n${err instanceof Error ? err.message : ''}`;
@@ -314,11 +327,20 @@ export async function runScan(repoUrl: string): Promise<ScanResult> {
         ? 'NO_AI_INTEGRATIONS'
         : ((cli.summary?.governance_status as ScanResult['gamma_status']) ?? 'BELOW_THRESHOLD');
 
+    const hasProvisional = typeof cli.summary?.provisional_gamma === 'number';
+    const provisional = hasProvisional
+      ? (cli.summary!.provisional_gamma as number)
+      : typeof cli.summary?.structural_gamma === 'number'
+        ? cli.summary.structural_gamma
+        : 0;
+
     const vsl: VslSummary | undefined = cli.vsl?.detected
       ? {
           detected: true,
           gates_total: cli.vsl.gates_total ?? 0,
           gates_by_kind: cli.vsl.gates_by_kind ?? {},
+          records_gate_decisions: cli.vsl.records_gate_decisions ?? false,
+          records_actions: cli.vsl.records_actions ?? false,
           gates: (cli.vsl.gates ?? []).map((g) => {
             const { file, line } = splitLocation(g.location);
             return { ...g, location: `${file}:${line}`, source_url: sourceUrl(target.sourceBase, file, line) };
@@ -331,8 +353,12 @@ export async function runScan(repoUrl: string): Promise<ScanResult> {
       repo: repoUrl,
       repo_name: target.displayName,
       branch: target.branch,
-      gamma: typeof cli.summary?.structural_gamma === 'number' ? cli.summary.structural_gamma : 0,
+      // `gamma` is the Provisional Gamma. x-verba 0.8.0 renamed it from
+      // structural_gamma, which now counts declared VSL gates only.
+      gamma: provisional,
       gamma_status: gammaStatus,
+      structural_gamma: hasProvisional ? (cli.summary?.structural_gamma ?? null) : null,
+      structural_gamma_status: hasProvisional ? (cli.summary?.structural_gamma_status ?? null) : null,
       files_scanned: cli.summary?.files_scanned ?? 0,
       files_affected: uniqueFiles.size,
       ungoverned_nodes: nodes,
