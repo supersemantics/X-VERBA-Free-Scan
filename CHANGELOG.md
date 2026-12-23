@@ -2,6 +2,14 @@
 
 All notable changes to X-VERBA Free Scan. Versions follow [semantic versioning](https://semver.org/); the API and web packages share one version.
 
+## 0.4.2: Apache License 2.0
+
+**Before:** the MIT License.
+
+**After:** the Apache License 2.0, which also gives users a licence to any patents contributors hold on their work. Nothing else changes: the code behaves as in 0.4.1. `NOTICE` keeps the MIT notice for earlier contributions.
+
+Versions up to 0.4.1 stay under the MIT License.
+
 ## 0.4.1: x-verba 0.7.1
 
 **Engine:** x-verba 0.7.1 (pinned in the Dockerfile; was 0.7.0).

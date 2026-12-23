@@ -436,7 +436,7 @@ These papers make no product claims. X-Verba makes no research claims. They are 
 
 ## Contributing
 
-X-Verba is open source under the MIT License. Issues, pull requests, and discussions are welcome — on whichever repo the change actually belongs to:
+X-Verba is open source under the Apache License 2.0. Issues, pull requests, and discussions are welcome — on whichever repo the change actually belongs to:
 
 - **This repo** ([X-VERBA-Free-Scan](https://github.com/supersemantics/X-VERBA-Free-Scan)) — the web app: API wrapper, frontend, UI/UX.
 - **[X-verba-CLI](https://github.com/supersemantics/X-verba-CLI)** — the scan engine itself: detection patterns, drift-class taxonomy, Gamma scoring.
@@ -476,8 +476,8 @@ Super Semantics builds governance infrastructure for software systems.
 
 ## License
 
-X-Verba CLI is released under the MIT License.
+X-VERBA Free Scan and the X-Verba CLI are released under the Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-MIT means anyone can use it, fork it, embed it, build on it, or sell products on top of it. No restrictions. The implementation is open. Read the code. Verify the logic. The openness is intentional — a governance tool that cannot be inspected is a contradiction.
+Anyone can use it, fork it, embed it, build on it, or sell products on top of it. If you pass it on, keep the licence and notices, and say which files you changed. It also gives you a licence to any patents its contributors hold on their work. The implementation is open. Read the code. Verify the logic. The openness is intentional — a governance tool that cannot be inspected is a contradiction.
 
 The structural risk taxonomy, failure pattern definitions, and the Verbanatomy conceptual framework are the work of independent researchers, published under Creative Commons Attribution 4.0. They are not proprietary to Super Semantics. X-Verba's implementation is the work of Super Semantics.
