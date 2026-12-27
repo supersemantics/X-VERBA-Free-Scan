@@ -459,8 +459,6 @@ X-Verba and the Free Scan tool are part of a wider set of open-source governance
 | [VSL-Langgraphjs](https://github.com/supersemantics/VSL-Langgraphjs) | TypeScript | LangGraph.js adapter for VSL governance |
 | [VSL-LangChain](https://github.com/supersemantics/VSL-LangChain) | Python | LangChain adapter for VSL governance |
 | [VSL-Microsoft-agent-framework](https://github.com/supersemantics/VSL-Microsoft-agent-framework) | Python | Microsoft Agent Framework adapter for VSL governance |
-| [VSL-Core-ledger-client](https://github.com/supersemantics/VSL-Core-ledger-client) | Python | Client for the VERBA Ledger (continuous audit) API |
-| [VSL-Core-ledger-clientjs](https://github.com/supersemantics/VSL-Core-ledger-clientjs) | TypeScript | VSL-Core-ledger-client, ported to TypeScript/JS |
 
 ---
 

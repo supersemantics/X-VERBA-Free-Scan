@@ -2,6 +2,10 @@
 
 All notable changes to X-VERBA Free Scan. Versions follow [semantic versioning](https://semver.org/); the API and web packages share one version.
 
+## 0.4.3: dead links removed
+
+The README no longer links to repositories that don't exist. Nothing else changes: the code behaves as in 0.4.2.
+
 ## 0.4.2: Apache License 2.0
 
 **Before:** the MIT License.
