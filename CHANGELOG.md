@@ -2,6 +2,13 @@
 
 All notable changes to X-VERBA Free Scan. Versions follow [semantic versioning](https://semver.org/); the API and web packages share one version.
 
+## 0.6.1: clearer frameworks page, and a way back
+
+- The Frameworks page now says which agents we can scan as a plain list. Adding checks with VSL is a separate section below it, with a link to each framework's setup guide.
+- The logo leads back to supersemantics.org, with a link under it that says so.
+- Picking a page in the side panel shrinks the panel to a strip of icons. Move the mouse over the strip to open it, or use the button in the top bar to keep it open. Opening a report brings the full panel back.
+- A **Book a demo** button in the top bar. It starts an email to us.
+
 ## 0.6.0: a simpler home page and a side panel
 
 **Before:** the home page showed the link box, example reports, frameworks and ways to help all at once, and the link box was easy to miss.

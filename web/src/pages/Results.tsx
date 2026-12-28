@@ -227,7 +227,7 @@ function Overview({ report, open }: { report: Report; open: Open }) {
       </div>
       {view.question && (
         <p className="card mt-3 flex items-center gap-3 px-4 py-3 font-semibold text-white">
-          <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-lime" />{view.question}
+          <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-mint" />{view.question}
         </p>
       )}
 

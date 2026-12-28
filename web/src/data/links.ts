@@ -2,7 +2,10 @@ export const GITHUB = 'https://github.com/supersemantics';
 export const CORE = `${GITHUB}/VSL-Core`;
 export const CLI = `${GITHUB}/X-verba-CLI`;
 export const FREE_SCAN = `${GITHUB}/X-VERBA-Free-Scan`;
+export const HOME = 'https://www.supersemantics.org/';
 export const CONTACT = 'hello@supersemantics.org';
+/** An email until there is a booking page. Put its address here when there is one. */
+export const DEMO = `mailto:${CONTACT}?subject=${encodeURIComponent('Book a demo')}&body=${encodeURIComponent('Hello,\n\nI would like a 30-minute demo of Super Semantics.\n\nMy company:\nWhat our agents do:\nTimes that suit me:\n')}`;
 
 /** What the scanner reads today, and the VSL adapter for each. */
 export const READS_TODAY = [

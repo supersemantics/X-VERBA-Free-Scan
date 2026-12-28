@@ -31,7 +31,7 @@ export default function Landing() {
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center pb-[12vh] text-center">
       <h1 className="text-[1.75rem] font-semibold leading-tight text-white md:text-4xl">
-        What can your AI agent do before anyone <span className="text-lime">checks</span>?
+        What can your AI agent do before anyone <span className="text-mint">checks</span>?
       </h1>
       <form onSubmit={scan} className="mt-8 text-left">
         <label htmlFor="repo" className="mb-2 block text-sm font-semibold text-white">Paste your GitHub link</label>
