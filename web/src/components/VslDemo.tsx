@@ -83,7 +83,7 @@ export default function VslDemo({ report, onFix }: { report: Report; onFix: () =
           {stage === 3 ? (
             <div className="rise">
               <p className="mt-4 text-2xl font-semibold text-white">
-                {paid ? `${money(after.paid)} paid` : <span className="text-lime">Stopped</span>}
+                {paid ? `${money(after.paid)} paid` : <span className="text-mint">Stopped</span>}
               </p>
               <p className="mt-2 text-sm text-soft">
                 {paid ? 'The rule holds, so the refund runs as normal.' : 'The rule is checked before the refund. It fails, so the refund never runs.'}
