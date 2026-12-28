@@ -5,7 +5,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FORMATS, USE_LOCAL_CREDENTIALS, engineVersion, renderReport, runScan, type Format } from './scanner.js';
 import { parseRepoUrl } from './repoUrl.js';
-import { saveScan, getScan, loadFeaturedScans } from './db.js';
+import * as db from './db.js';
+import { Examples } from './examples.js';
 import { MESSAGES, ScanError } from './errors.js';
 import { BusyError, FileMaker } from './exports.js';
 import { ScanLimiter } from './limits.js';
@@ -20,7 +21,8 @@ const limiter = new ScanLimiter();
 const files = new FileMaker();
 setInterval(() => limiter.prune(), 60_000).unref();
 
-const featuredCount = loadFeaturedScans(new URL('../data/featured-scans.json', import.meta.url));
+const examples = Examples.load(new URL('../data/featured-scans.json', import.meta.url));
+const getScan = (id: string) => examples.result(id) ?? db.getScan(id);
 
 // Behind Railway's proxy, req.ip must come from X-Forwarded-For, or every
 // visitor would share one rate limit. TRUST_PROXY = number of proxy hops.
@@ -60,16 +62,23 @@ api.post('/scan', async (req, res) => {
   try {
     await admission.wait;
     const result = await runScan(repo_url);
-    saveScan(result);
+    db.saveScan(result);
+    examples.record(repo_url, result);
     res.json(result);
   } catch (err: unknown) {
     const scanErr = err instanceof ScanError ? err : new ScanError(500, MESSAGES.generic, String(err));
+    examples.record(repo_url);
     // Full detail stays in the server log; the visitor gets the plain message.
     console.error(`Scan failed (${scanErr.status}) for ${repo_url}: ${scanErr.publicMessage}\n${scanErr.detail ?? ''}`);
     res.status(scanErr.status).json({ error: scanErr.publicMessage });
   } finally {
     admission.release();
   }
+});
+
+// ── GET /api/examples ────────────────────────────────────────────────────────
+api.get('/examples', (_req, res) => {
+  res.json(examples.list((id) => getScan(id) !== undefined));
 });
 
 // ── GET /api/scan/:scan_id ───────────────────────────────────────────────────
@@ -115,7 +124,7 @@ api.get('/health', async (_req, res) => {
     version: APP_VERSION,
     engine: { name: 'x-verba', version: (await engineVersion()) ?? null },
     scans: limiter.stats,
-    featured_scans: featuredCount,
+    featured_scans: examples.size,
   });
 });
 
@@ -156,7 +165,7 @@ app.use((err: { status?: number; message?: string }, _req: Request, res: Respons
 
 export const server = app.listen(PORT, '0.0.0.0', async () => {
   console.log(`X-VERBA Free Scan ${APP_VERSION} API running on port ${PORT}`);
-  console.log(`Scan engine: x-verba ${(await engineVersion()) ?? '(not found — set X_VERBA_BIN)'}; featured scans: ${featuredCount}`);
+  console.log(`Scan engine: x-verba ${(await engineVersion()) ?? '(not found — set X_VERBA_BIN)'}; example reports: ${examples.size}`);
   if (USE_LOCAL_CREDENTIALS) {
     console.log('GIT_USE_LOCAL_CREDENTIALS=1: git may use this machine’s stored GitHub login (private repos). Never enable on a public deployment.');
   }

@@ -9,6 +9,8 @@ const MAX_ENTRIES = 5;
 export interface RecentScan {
   repoName: string;
   repoUrl: string;
+  /** Opens the saved report. Older entries don't have one. */
+  scanId?: string;
   scannedAt: string;
 }
 
@@ -21,10 +23,10 @@ export function getRecentScans(): RecentScan[] {
   }
 }
 
-export function saveRecentScan(repoName: string, repoUrl: string): void {
+export function saveRecentScan(repoName: string, repoUrl: string, scanId: string): void {
   try {
     const existing = getRecentScans().filter((s) => s.repoUrl !== repoUrl);
-    const updated = [{ repoName, repoUrl, scannedAt: new Date().toISOString() }, ...existing].slice(0, MAX_ENTRIES);
+    const updated = [{ repoName, repoUrl, scanId, scannedAt: new Date().toISOString() }, ...existing].slice(0, MAX_ENTRIES);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
   } catch {
     // localStorage unavailable (private browsing, etc.) — silently skip.

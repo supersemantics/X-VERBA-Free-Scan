@@ -1,21 +1,17 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { getReportFile, getScan } from '../api/client';
-import GetInvolved from '../components/GetInvolved';
 import { sourceUrl } from '../components/SourceLink';
 import { Code, Out, Rich } from '../components/Text';
 import VslDemo from '../components/VslDemo';
+import { mistakeUrl } from '../data/links';
+import { getRecentScans } from '../lib/recentScans';
+import { TABS, tabFrom, tabUrl, useShell, type Tab } from '../lib/shell';
 import type { Action, AiCall, CheckKind, ExportFormat, Group, Report, ScanResult } from '../types';
 
-const TABS = [
-  { key: 'overview', label: 'Overview' },
-  { key: 'found', label: 'What we found' },
-  { key: 'fix', label: 'How to fix it' },
-  { key: 'vsl', label: 'See VSL work' },
-] as const;
-type Tab = (typeof TABS)[number]['key'];
 /** Opens a tab. `show` picks a group in What we found, or a step in How to fix it. */
-type Open = (tab: Tab, show?: string, focus?: boolean) => void;
+type Open = (tab: Tab, show?: string) => void;
 
 const FORMATS: { value: ExportFormat; label: string }[] = [
   { value: 'md', label: 'Markdown' }, { value: 'json', label: 'JSON' }, { value: 'yaml', label: 'YAML' }, { value: 'toml', label: 'TOML' },
@@ -57,13 +53,16 @@ export default function Results() {
 
   if (!result) {
     if (!problem) return <p className="py-20 text-center text-soft">Loading the report</p>;
+    const again = problem === 'missing' && getRecentScans().find((r) => r.scanId === scanId);
     return (
       <div className="py-20 max-w-md mx-auto text-center">
         <h1 className="text-xl font-semibold text-white">{problem === 'error' ? 'We couldn’t load this report' : 'This report is gone'}</h1>
         <p className="mt-3 text-soft">
           {problem === 'error' ? 'Check your connection and refresh the page.' : 'We keep reports for a short time only. Scan the repository again to get a fresh one.'}
         </p>
-        <Link to="/" className="btn mt-6">New scan</Link>
+        {again
+          ? <Link to="/scanning" state={{ repoUrl: again.repoUrl }} className="btn mt-6">Scan {again.repoName} again</Link>
+          : <Link to="/" className="btn mt-6">New scan</Link>}
       </div>
     );
   }
@@ -72,55 +71,49 @@ export default function Results() {
 
 function ReportView({ scan }: { scan: ScanResult }) {
   const { report } = scan;
+  const { setReport, actions } = useShell();
   const [params, setParams] = useSearchParams();
-  const asked = params.get('tab');
-  const tab: Tab = TABS.find((t) => t.key === asked)?.key ?? 'overview';
-  const tabs = useRef<Partial<Record<Tab, HTMLButtonElement | null>>>({});
-  const open: Open = (next, show, focus = false) => {
-    setParams({ ...(next !== 'overview' && { tab: next }), ...(show && { show }) }, { replace: true, state: { result: scan } });
-    if (focus) tabs.current[next]?.focus();
-    else window.scrollTo({ top: 0 });
-  };
-  const arrows = (event: KeyboardEvent) => {
-    const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
-    if (!step) return;
-    event.preventDefault();
-    const at = TABS.findIndex((t) => t.key === tab);
-    open(TABS[(at + step + TABS.length) % TABS.length].key, undefined, true);
+  const tab = tabFrom(params);
+  useEffect(() => {
+    setReport(scan);
+    return () => setReport(null);
+  }, [scan, setReport]);
+  // A new tab is a new step for the Back button; a filter inside one isn't.
+  const open: Open = (next, show) => {
+    setParams({ ...(next !== 'overview' && { tab: next }), ...(show && { show }) }, { replace: next === tab, state: { result: scan } });
+    if (next === tab) window.scrollTo({ top: 0 });
   };
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-      <div className="min-w-0">
-      <p className="label">Scan report</p>
-      <h1 className="mt-1 text-xl font-semibold text-white break-words">{scan.repo_name}</h1>
-      <p className="mt-1 text-xs text-soft break-words">
+      {actions && createPortal(
+        <>
+          <Out href={mistakeUrl(scan)} className="bar hidden md:inline-block">Tell us what we missed</Out>
+          <Link to="/scanning" state={{ repoUrl: scan.repo }} className="bar hidden sm:inline-block">Rescan</Link>
+          <Exports scan={scan} />
+        </>, actions)}
+      <h1 className="sr-only print:not-sr-only">Scan report: {scan.repo_name}</h1>
+      <p className="text-xs text-soft break-words">
         {report.project.files_read} Python {report.project.files_read === 1 ? 'file' : 'files'} read &middot; {new Date(scan.scan_date).toLocaleDateString()}{scan.commit && <> &middot; version {scan.commit.slice(0, 7)}</>}
       </p>
-      </div>
-      <Exports scan={scan} />
-      </div>
-
-      <div role="tablist" aria-label="Report" onKeyDown={arrows} className="mt-6 grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:flex sm:gap-7 border-b border-line">
+      {/* The side panel has these links too. On a small screen it is closed, so they are also here. */}
+      <nav aria-label="Report pages" className="mt-3 grid grid-cols-2 gap-x-6 border-b border-line text-sm sm:flex sm:gap-7 lg:hidden print:hidden">
         {TABS.map(({ key, label }) => (
-          <button
-            key={key} ref={(el) => { tabs.current[key] = el; }} type="button" role="tab" id={`tab-${key}`}
-            aria-selected={tab === key} aria-controls="panel" tabIndex={tab === key ? 0 : -1} onClick={() => open(key)}
-            className={`whitespace-nowrap py-2.5 border-b-2 transition-colors ${tab === key ? 'border-mint text-white font-semibold' : 'border-transparent text-soft hover:text-white'}`}
+          <Link
+            key={key} to={tabUrl(scan.scan_id, key)} state={{ result: scan }} aria-current={tab === key ? 'page' : undefined}
+            className={`whitespace-nowrap border-b-2 py-2.5 ${tab === key ? 'border-mint font-semibold text-white' : 'border-transparent text-soft hover:text-white'}`}
           >
             {label}
-          </button>
+          </Link>
         ))}
-      </div>
+      </nav>
 
-      <div role="tabpanel" id="panel" aria-labelledby={`tab-${tab}`} className="rise pt-6" key={tab}>
+      <div className="rise pt-4 max-lg:pt-6" key={tab}>
         {tab === 'overview' && <Overview report={report} open={open} />}
         {tab === 'found' && <Found report={report} base={scan.source_base} open={open} show={params.get('show') ?? 'all'} />}
         {tab === 'fix' && <Fix report={report} open={open} show={params.get('show')} />}
         {tab === 'vsl' && <VslDemo report={report} onFix={() => open('fix', 'check')} />}
       </div>
-      <GetInvolved scan={scan} />
     </div>
   );
 }
@@ -161,7 +154,7 @@ function Exports({ scan }: { scan: ScanResult }) {
 
   return (
     <div className="print:hidden">
-      <button type="button" onClick={() => { dialog.current?.showModal(); void load(format); }} className="quiet bg-panel">Preview and download</button>
+      <button type="button" onClick={() => { dialog.current?.showModal(); void load(format); }} className="bar bar-main"><span className="sm:hidden">Download</span><span className="hidden sm:inline">Preview and download</span></button>
       <dialog
         ref={dialog} aria-labelledby="preview-title"
         onClick={(e) => { if (e.target === dialog.current) dialog.current.close(); }}

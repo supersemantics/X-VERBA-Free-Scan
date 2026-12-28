@@ -27,14 +27,14 @@ export default function ScanProgress() {
     started.current = true;
     startScan(repoUrl)
       .then((result) => {
-        saveRecentScan(result.repo_name, repoUrl);
+        saveRecentScan(result.repo_name, repoUrl, result.scan_id);
         navigate(`/results/${result.scan_id}`, { state: { result }, replace: true });
       })
       .catch((err) => setError(err instanceof Error ? err.message : 'The scan failed. Please try again.'));
   }, [repoUrl, navigate]);
 
   return (
-    <div className="max-w-lg mx-auto py-20 text-center" role="status">
+    <div className="m-auto w-full max-w-lg pb-[12vh] text-center" role="status">
       {error ? (
         <>
           <h1 className="text-xl font-semibold text-white">That scan didn&apos;t finish</h1>

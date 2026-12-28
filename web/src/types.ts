@@ -88,3 +88,33 @@ export interface ScanResult {
 }
 
 export type ExportFormat = 'md' | 'json' | 'yaml' | 'toml';
+
+/** One scan of an example. An unfinished one has only a date. */
+export interface HistoryEntry {
+  date: string;
+  by: 'us' | 'visitor';
+  finished: boolean;
+  /** Only while the server still has the report. */
+  scan_id?: string;
+  commit?: string;
+  engine_version?: string;
+  actions?: number;
+  that_matter?: number;
+  recognised?: number;
+}
+
+export interface Example {
+  slug: string;
+  title: string;
+  blurb: string;
+  repo: string;
+  frameworks: string[];
+  scan_id: string;
+  actions: number;
+  that_matter: number;
+  recognised: number;
+  /** It pauses for a person, but we couldn't tell which actions that covers. */
+  pauses: boolean;
+  /** Newest first. */
+  history: HistoryEntry[];
+}
