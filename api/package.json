@@ -1,13 +1,13 @@
 {
   "name": "x-verba-api",
   "private": true,
-  "version": "0.5.0",
+  "version": "0.6.0",
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
-    "test": "tsx --test src/repoUrl.test.ts src/limits.test.ts src/exports.test.ts src/server.test.ts"
+    "test": "tsx --test src/repoUrl.test.ts src/limits.test.ts src/exports.test.ts src/examples.test.ts src/server.test.ts"
   },
   "dependencies": {
     "cors": "^2.8.5",

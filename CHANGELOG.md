@@ -2,6 +2,20 @@
 
 All notable changes to X-VERBA Free Scan. Versions follow [semantic versioning](https://semver.org/); the API and web packages share one version.
 
+## 0.6.0: a simpler home page and a side panel
+
+**Before:** the home page showed the link box, example reports, frameworks and ways to help all at once, and the link box was easy to miss.
+
+**After:** the home page does one thing: it takes your GitHub link.
+
+- A side panel leads to everything else: example reports, frameworks, ways to get involved, and your recent scans. Each has its own page.
+- When a report is open, its four parts are in the side panel, and the download button is in the top bar. The Back button moves between the parts.
+- A recent scan opens its saved report. If the report is gone, one click scans the project again.
+- **18 example reports** (was 3), mostly the framework makers' own examples. View one, or scan the project again.
+- Each example has a scan history: when, by us or by a visitor, which code version, and what changed. Attempts that didn't finish are listed too. We don't record who a visitor is. Visitors' entries last until the next site update.
+- Any open report has a Rescan button.
+- The background pattern is removed.
+
 ## 0.5.0: a report anyone can read
 
 **Engine:** x-verba 0.9.0 (pinned in the Dockerfile; was 0.7.1).

@@ -100,7 +100,7 @@ Run the API tests with `npm test` in `api/`. They need git and `x-verba`, but no
 |---|---|
 | [`api/`](./api) | Copies the repository, runs `x-verba scan` on it, and returns the report |
 | [`web/`](./web) | Shows the report |
-| [`api/scripts/refresh-featured.mjs`](./api/scripts/refresh-featured.mjs) | Scans the home page examples again |
+| [`api/scripts/refresh-featured.mjs`](./api/scripts/refresh-featured.mjs) | Scans the example projects again. Read its notes before adding one |
 
 | Address | What it returns |
 |---|---|

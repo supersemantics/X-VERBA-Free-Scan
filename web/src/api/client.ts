@@ -1,4 +1,4 @@
-import type { ExportFormat, ScanResult } from '../types';
+import type { Example, ExportFormat, ScanResult } from '../types';
 
 const API_BASE = `${import.meta.env.BASE_URL}api`.replace(/\/$/, '');
 
@@ -38,5 +38,11 @@ export interface HealthInfo {
 export async function getHealth(): Promise<HealthInfo> {
   const res = await fetch(`${API_BASE}/health`);
   if (!res.ok) throw new Error('Health check failed');
+  return res.json();
+}
+
+export async function getExamples(): Promise<Example[]> {
+  const res = await fetch(`${API_BASE}/examples`);
+  if (!res.ok) throw new Error('Failed to load the examples');
   return res.json();
 }

@@ -70,6 +70,16 @@ test('scans a folder, and links to the exact version it read', async () => {
   assert.equal((await fetch(`${base}/report/${result.scan_id}?format=exe`)).status, 400);
 });
 
+test('lists the example reports, and each one opens', async () => {
+  const list = (await (await fetch(`${base}/examples`)).json()) as { slug: string; scan_id: string; history: { by: string }[] }[];
+  assert.ok(list.length >= 15);
+  assert.equal(new Set(list.map((e) => e.scan_id)).size, list.length);
+  for (const e of list) {
+    assert.equal(e.history[0].by, 'us');
+    assert.equal((await fetch(`${base}/scan/${e.scan_id}`)).status, 200, e.slug);
+  }
+});
+
 test('says plainly what went wrong', async () => {
   for (const [link, status, says] of [
     ['https://example.com/a/b', 400, /GitHub repository link/],
