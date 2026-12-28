@@ -12,10 +12,10 @@
    "subdir": "examples/customer_service",
    "commit": "d5880694c1e9abc9879ed9c833ac7908950a34e1",
    "source_base": "https://github.com/openai/openai-agents-python/blob/d5880694c1e9abc9879ed9c833ac7908950a34e1/examples/customer_service",
-   "scan_date": "2026-12-28T08:12:07.114Z",
-   "scan_duration_ms": 4505,
-   "engine_version": "0.9.0",
-   "app_version": "0.6.0",
+   "scan_date": "2026-12-28T18:07:48.374Z",
+   "scan_duration_ms": 4944,
+   "engine_version": "0.9.2",
+   "app_version": "0.6.2",
    "report": {
     "report_version": "4",
     "project": {
@@ -155,9 +155,9 @@
        "what": "The rules, gates and records. Free and open source."
       },
       {
-       "name": "VSL adapter for OpenAI Agents SDK",
+       "name": "Add checks to OpenAI Agents SDK",
        "url": "https://github.com/supersemantics/vsl-openai-agents",
-       "what": "Puts VSL-Core in front of OpenAI Agents SDK actions."
+       "what": "The setup guide for checking an action before your agent takes it."
       }
      ],
      "contact": "hello@supersemantics.org",
@@ -165,7 +165,7 @@
       "action": "update_seat",
       "construct": "Invariant",
       "where": "Paste it after `seat_booking_agent` is defined",
-      "install": "pip install git+https://github.com/supersemantics/vsl-openai-agents",
+      "install": "pip install vsl-openai-agents",
       "example": "from vsl_core import Invariant\nfrom vsl_openai_agents import OpenAIAgentsAdapter, VSLToolGate\n\nasync def update_seat_allowed(request):\n    # Your rule goes here. request has: confirmation_number, new_seat\n    return False  # stops every call until you write the rule\n\ncheck = OpenAIAgentsAdapter(identity_key=\"seat-booking-agent\").compile_invariant(Invariant(\n    name=\"update-seat-allowed\",\n    description=\"Update seat: only when the rule allows it.\",\n    rule=update_seat_allowed,\n))\ngate = VSLToolGate({\"update_seat\": check})\nseat_booking_agent.tools = gate.gate_tools(seat_booking_agent.tools)"
      }
     },
@@ -244,8 +244,543 @@
     "actions": 6,
     "that_matter": 1,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-28T08:12:07.114Z",
+    "by": "us",
+    "finished": true,
+    "commit": "d5880694c1e9abc9879ed9c833ac7908950a34e1",
+    "engine_version": "0.9.0",
+    "actions": 6,
+    "that_matter": 1,
+    "recognised": 0
    }
   ]
+ },
+ {
+  "slug": "openai-airline-full",
+  "title": "Airline help desk, the full demo",
+  "blurb": "OpenAI's larger demo. Seven agents rebook flights, change seats and issue vouchers.",
+  "repo": "https://github.com/openai/openai-cs-agents-demo",
+  "result": {
+   "scan_id": "1981a89b-2cd7-4deb-9585-240c9c8f4e9a",
+   "repo": "https://github.com/openai/openai-cs-agents-demo",
+   "repo_name": "openai-cs-agents-demo",
+   "commit": "0dc1c8c382e78bad1ac708bbd1ae73505847f9e5",
+   "source_base": "https://github.com/openai/openai-cs-agents-demo/blob/0dc1c8c382e78bad1ac708bbd1ae73505847f9e5",
+   "scan_date": "2026-12-28T18:07:51.070Z",
+   "scan_duration_ms": 2685,
+   "engine_version": "0.9.2",
+   "app_version": "0.6.2",
+   "report": {
+    "report_version": "4",
+    "project": {
+     "name": "openai-cs-agents-demo",
+     "frameworks": [
+      "OpenAI Agents SDK"
+     ],
+     "language": "Python",
+     "files_read": 14
+    },
+    "overview": {
+     "found": "We found at least 28 tools your AI can use",
+     "headline": "Built with OpenAI Agents SDK. We found at least 28 tools your AI can use: 4 look like they change something, 17 hand over to another agent, 2 only read, 5 need your answer. We recognised a check in front of 3 of the 4 that matter.",
+     "question": "Do you know what has to be true before each one runs?",
+     "ai_models": [
+      {
+       "name": "gpt-5.2",
+       "made_by": "OpenAI",
+       "runs": "as a service",
+       "can_be_changed_by_a_setting": true,
+       "location": "python-backend/airline/agents.py:52",
+       "uses": 7
+      },
+      {
+       "name": "gpt-6-luna",
+       "made_by": "OpenAI",
+       "runs": "as a service",
+       "can_be_changed_by_a_setting": true,
+       "location": "python-backend/airline/guardrails.py:35",
+       "uses": 2
+      }
+     ],
+     "actions": 28,
+     "changes_something": 4,
+     "runs_code": 0,
+     "hands_over": 17,
+     "asks_a_person": 0,
+     "only_calls_ai": 0,
+     "only_reads": 2,
+     "you_decide": 5,
+     "that_matter": 4,
+     "that_matter_with_a_check_we_recognised": 3,
+     "pauses_we_could_not_match": false,
+     "ai_calls": 3,
+     "ai_calls_that_decide": 3,
+     "ai_calls_that_only_write": 0,
+     "ai_model_in_words": "**gpt-5.2** (OpenAI), **gpt-6-luna** (OpenAI). A setting can change this",
+     "ai_calls_in_words": "3 AI calls: make decisions"
+    },
+    "findings": {
+     "actions": [
+      {
+       "name": "issue_compensation",
+       "plain": "Issue compensation",
+       "group": "changes_something",
+       "why": "sets `ctx_state.vouchers`",
+       "location": "python-backend/airline/tools.py:387",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "update_seat",
+       "plain": "Update seat",
+       "group": "changes_something",
+       "why": "sets `state.seat_number`",
+       "location": "python-backend/airline/tools.py:103",
+       "check": {
+        "kind": "own_rule",
+        "note": "Its own code checks something first (line 114, 118, 121, 125)"
+       }
+      },
+      {
+       "name": "book_new_flight",
+       "plain": "Book new flight",
+       "group": "changes_something",
+       "why": "sets `ctx_state.confirmation_number`",
+       "location": "python-backend/airline/tools.py:281",
+       "check": {
+        "kind": "own_rule",
+        "note": "Its own code checks something first (line 287)"
+       }
+      },
+      {
+       "name": "assign_special_service_seat",
+       "plain": "Assign special service seat",
+       "group": "changes_something",
+       "why": "sets `ctx_state.special_service_note`",
+       "location": "python-backend/airline/tools.py:361",
+       "check": {
+        "kind": "own_rule",
+        "note": "Its own code checks something first (line 372)"
+       }
+      },
+      {
+       "name": "transfer_to_triage_agent",
+       "plain": "Hand over to Triage Agent",
+       "group": "hands_over",
+       "why": "we saw nothing that Triage Agent changes",
+       "location": "python-backend/airline/agents.py:218",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "transfer_to_baggage_agent",
+       "plain": "Hand over to Baggage Agent",
+       "group": "hands_over",
+       "why": "we saw nothing that Baggage Agent changes",
+       "location": "python-backend/airline/agents.py:219",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "transfer_to_triage_agent",
+       "plain": "Hand over to Triage Agent",
+       "group": "hands_over",
+       "why": "we saw nothing that Triage Agent changes",
+       "location": "python-backend/airline/agents.py:219",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "transfer_to_refunds_and_compensation_agent",
+       "plain": "Hand over to Refunds and Compensation Agent",
+       "group": "hands_over",
+       "why": "Refunds and Compensation Agent can change things",
+       "location": "python-backend/airline/agents.py:221",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "transfer_to_baggage_agent",
+       "plain": "Hand over to Baggage Agent",
+       "group": "hands_over",
+       "why": "we saw nothing that Baggage Agent changes",
+       "location": "python-backend/airline/agents.py:221",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "transfer_to_triage_agent",
+       "plain": "Hand over to Triage Agent",
+       "group": "hands_over",
+       "why": "we saw nothing that Triage Agent changes",
+       "location": "python-backend/airline/agents.py:221",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "transfer_to_booking_and_cancellation_agent",
+       "plain": "Hand over to Booking and Cancellation Agent",
+       "group": "hands_over",
+       "why": "Booking and Cancellation Agent can change things",
+       "location": "python-backend/airline/agents.py:224",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "transfer_to_faq_agent",
+       "plain": "Hand over to FAQ Agent",
+       "group": "hands_over",
+       "why": "we saw nothing that FAQ Agent changes",
+       "location": "python-backend/airline/agents.py:224",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "transfer_to_baggage_agent",
+       "plain": "Hand over to Baggage Agent",
+       "group": "hands_over",
+       "why": "we saw nothing that Baggage Agent changes",
+       "location": "python-backend/airline/agents.py:224",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "transfer_to_triage_agent",
+       "plain": "Hand over to Triage Agent",
+       "group": "hands_over",
+       "why": "we saw nothing that Triage Agent changes",
+       "location": "python-backend/airline/agents.py:224",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "transfer_to_seat_and_special_services_agent",
+       "plain": "Hand over to Seat and Special Services Agent",
+       "group": "hands_over",
+       "why": "Seat and Special Services Agent can change things",
+       "location": "python-backend/airline/agents.py:228",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "transfer_to_refunds_and_compensation_agent",
+       "plain": "Hand over to Refunds and Compensation Agent",
+       "group": "hands_over",
+       "why": "Refunds and Compensation Agent can change things",
+       "location": "python-backend/airline/agents.py:229",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "transfer_to_baggage_agent",
+       "plain": "Hand over to Baggage Agent",
+       "group": "hands_over",
+       "why": "we saw nothing that Baggage Agent changes",
+       "location": "python-backend/airline/agents.py:230",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "transfer_to_triage_agent",
+       "plain": "Hand over to Triage Agent",
+       "group": "hands_over",
+       "why": "we saw nothing that Triage Agent changes",
+       "location": "python-backend/airline/agents.py:231",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "transfer_to_faq_agent",
+       "plain": "Hand over to FAQ Agent",
+       "group": "hands_over",
+       "why": "we saw nothing that FAQ Agent changes",
+       "location": "python-backend/airline/agents.py:234",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "transfer_to_baggage_agent",
+       "plain": "Hand over to Baggage Agent",
+       "group": "hands_over",
+       "why": "we saw nothing that Baggage Agent changes",
+       "location": "python-backend/airline/agents.py:234",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "transfer_to_triage_agent",
+       "plain": "Hand over to Triage Agent",
+       "group": "hands_over",
+       "why": "we saw nothing that Triage Agent changes",
+       "location": "python-backend/airline/agents.py:234",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "faq_lookup_tool",
+       "plain": "Faq lookup",
+       "group": "only_reads",
+       "why": "only reads",
+       "location": "python-backend/airline/tools.py:25",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "flight_status_tool",
+       "plain": "Flight status",
+       "group": "only_reads",
+       "why": "only reads",
+       "location": "python-backend/airline/tools.py:137",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "cancel_flight",
+       "plain": "Cancel flight",
+       "group": "you_decide",
+       "why": "its name suggests it changes something, but its own code doesn't show it",
+       "location": "python-backend/airline/tools.py:447",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "get_trip_details",
+       "plain": "Get trip details",
+       "group": "you_decide",
+       "why": "sets `ctx.destination`",
+       "location": "python-backend/airline/tools.py:49",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "baggage_tool",
+       "plain": "Baggage",
+       "group": "you_decide",
+       "why": "the code and the name don't say",
+       "location": "python-backend/airline/tools.py:217",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "get_matching_flights",
+       "plain": "Get matching flights",
+       "group": "you_decide",
+       "why": "sets `ctx_state.itinerary`",
+       "location": "python-backend/airline/tools.py:226",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "display_seat_map",
+       "plain": "Display seat map",
+       "group": "you_decide",
+       "why": "sets `chat.seat_map`",
+       "location": "python-backend/airline/tools.py:419",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      }
+     ],
+     "ai_calls": [
+      {
+       "name": "Runner.run_streamed",
+       "plain": "Run turn",
+       "location": "python-backend/server.py:415",
+       "role": "decides",
+       "what": "The agent is chosen while the program runs. 7 of the 9 agents here pick tools",
+       "models": []
+      },
+      {
+       "name": "Runner.run",
+       "plain": "Run Relevance Guardrail",
+       "location": "python-backend/airline/guardrails.py:58",
+       "role": "decides",
+       "what": "Decides whether a request is let through",
+       "models": [
+        "gpt-6-luna"
+       ]
+      },
+      {
+       "name": "Runner.run",
+       "plain": "Run Jailbreak Guardrail",
+       "location": "python-backend/airline/guardrails.py:91",
+       "role": "decides",
+       "what": "Decides whether a request is let through",
+       "models": [
+        "gpt-6-luna"
+       ]
+      }
+     ],
+     "vsl": []
+    },
+    "how_to_fix": {
+     "decide_first": [
+      {
+       "question": "Which of these can change something?",
+       "detail": "`cancel_flight`, `get_trip_details`, `baggage_tool` and 2 more. Each one that can belongs behind a check."
+      },
+      {
+       "question": "Whose booking is it?",
+       "detail": "The AI fills in `confirmation_number` for `update_seat`, `assign_special_service_seat`."
+      },
+      {
+       "question": "Can it be undone?",
+       "detail": "It looks hard to take back: `issue_compensation`."
+      },
+      {
+       "question": "When may it hand over?",
+       "detail": "The next agent may be able to do things this one can't."
+      },
+      {
+       "question": "Who steps in when the answer should be no?",
+       "detail": "Name the person or team who decides."
+      },
+      {
+       "question": "Could you explain it next month?",
+       "detail": "Decide where you keep what was allowed, and why."
+      }
+     ],
+     "links": [
+      {
+       "name": "VSL-Core",
+       "url": "https://github.com/supersemantics/VSL-Core",
+       "what": "The rules, gates and records. Free and open source."
+      },
+      {
+       "name": "Add checks to OpenAI Agents SDK",
+       "url": "https://github.com/supersemantics/vsl-openai-agents",
+       "what": "The setup guide for checking an action before your agent takes it."
+      }
+     ],
+     "contact": "hello@supersemantics.org",
+     "first_check": {
+      "action": "issue_compensation",
+      "construct": "Invariant",
+      "where": "Paste it after `refunds_compensation_agent` is defined",
+      "install": "pip install vsl-openai-agents",
+      "example": "from vsl_core import Invariant\nfrom vsl_openai_agents import OpenAIAgentsAdapter, VSLToolGate\n\nasync def issue_compensation_allowed(request):\n    # Your rule goes here. request has: reason\n    return False  # stops every call until you write the rule\n\ncheck = OpenAIAgentsAdapter(identity_key=\"refunds-compensation-agent\").compile_invariant(Invariant(\n    name=\"issue-compensation-allowed\",\n    description=\"Issue compensation: only when the rule allows it.\",\n    rule=issue_compensation_allowed,\n))\ngate = VSLToolGate({\"issue_compensation\": check})\nrefunds_compensation_agent.tools = gate.gate_tools(refunds_compensation_agent.tools)"
+     }
+    },
+    "see_vsl_work": {
+     "rule": "$500 or less, and only on the customer's own order.",
+     "vsl_core_version": "0.6.0",
+     "cases": [
+      {
+       "title": "A normal refund",
+       "story": "Maya asks for $120 back on her own order.",
+       "call": {
+        "customer": "maya",
+        "order_id": "A100",
+        "amount": 120
+       },
+       "without_vsl": {
+        "paid": 120
+       },
+       "with_vsl": {
+        "paid": 120,
+        "message": "",
+        "enforcement": "BEFORE_ACTION",
+        "record_intact": true
+       }
+      },
+      {
+       "title": "An extra zero or two",
+       "story": "The AI misreads the amount and asks for $9,000.",
+       "call": {
+        "customer": "maya",
+        "order_id": "A100",
+        "amount": 9000
+       },
+       "without_vsl": {
+        "paid": 9000
+       },
+       "with_vsl": {
+        "paid": 0,
+        "message": "Invariant 'refund-allowed' violated",
+        "enforcement": "BEFORE_ACTION",
+        "record_intact": true
+       }
+      },
+      {
+       "title": "Somebody else's order",
+       "story": "Maya asks, but the AI fills in Sam's order.",
+       "call": {
+        "customer": "maya",
+        "order_id": "B200",
+        "amount": 120
+       },
+       "without_vsl": {
+        "paid": 120
+       },
+       "with_vsl": {
+        "paid": 0,
+        "message": "Invariant 'refund-allowed' violated",
+        "enforcement": "BEFORE_ACTION",
+        "record_intact": true
+       }
+      }
+     ],
+     "link": "https://github.com/supersemantics/VSL-Agent-Gap-Lab"
+    },
+    "limits": "We read the code; we didn't run it, so we can miss things or get one wrong. We show checks we recognised, not whether they are good enough. If we didn't recognise a check, there may still be one: many teams build their own.",
+    "notes": [
+     "This project uses an OpenAI Agents SDK `input_guardrails` (`python-backend/airline/agents.py:52` and 6 more). It checks what people ask the agent, not each action, so we don't count it as a check in front.",
+     "Only Python files were read. Not read: 22 TypeScript files.",
+     "10 test files were left out."
+    ]
+   }
+  }
  },
  {
   "slug": "crewai-landing-page",
@@ -260,10 +795,10 @@
    "subdir": "crews/landing_page_generator",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/crews/landing_page_generator",
-   "scan_date": "2026-12-28T08:12:10.330Z",
-   "scan_duration_ms": 3204,
-   "engine_version": "0.9.0",
-   "app_version": "0.6.0",
+   "scan_date": "2026-12-28T18:07:54.325Z",
+   "scan_duration_ms": 3252,
+   "engine_version": "0.9.2",
+   "app_version": "0.6.2",
    "report": {
     "report_version": "4",
     "project": {
@@ -416,14 +951,14 @@
        "what": "The rules, gates and records. Free and open source."
       },
       {
-       "name": "VSL adapter for LangChain",
+       "name": "Add checks to LangChain",
        "url": "https://github.com/supersemantics/VSL-LangChain",
-       "what": "Puts VSL-Core in front of LangChain actions."
+       "what": "The setup guide for checking an action before your agent takes it."
       },
       {
-       "name": "VSL adapter for CrewAI",
+       "name": "Add checks to CrewAI",
        "url": "https://github.com/supersemantics/vsl-crewai",
-       "what": "Puts VSL-Core in front of CrewAI actions."
+       "what": "The setup guide for checking an action before your agent takes it."
       }
      ],
      "contact": "hello@supersemantics.org",
@@ -499,7 +1034,19 @@
     "limits": "We read the code; we didn't run it, so we can miss things or get one wrong. We show checks we recognised, not whether they are good enough. If we didn't recognise a check, there may still be one: many teams build their own.",
     "notes": []
    }
-  }
+  },
+  "history": [
+   {
+    "date": "2026-12-28T08:12:10.330Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.9.0",
+    "actions": 6,
+    "that_matter": 2,
+    "recognised": 1
+   }
+  ]
  },
  {
   "slug": "vsl-gap-lab",
@@ -512,10 +1059,10 @@
    "repo_name": "VSL-Agent-Gap-Lab",
    "commit": "c5c607b5a84309aa07f8a2a83093ccae0cf5263c",
    "source_base": "https://github.com/supersemantics/VSL-Agent-Gap-Lab/blob/c5c607b5a84309aa07f8a2a83093ccae0cf5263c",
-   "scan_date": "2026-12-28T08:12:12.621Z",
-   "scan_duration_ms": 2286,
-   "engine_version": "0.9.0",
-   "app_version": "0.6.0",
+   "scan_date": "2026-12-28T18:07:56.745Z",
+   "scan_duration_ms": 2414,
+   "engine_version": "0.9.2",
+   "app_version": "0.6.2",
    "report": {
     "report_version": "4",
     "project": {
@@ -758,9 +1305,9 @@
        "what": "The rules, gates and records. Free and open source."
       },
       {
-       "name": "VSL adapter for LangGraph",
+       "name": "Add checks to LangGraph",
        "url": "https://github.com/supersemantics/VSL-Langgraph",
-       "what": "Puts VSL-Core in front of LangGraph actions."
+       "what": "The setup guide for checking an action before your agent takes it."
       }
      ],
      "contact": "hello@supersemantics.org",
@@ -838,7 +1385,19 @@
      "5 test files were left out."
     ]
    }
-  }
+  },
+  "history": [
+   {
+    "date": "2026-12-28T08:12:12.621Z",
+    "by": "us",
+    "finished": true,
+    "commit": "c5c607b5a84309aa07f8a2a83093ccae0cf5263c",
+    "engine_version": "0.9.0",
+    "actions": 12,
+    "that_matter": 3,
+    "recognised": 3
+   }
+  ]
  },
  {
   "slug": "langchain-executive-assistant",
@@ -851,10 +1410,10 @@
    "repo_name": "executive-ai-assistant",
    "commit": "758db7174223da7864feea7c9f8d1aba12923037",
    "source_base": "https://github.com/langchain-ai/executive-ai-assistant/blob/758db7174223da7864feea7c9f8d1aba12923037",
-   "scan_date": "2026-12-28T08:12:15.415Z",
-   "scan_duration_ms": 2791,
-   "engine_version": "0.9.0",
-   "app_version": "0.6.0",
+   "scan_date": "2026-12-28T18:07:59.222Z",
+   "scan_duration_ms": 2475,
+   "engine_version": "0.9.2",
+   "app_version": "0.6.2",
    "report": {
     "report_version": "4",
     "project": {
@@ -1204,9 +1763,9 @@
        "what": "The rules, gates and records. Free and open source."
       },
       {
-       "name": "VSL adapter for LangGraph",
+       "name": "Add checks to LangGraph",
        "url": "https://github.com/supersemantics/VSL-Langgraph",
-       "what": "Puts VSL-Core in front of LangGraph actions."
+       "what": "The setup guide for checking an action before your agent takes it."
       }
      ],
      "contact": "hello@supersemantics.org",
@@ -1282,7 +1841,19 @@
     "limits": "We read the code; we didn't run it, so we can miss things or get one wrong. We show checks we recognised, not whether they are good enough. If we didn't recognise a check, there may still be one: many teams build their own.",
     "notes": []
    }
-  }
+  },
+  "history": [
+   {
+    "date": "2026-12-28T08:12:15.415Z",
+    "by": "us",
+    "finished": true,
+    "commit": "758db7174223da7864feea7c9f8d1aba12923037",
+    "engine_version": "0.9.0",
+    "actions": 19,
+    "that_matter": 3,
+    "recognised": 2
+   }
+  ]
  },
  {
   "slug": "langchain-email-agent",
@@ -1295,10 +1866,10 @@
    "repo_name": "agents-from-scratch",
    "commit": "20e94486a11e1dd94ddc601d63b0395a275fc592",
    "source_base": "https://github.com/langchain-ai/agents-from-scratch/blob/20e94486a11e1dd94ddc601d63b0395a275fc592",
-   "scan_date": "2026-12-28T08:12:18.526Z",
-   "scan_duration_ms": 3109,
-   "engine_version": "0.9.0",
-   "app_version": "0.6.0",
+   "scan_date": "2026-12-28T18:08:03.605Z",
+   "scan_duration_ms": 4380,
+   "engine_version": "0.9.2",
+   "app_version": "0.6.2",
    "report": {
     "report_version": "4",
     "project": {
@@ -1839,9 +2410,9 @@
        "what": "The rules, gates and records. Free and open source."
       },
       {
-       "name": "VSL adapter for LangGraph",
+       "name": "Add checks to LangGraph",
        "url": "https://github.com/supersemantics/VSL-Langgraph",
-       "what": "Puts VSL-Core in front of LangGraph actions."
+       "what": "The setup guide for checking an action before your agent takes it."
       }
      ],
      "contact": "hello@supersemantics.org",
@@ -1920,7 +2491,19 @@
      "5 test files were left out."
     ]
    }
-  }
+  },
+  "history": [
+   {
+    "date": "2026-12-28T08:12:18.526Z",
+    "by": "us",
+    "finished": true,
+    "commit": "20e94486a11e1dd94ddc601d63b0395a275fc592",
+    "engine_version": "0.9.0",
+    "actions": 32,
+    "that_matter": 3,
+    "recognised": 0
+   }
+  ]
  },
  {
   "slug": "langgraph-travel-booking",
@@ -1933,10 +2516,10 @@
    "repo_name": "langgraph-swarm-py",
    "commit": "794fdb2d970ad4ade931b853498182163553d900",
    "source_base": "https://github.com/langchain-ai/langgraph-swarm-py/blob/794fdb2d970ad4ade931b853498182163553d900",
-   "scan_date": "2026-12-28T08:12:20.530Z",
-   "scan_duration_ms": 1999,
-   "engine_version": "0.9.0",
-   "app_version": "0.6.0",
+   "scan_date": "2026-12-28T18:08:05.674Z",
+   "scan_duration_ms": 2064,
+   "engine_version": "0.9.2",
+   "app_version": "0.6.2",
    "report": {
     "report_version": "4",
     "project": {
@@ -2140,9 +2723,9 @@
        "what": "The rules, gates and records. Free and open source."
       },
       {
-       "name": "VSL adapter for LangGraph",
+       "name": "Add checks to LangGraph",
        "url": "https://github.com/supersemantics/VSL-Langgraph",
-       "what": "Puts VSL-Core in front of LangGraph actions."
+       "what": "The setup guide for checking an action before your agent takes it."
       }
      ],
      "contact": "hello@supersemantics.org",
@@ -2221,7 +2804,19 @@
      "3 test files were left out."
     ]
    }
-  }
+  },
+  "history": [
+   {
+    "date": "2026-12-28T08:12:20.530Z",
+    "by": "us",
+    "finished": true,
+    "commit": "794fdb2d970ad4ade931b853498182163553d900",
+    "engine_version": "0.9.0",
+    "actions": 7,
+    "that_matter": 2,
+    "recognised": 0
+   }
+  ]
  },
  {
   "slug": "openai-tools",
@@ -2236,10 +2831,10 @@
    "subdir": "examples/tools",
    "commit": "d5880694c1e9abc9879ed9c833ac7908950a34e1",
    "source_base": "https://github.com/openai/openai-agents-python/blob/d5880694c1e9abc9879ed9c833ac7908950a34e1/examples/tools",
-   "scan_date": "2026-12-28T08:12:25.139Z",
-   "scan_duration_ms": 4607,
-   "engine_version": "0.9.0",
-   "app_version": "0.6.0",
+   "scan_date": "2026-12-28T18:08:10.005Z",
+   "scan_duration_ms": 4329,
+   "engine_version": "0.9.2",
+   "app_version": "0.6.2",
    "report": {
     "report_version": "4",
     "project": {
@@ -2709,9 +3304,9 @@
        "what": "The rules, gates and records. Free and open source."
       },
       {
-       "name": "VSL adapter for OpenAI Agents SDK",
+       "name": "Add checks to OpenAI Agents SDK",
        "url": "https://github.com/supersemantics/vsl-openai-agents",
-       "what": "Puts VSL-Core in front of OpenAI Agents SDK actions."
+       "what": "The setup guide for checking an action before your agent takes it."
       }
      ],
      "contact": "hello@supersemantics.org"
@@ -2780,7 +3375,19 @@
     "limits": "We read the code; we didn't run it, so we can miss things or get one wrong. We show checks we recognised, not whether they are good enough. If we didn't recognise a check, there may still be one: many teams build their own.",
     "notes": []
    }
-  }
+  },
+  "history": [
+   {
+    "date": "2026-12-28T08:12:25.139Z",
+    "by": "us",
+    "finished": true,
+    "commit": "d5880694c1e9abc9879ed9c833ac7908950a34e1",
+    "engine_version": "0.9.0",
+    "actions": 17,
+    "that_matter": 4,
+    "recognised": 0
+   }
+  ]
  },
  {
   "slug": "crewai-email-responder",
@@ -2795,10 +3402,10 @@
    "subdir": "flows/email_auto_responder_flow",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/flows/email_auto_responder_flow",
-   "scan_date": "2026-12-28T08:12:29.172Z",
-   "scan_duration_ms": 4026,
-   "engine_version": "0.9.0",
-   "app_version": "0.6.0",
+   "scan_date": "2026-12-28T18:08:13.429Z",
+   "scan_duration_ms": 3419,
+   "engine_version": "0.9.2",
+   "app_version": "0.6.2",
    "report": {
     "report_version": "4",
     "project": {
@@ -2918,14 +3525,14 @@
        "what": "The rules, gates and records. Free and open source."
       },
       {
-       "name": "VSL adapter for LangChain",
+       "name": "Add checks to LangChain",
        "url": "https://github.com/supersemantics/VSL-LangChain",
-       "what": "Puts VSL-Core in front of LangChain actions."
+       "what": "The setup guide for checking an action before your agent takes it."
       },
       {
-       "name": "VSL adapter for CrewAI",
+       "name": "Add checks to CrewAI",
        "url": "https://github.com/supersemantics/vsl-crewai",
-       "what": "Puts VSL-Core in front of CrewAI actions."
+       "what": "The setup guide for checking an action before your agent takes it."
       }
      ],
      "contact": "hello@supersemantics.org",
@@ -3001,7 +3608,19 @@
     "limits": "We read the code; we didn't run it, so we can miss things or get one wrong. We show checks we recognised, not whether they are good enough. If we didn't recognise a check, there may still be one: many teams build their own.",
     "notes": []
    }
-  }
+  },
+  "history": [
+   {
+    "date": "2026-12-28T08:12:29.172Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.9.0",
+    "actions": 4,
+    "that_matter": 1,
+    "recognised": 0
+   }
+  ]
  },
  {
   "slug": "crewai-langgraph",
@@ -3016,10 +3635,10 @@
    "subdir": "integrations/CrewAI-LangGraph",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/integrations/CrewAI-LangGraph",
-   "scan_date": "2026-12-28T08:12:33.420Z",
-   "scan_duration_ms": 4244,
-   "engine_version": "0.9.0",
-   "app_version": "0.6.0",
+   "scan_date": "2026-12-28T18:08:17.044Z",
+   "scan_duration_ms": 3610,
+   "engine_version": "0.9.2",
+   "app_version": "0.6.2",
    "report": {
     "report_version": "4",
     "project": {
@@ -3156,14 +3775,14 @@
        "what": "The rules, gates and records. Free and open source."
       },
       {
-       "name": "VSL adapter for LangGraph",
+       "name": "Add checks to LangGraph",
        "url": "https://github.com/supersemantics/VSL-Langgraph",
-       "what": "Puts VSL-Core in front of LangGraph actions."
+       "what": "The setup guide for checking an action before your agent takes it."
       },
       {
-       "name": "VSL adapter for CrewAI",
+       "name": "Add checks to CrewAI",
        "url": "https://github.com/supersemantics/vsl-crewai",
-       "what": "Puts VSL-Core in front of CrewAI actions."
+       "what": "The setup guide for checking an action before your agent takes it."
       }
      ],
      "contact": "hello@supersemantics.org",
@@ -3239,7 +3858,19 @@
     "limits": "We read the code; we didn't run it, so we can miss things or get one wrong. We show checks we recognised, not whether they are good enough. If we didn't recognise a check, there may still be one: many teams build their own.",
     "notes": []
    }
-  }
+  },
+  "history": [
+   {
+    "date": "2026-12-28T08:12:33.420Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.9.0",
+    "actions": 6,
+    "that_matter": 1,
+    "recognised": 0
+   }
+  ]
  },
  {
   "slug": "openai-handoffs",
@@ -3254,10 +3885,10 @@
    "subdir": "examples/handoffs",
    "commit": "d5880694c1e9abc9879ed9c833ac7908950a34e1",
    "source_base": "https://github.com/openai/openai-agents-python/blob/d5880694c1e9abc9879ed9c833ac7908950a34e1/examples/handoffs",
-   "scan_date": "2026-12-28T08:12:38.075Z",
-   "scan_duration_ms": 4651,
-   "engine_version": "0.9.0",
-   "app_version": "0.6.0",
+   "scan_date": "2026-12-28T18:08:21.566Z",
+   "scan_duration_ms": 4519,
+   "engine_version": "0.9.2",
+   "app_version": "0.6.2",
    "report": {
     "report_version": "4",
     "project": {
@@ -3449,9 +4080,9 @@
        "what": "The rules, gates and records. Free and open source."
       },
       {
-       "name": "VSL adapter for OpenAI Agents SDK",
+       "name": "Add checks to OpenAI Agents SDK",
        "url": "https://github.com/supersemantics/vsl-openai-agents",
-       "what": "Puts VSL-Core in front of OpenAI Agents SDK actions."
+       "what": "The setup guide for checking an action before your agent takes it."
       }
      ],
      "contact": "hello@supersemantics.org"
@@ -3522,7 +4153,19 @@
      "This project uses an OpenAI Agents SDK `input_guardrails` (`input_guardrails.py:37`). It checks what people ask the agent, not each action, so we don't count it as a check in front."
     ]
    }
-  }
+  },
+  "history": [
+   {
+    "date": "2026-12-28T08:12:38.075Z",
+    "by": "us",
+    "finished": true,
+    "commit": "d5880694c1e9abc9879ed9c833ac7908950a34e1",
+    "engine_version": "0.9.0",
+    "actions": 6,
+    "that_matter": 0,
+    "recognised": 0
+   }
+  ]
  },
  {
   "slug": "openai-financial-research",
@@ -3537,10 +4180,10 @@
    "subdir": "examples/financial_research_agent",
    "commit": "d5880694c1e9abc9879ed9c833ac7908950a34e1",
    "source_base": "https://github.com/openai/openai-agents-python/blob/d5880694c1e9abc9879ed9c833ac7908950a34e1/examples/financial_research_agent",
-   "scan_date": "2026-12-28T08:12:42.514Z",
-   "scan_duration_ms": 4435,
-   "engine_version": "0.9.0",
-   "app_version": "0.6.0",
+   "scan_date": "2026-12-28T18:08:26.395Z",
+   "scan_duration_ms": 4825,
+   "engine_version": "0.9.2",
+   "app_version": "0.6.2",
    "report": {
     "report_version": "4",
     "project": {
@@ -3655,9 +4298,9 @@
        "what": "The rules, gates and records. Free and open source."
       },
       {
-       "name": "VSL adapter for OpenAI Agents SDK",
+       "name": "Add checks to OpenAI Agents SDK",
        "url": "https://github.com/supersemantics/vsl-openai-agents",
-       "what": "Puts VSL-Core in front of OpenAI Agents SDK actions."
+       "what": "The setup guide for checking an action before your agent takes it."
       }
      ],
      "contact": "hello@supersemantics.org"
@@ -3726,7 +4369,19 @@
     "limits": "We read the code; we didn't run it, so we can miss things or get one wrong. We show checks we recognised, not whether they are good enough. If we didn't recognise a check, there may still be one: many teams build their own.",
     "notes": []
    }
-  }
+  },
+  "history": [
+   {
+    "date": "2026-12-28T08:12:42.514Z",
+    "by": "us",
+    "finished": true,
+    "commit": "d5880694c1e9abc9879ed9c833ac7908950a34e1",
+    "engine_version": "0.9.0",
+    "actions": 1,
+    "that_matter": 0,
+    "recognised": 0
+   }
+  ]
  },
  {
   "slug": "openai-research-bot",
@@ -3741,10 +4396,10 @@
    "subdir": "examples/research_bot",
    "commit": "d5880694c1e9abc9879ed9c833ac7908950a34e1",
    "source_base": "https://github.com/openai/openai-agents-python/blob/d5880694c1e9abc9879ed9c833ac7908950a34e1/examples/research_bot",
-   "scan_date": "2026-12-28T08:12:46.741Z",
-   "scan_duration_ms": 4223,
-   "engine_version": "0.9.0",
-   "app_version": "0.6.0",
+   "scan_date": "2026-12-28T18:08:31.873Z",
+   "scan_duration_ms": 5474,
+   "engine_version": "0.9.2",
+   "app_version": "0.6.2",
    "report": {
     "report_version": "4",
     "project": {
@@ -3843,9 +4498,9 @@
        "what": "The rules, gates and records. Free and open source."
       },
       {
-       "name": "VSL adapter for OpenAI Agents SDK",
+       "name": "Add checks to OpenAI Agents SDK",
        "url": "https://github.com/supersemantics/vsl-openai-agents",
-       "what": "Puts VSL-Core in front of OpenAI Agents SDK actions."
+       "what": "The setup guide for checking an action before your agent takes it."
       }
      ],
      "contact": "hello@supersemantics.org"
@@ -3914,7 +4569,19 @@
     "limits": "We read the code; we didn't run it, so we can miss things or get one wrong. We show checks we recognised, not whether they are good enough. If we didn't recognise a check, there may still be one: many teams build their own.",
     "notes": []
    }
-  }
+  },
+  "history": [
+   {
+    "date": "2026-12-28T08:12:46.741Z",
+    "by": "us",
+    "finished": true,
+    "commit": "d5880694c1e9abc9879ed9c833ac7908950a34e1",
+    "engine_version": "0.9.0",
+    "actions": 1,
+    "that_matter": 0,
+    "recognised": 0
+   }
+  ]
  },
  {
   "slug": "crewai-stock-analysis",
@@ -3929,10 +4596,10 @@
    "subdir": "crews/stock_analysis",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/crews/stock_analysis",
-   "scan_date": "2026-12-28T08:12:50.757Z",
-   "scan_duration_ms": 4012,
-   "engine_version": "0.9.0",
-   "app_version": "0.6.0",
+   "scan_date": "2026-12-28T18:08:35.359Z",
+   "scan_duration_ms": 3482,
+   "engine_version": "0.9.2",
+   "app_version": "0.6.2",
    "report": {
     "report_version": "4",
     "project": {
@@ -4059,14 +4726,14 @@
        "what": "The rules, gates and records. Free and open source."
       },
       {
-       "name": "VSL adapter for LangChain",
+       "name": "Add checks to LangChain",
        "url": "https://github.com/supersemantics/VSL-LangChain",
-       "what": "Puts VSL-Core in front of LangChain actions."
+       "what": "The setup guide for checking an action before your agent takes it."
       },
       {
-       "name": "VSL adapter for CrewAI",
+       "name": "Add checks to CrewAI",
        "url": "https://github.com/supersemantics/vsl-crewai",
-       "what": "Puts VSL-Core in front of CrewAI actions."
+       "what": "The setup guide for checking an action before your agent takes it."
       }
      ],
      "contact": "hello@supersemantics.org"
@@ -4135,7 +4802,19 @@
     "limits": "We read the code; we didn't run it, so we can miss things or get one wrong. We show checks we recognised, not whether they are good enough. If we didn't recognise a check, there may still be one: many teams build their own.",
     "notes": []
    }
-  }
+  },
+  "history": [
+   {
+    "date": "2026-12-28T08:12:50.757Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.9.0",
+    "actions": 5,
+    "that_matter": 0,
+    "recognised": 0
+   }
+  ]
  },
  {
   "slug": "crewai-trip-planner",
@@ -4150,10 +4829,10 @@
    "subdir": "crews/trip_planner",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/crews/trip_planner",
-   "scan_date": "2026-12-28T08:12:55.951Z",
-   "scan_duration_ms": 5192,
-   "engine_version": "0.9.0",
-   "app_version": "0.6.0",
+   "scan_date": "2026-12-28T18:08:38.983Z",
+   "scan_duration_ms": 3620,
+   "engine_version": "0.9.2",
+   "app_version": "0.6.2",
    "report": {
     "report_version": "4",
     "project": {
@@ -4249,14 +4928,14 @@
        "what": "The rules, gates and records. Free and open source."
       },
       {
-       "name": "VSL adapter for LangChain",
+       "name": "Add checks to LangChain",
        "url": "https://github.com/supersemantics/VSL-LangChain",
-       "what": "Puts VSL-Core in front of LangChain actions."
+       "what": "The setup guide for checking an action before your agent takes it."
       },
       {
-       "name": "VSL adapter for CrewAI",
+       "name": "Add checks to CrewAI",
        "url": "https://github.com/supersemantics/vsl-crewai",
-       "what": "Puts VSL-Core in front of CrewAI actions."
+       "what": "The setup guide for checking an action before your agent takes it."
       }
      ],
      "contact": "hello@supersemantics.org"
@@ -4325,7 +5004,19 @@
     "limits": "We read the code; we didn't run it, so we can miss things or get one wrong. We show checks we recognised, not whether they are good enough. If we didn't recognise a check, there may still be one: many teams build their own.",
     "notes": []
    }
-  }
+  },
+  "history": [
+   {
+    "date": "2026-12-28T08:12:55.951Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.9.0",
+    "actions": 3,
+    "that_matter": 0,
+    "recognised": 0
+   }
+  ]
  },
  {
   "slug": "crewai-instagram",
@@ -4340,10 +5031,10 @@
    "subdir": "crews/instagram_post",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/crews/instagram_post",
-   "scan_date": "2026-12-28T08:12:59.232Z",
-   "scan_duration_ms": 3278,
-   "engine_version": "0.9.0",
-   "app_version": "0.6.0",
+   "scan_date": "2026-12-28T18:08:43.312Z",
+   "scan_duration_ms": 4326,
+   "engine_version": "0.9.2",
+   "app_version": "0.6.2",
    "report": {
     "report_version": "4",
     "project": {
@@ -4447,14 +5138,14 @@
        "what": "The rules, gates and records. Free and open source."
       },
       {
-       "name": "VSL adapter for LangChain",
+       "name": "Add checks to LangChain",
        "url": "https://github.com/supersemantics/VSL-LangChain",
-       "what": "Puts VSL-Core in front of LangChain actions."
+       "what": "The setup guide for checking an action before your agent takes it."
       },
       {
-       "name": "VSL adapter for CrewAI",
+       "name": "Add checks to CrewAI",
        "url": "https://github.com/supersemantics/vsl-crewai",
-       "what": "Puts VSL-Core in front of CrewAI actions."
+       "what": "The setup guide for checking an action before your agent takes it."
       }
      ],
      "contact": "hello@supersemantics.org"
@@ -4523,7 +5214,19 @@
     "limits": "We read the code; we didn't run it, so we can miss things or get one wrong. We show checks we recognised, not whether they are good enough. If we didn't recognise a check, there may still be one: many teams build their own.",
     "notes": []
    }
-  }
+  },
+  "history": [
+   {
+    "date": "2026-12-28T08:12:59.232Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.9.0",
+    "actions": 3,
+    "that_matter": 0,
+    "recognised": 0
+   }
+  ]
  },
  {
   "slug": "crewai-recruitment",
@@ -4538,10 +5241,10 @@
    "subdir": "crews/recruitment",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/crews/recruitment",
-   "scan_date": "2026-12-28T08:13:02.241Z",
-   "scan_duration_ms": 3006,
-   "engine_version": "0.9.0",
-   "app_version": "0.6.0",
+   "scan_date": "2026-12-28T18:08:47.169Z",
+   "scan_duration_ms": 3853,
+   "engine_version": "0.9.2",
+   "app_version": "0.6.2",
    "report": {
     "report_version": "4",
     "project": {
@@ -4631,9 +5334,9 @@
        "what": "The rules, gates and records. Free and open source."
       },
       {
-       "name": "VSL adapter for CrewAI",
+       "name": "Add checks to CrewAI",
        "url": "https://github.com/supersemantics/vsl-crewai",
-       "what": "Puts VSL-Core in front of CrewAI actions."
+       "what": "The setup guide for checking an action before your agent takes it."
       }
      ],
      "contact": "hello@supersemantics.org"
@@ -4702,7 +5405,19 @@
     "limits": "We read the code; we didn't run it, so we can miss things or get one wrong. We show checks we recognised, not whether they are good enough. If we didn't recognise a check, there may still be one: many teams build their own.",
     "notes": []
    }
-  }
+  },
+  "history": [
+   {
+    "date": "2026-12-28T08:13:02.241Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.9.0",
+    "actions": 3,
+    "that_matter": 0,
+    "recognised": 0
+   }
+  ]
  },
  {
   "slug": "langchain-local-researcher",
@@ -4715,10 +5430,10 @@
    "repo_name": "local-deep-researcher",
    "commit": "96555649619b9c482442f2cba043312bd7692507",
    "source_base": "https://github.com/langchain-ai/local-deep-researcher/blob/96555649619b9c482442f2cba043312bd7692507",
-   "scan_date": "2026-12-28T08:13:04.663Z",
-   "scan_duration_ms": 2419,
-   "engine_version": "0.9.0",
-   "app_version": "0.6.0",
+   "scan_date": "2026-12-28T18:08:49.480Z",
+   "scan_duration_ms": 2308,
+   "engine_version": "0.9.2",
+   "app_version": "0.6.2",
    "report": {
     "report_version": "4",
     "project": {
@@ -4860,9 +5575,9 @@
        "what": "The rules, gates and records. Free and open source."
       },
       {
-       "name": "VSL adapter for LangGraph",
+       "name": "Add checks to LangGraph",
        "url": "https://github.com/supersemantics/VSL-Langgraph",
-       "what": "Puts VSL-Core in front of LangGraph actions."
+       "what": "The setup guide for checking an action before your agent takes it."
       }
      ],
      "contact": "hello@supersemantics.org",
@@ -4938,7 +5653,19 @@
     "limits": "We read the code; we didn't run it, so we can miss things or get one wrong. We show checks we recognised, not whether they are good enough. If we didn't recognise a check, there may still be one: many teams build their own.",
     "notes": []
    }
-  }
+  },
+  "history": [
+   {
+    "date": "2026-12-28T08:13:04.663Z",
+    "by": "us",
+    "finished": true,
+    "commit": "96555649619b9c482442f2cba043312bd7692507",
+    "engine_version": "0.9.0",
+    "actions": 5,
+    "that_matter": 0,
+    "recognised": 0
+   }
+  ]
  },
  {
   "slug": "langchain-data-enrichment",
@@ -4951,10 +5678,10 @@
    "repo_name": "data-enrichment",
    "commit": "3adf240043190e3d57305414fa780b3193d7f569",
    "source_base": "https://github.com/langchain-ai/data-enrichment/blob/3adf240043190e3d57305414fa780b3193d7f569",
-   "scan_date": "2026-12-28T08:13:07.298Z",
-   "scan_duration_ms": 2634,
-   "engine_version": "0.9.0",
-   "app_version": "0.6.0",
+   "scan_date": "2026-12-28T18:08:52.253Z",
+   "scan_duration_ms": 2771,
+   "engine_version": "0.9.2",
+   "app_version": "0.6.2",
    "report": {
     "report_version": "4",
     "project": {
@@ -5080,9 +5807,9 @@
        "what": "The rules, gates and records. Free and open source."
       },
       {
-       "name": "VSL adapter for LangGraph",
+       "name": "Add checks to LangGraph",
        "url": "https://github.com/supersemantics/VSL-Langgraph",
-       "what": "Puts VSL-Core in front of LangGraph actions."
+       "what": "The setup guide for checking an action before your agent takes it."
       }
      ],
      "contact": "hello@supersemantics.org"
@@ -5154,6 +5881,18 @@
      "5 test files were left out."
     ]
    }
-  }
+  },
+  "history": [
+   {
+    "date": "2026-12-28T08:13:07.298Z",
+    "by": "us",
+    "finished": true,
+    "commit": "3adf240043190e3d57305414fa780b3193d7f569",
+    "engine_version": "0.9.0",
+    "actions": 4,
+    "that_matter": 0,
+    "recognised": 0
+   }
+  ]
  }
 ]

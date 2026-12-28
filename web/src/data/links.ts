@@ -7,21 +7,31 @@ export const CONTACT = 'hello@supersemantics.org';
 /** An email until there is a booking page. Put its address here when there is one. */
 export const DEMO = `mailto:${CONTACT}?subject=${encodeURIComponent('Book a demo')}&body=${encodeURIComponent('Hello,\n\nI would like a 30-minute demo of Super Semantics.\n\nMy company:\nWhat our agents do:\nTimes that suit me:\n')}`;
 
-/** What the scanner reads today, and the VSL adapter for each. */
+export interface Framework {
+  name: string;
+  /** Where to learn how to add VSL checks to it, one for each language. */
+  guides: { language: string; url: string }[];
+}
+const framework = (name: string, guides: Record<string, string>): Framework => ({
+  name, guides: Object.entries(guides).map(([language, repo]) => ({ language, url: `${GITHUB}/${repo}` })),
+});
+
+/** What the scanner reads today, in Python. */
 export const READS_TODAY = [
-  { name: 'LangGraph', url: `${GITHUB}/VSL-Langgraph` },
-  { name: 'LangChain', url: `${GITHUB}/VSL-LangChain` },
-  { name: 'OpenAI Agents SDK', url: `${GITHUB}/vsl-openai-agents` },
-  { name: 'CrewAI', url: `${GITHUB}/vsl-crewai` },
+  framework('LangGraph', { Python: 'VSL-Langgraph', TypeScript: 'VSL-Langgraphjs' }),
+  framework('LangChain', { Python: 'VSL-LangChain' }),
+  framework('OpenAI Agents SDK', { Python: 'vsl-openai-agents' }),
+  framework('CrewAI', { Python: 'vsl-crewai' }),
 ];
 
-/** Has a VSL adapter, but the scanner can't read it yet. */
+/** VSL works with these, but the scanner can't read them yet. Except for ROS 2, the CLI's report names them too, in the same words. */
 export const NOT_READ_YET = [
-  { name: 'Google ADK', url: `${GITHUB}/vsl-google-adk` },
-  { name: 'Microsoft Agent Framework', url: `${GITHUB}/VSL-Microsoft-agent-framework` },
-  { name: 'Microsoft Agent Governance Toolkit', url: `${GITHUB}/VSL-agent-governance-toolkit` },
-  { name: 'AWS Strands', url: `${GITHUB}/vsl-strands` },
-  { name: 'AWS AgentCore', url: `${GITHUB}/vsl-agentcore` },
+  framework('Google ADK', { Python: 'vsl-google-adk' }),
+  framework('Microsoft Agent Framework', { Python: 'VSL-Microsoft-agent-framework', '.NET': 'VSL-Microsoft-agent-framework.NET' }),
+  framework('Microsoft Agent Governance Toolkit', { Python: 'VSL-agent-governance-toolkit' }),
+  framework('AWS Strands', { Python: 'vsl-strands', TypeScript: 'vsl-strandsjs' }),
+  framework('AWS Bedrock AgentCore', { Python: 'vsl-agentcore', TypeScript: 'vsl-agentcorejs' }),
+  framework('ROS 2 (robots)', { Python: 'VSL-ROS2' }),
 ];
 
 /** A GitHub issue form with the scan already named. The visitor reads it and decides whether to post it. */

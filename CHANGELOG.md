@@ -2,6 +2,19 @@
 
 All notable changes to X-VERBA Free Scan. Versions follow [semantic versioning](https://semver.org/); the API and web packages share one version.
 
+## 0.6.2: the x-verba 0.9.2 scanner
+
+**Engine:** x-verba 0.9.2 (was 0.9.0).
+
+- An empty pause setting, such as `interrupt_before=[]`, no longer counts as a pause for a person.
+- Changes made through a shorter name are seen, with the check before them.
+- Running a command is no longer described as running SQL.
+- Links in the report say "Add checks to LangGraph" instead of "VSL adapter for LangGraph".
+- The first check to copy installs the OpenAI Agents SDK and CrewAI packages from PyPI, such as `pip install vsl-crewai`, instead of from GitHub.
+- The New scan page lists the frameworks and the language we can scan, and what we can't scan yet.
+- The Frameworks page links the TypeScript and .NET setup guides too, and says that VSL already works with the frameworks we can't scan yet. ROS 2, for robots, is now one of them.
+- **19 example reports** (was 18). The new one is OpenAI's larger airline demo. We scanned the others again on 0.9.2, and what they found didn't change.
+
 ## 0.6.1: clearer frameworks page, and a way back
 
 - The Frameworks page now says which agents we can scan as a plain list. Adding checks with VSL is a separate section below it, with a link to each framework's setup guide.
