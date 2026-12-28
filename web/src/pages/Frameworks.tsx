@@ -7,18 +7,25 @@ export default function Frameworks() {
     <Page title="Frameworks" intro="A framework is the toolkit your AI agent is built with. We can scan agents built with these.">
       <div className="grid items-start gap-6 lg:grid-cols-2">
         <List title="Ready to scan" note="If your agent is written in Python." items={READS_TODAY} ready />
-        <List title="Not yet" note="We can’t scan these today." items={NOT_READ_YET} />
+        <List title="Can’t scan yet" note="VSL already works with these. We can’t scan them yet, or agents written in TypeScript or C#." items={NOT_READ_YET} />
       </div>
       <p className="mt-4 text-sm text-soft">Need another one? <a href={`mailto:${CONTACT}`} className="text-mint hover:underline">{CONTACT}</a></p>
 
       <section className="mt-10 border-t border-line pt-8">
         <h2 className="text-lg font-semibold text-white">Want to add checks to your agent?</h2>
         <p className="mt-1 max-w-2xl text-sm text-soft">
-          That is a separate step, and you don&rsquo;t need it to scan. <Out href={CORE}>VSL</Out> is our free, open source way to check an action before your agent takes it. Pick your framework to open its setup guide on GitHub.
+          That is a separate step, and you don&rsquo;t need it to scan. <Out href={CORE}>VSL</Out> is our free, open source way to check an action before your agent takes it. Pick your language to open the setup guide on GitHub.
         </p>
-        <ul className="mt-4 flex flex-wrap gap-2">
+        <ul className="mt-4 grid gap-x-10 text-sm lg:grid-cols-2">
           {[...READS_TODAY, ...NOT_READ_YET].map((f) => (
-            <li key={f.name}><Out href={f.url} className="bar inline-block">{f.name}<span className="sr-only"> setup guide</span> <span aria-hidden="true" className="text-mint">&#8599;</span></Out></li>
+            <li key={f.name} className="flex items-center justify-between gap-3 border-b border-line py-2 text-mist">
+              {f.name}
+              <span className="flex shrink-0 gap-2">
+                {f.guides.map((g) => (
+                  <Out key={g.language} href={g.url} className="bar"><span className="sr-only">{f.name} setup guide for </span>{g.language} <span aria-hidden="true" className="text-mint">&#8599;</span></Out>
+                ))}
+              </span>
+            </li>
           ))}
         </ul>
       </section>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Out } from '../components/Text';
-import { CLI } from '../data/links';
+import { CLI, NOT_READ_YET, READS_TODAY } from '../data/links';
 
 /** One job: take the link. Everything else has its own page. */
 export default function Landing() {
@@ -45,12 +45,28 @@ export default function Landing() {
           <button type="submit" className="btn rounded-xl px-8 py-3.5 text-base">Scan</button>
         </div>
         <p id="repo-help" role={error ? 'alert' : undefined} className={`mt-3 text-sm ${error ? 'font-semibold text-white' : 'text-soft'}`}>
-          {error || <>Public Python projects. We read the code and never run it. Private code? <Out href={CLI}>Use the CLI</Out>.</>}
+          {error || <>Public projects only. We read the code and never run it. Private code? <Out href={CLI}>Use the CLI</Out>.</>}
         </p>
       </form>
-      <p className="mt-10 text-sm text-soft">
+      <dl className="mt-6 grid gap-x-5 gap-y-2 border-t border-line pt-5 text-left text-sm sm:grid-cols-[auto_1fr]">
+        <dt className="font-semibold text-white">Frameworks</dt>
+        <dd><Ticks items={READS_TODAY.map((f) => f.name)} /></dd>
+        <dt className="font-semibold text-white">Language</dt>
+        <dd><Ticks items={['Python']} /></dd>
+        <dt className="text-soft">Can&rsquo;t scan yet</dt>
+        <dd className="text-soft">TypeScript, C#, and {NOT_READ_YET.length} more frameworks that VSL already works with. <Link to="/frameworks" className="text-mint hover:underline">See the list</Link></dd>
+      </dl>
+      <p className="mt-8 text-sm text-soft">
         Just looking? <Link to="/examples" className="font-medium text-mint hover:underline">Open an example report</Link>
       </p>
     </div>
+  );
+}
+
+function Ticks({ items }: { items: string[] }) {
+  return (
+    <ul className="flex flex-wrap gap-x-5 gap-y-1 text-mist">
+      {items.map((name) => <li key={name}><span aria-hidden="true" className="mr-1.5 text-mint">{'\u2713'}</span>{name}</li>)}
+    </ul>
   );
 }

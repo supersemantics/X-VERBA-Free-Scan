@@ -27,19 +27,20 @@ The scan can miss things, and it often misses home-made approval steps. So when 
 
 **Public GitHub repositories only.** For private code, use the [X-VERBA CLI](https://github.com/supersemantics/X-verba-CLI) on your own computer.
 
-You don't need VSL to run a scan. A **VSL adapter** adds checks inside the framework you already use.
+You don't need VSL to run a scan. Adding checks is a separate step: each link in the last column opens the setup guide for that framework. VSL already works with the ones marked "Not yet"; it's only the scan that can't read them.
 
 | Framework | Free Scan | Add checks with |
 |---|---|---|
-| LangGraph | Python | [VSL-Langgraph](https://github.com/supersemantics/VSL-Langgraph) |
-| LangChain | Python | [VSL-LangChain](https://github.com/supersemantics/VSL-LangChain) |
-| OpenAI Agents SDK | Python | [vsl-openai-agents](https://github.com/supersemantics/vsl-openai-agents) |
-| CrewAI | Python | [vsl-crewai](https://github.com/supersemantics/vsl-crewai) |
-| Google ADK | Not yet | [vsl-google-adk](https://github.com/supersemantics/vsl-google-adk) |
+| LangGraph | Python | [Python](https://github.com/supersemantics/VSL-Langgraph), [TypeScript](https://github.com/supersemantics/VSL-Langgraphjs) |
+| LangChain | Python | [Python](https://github.com/supersemantics/VSL-LangChain) |
+| OpenAI Agents SDK | Python | [Python](https://github.com/supersemantics/vsl-openai-agents) |
+| CrewAI | Python | [Python](https://github.com/supersemantics/vsl-crewai) |
+| Google ADK | Not yet | [Python](https://github.com/supersemantics/vsl-google-adk) |
 | Microsoft Agent Framework | Not yet | [Python](https://github.com/supersemantics/VSL-Microsoft-agent-framework), [.NET](https://github.com/supersemantics/VSL-Microsoft-agent-framework.NET) |
-| Microsoft Agent Governance Toolkit | Not yet | [VSL-agent-governance-toolkit](https://github.com/supersemantics/VSL-agent-governance-toolkit) |
+| Microsoft Agent Governance Toolkit | Not yet | [Python](https://github.com/supersemantics/VSL-agent-governance-toolkit) |
 | AWS Strands | Not yet | [Python](https://github.com/supersemantics/vsl-strands), [TypeScript](https://github.com/supersemantics/vsl-strandsjs) |
-| AWS AgentCore | Not yet | [Python](https://github.com/supersemantics/vsl-agentcore), [TypeScript](https://github.com/supersemantics/vsl-agentcorejs) |
+| AWS Bedrock AgentCore | Not yet | [Python](https://github.com/supersemantics/vsl-agentcore), [TypeScript](https://github.com/supersemantics/vsl-agentcorejs) |
+| ROS 2 (robots) | Not yet | [Python](https://github.com/supersemantics/VSL-ROS2) |
 
 These links work:
 
@@ -69,7 +70,7 @@ Questions? [hello@supersemantics.org](mailto:hello@supersemantics.org)
 You need Node.js 22, Python 3.10 or later, and git.
 
 ```bash
-pip install "x-verba>=0.9.0"
+pip install "x-verba>=0.9.2"
 
 # Terminal 1: the API, on http://localhost:3001
 cd api
