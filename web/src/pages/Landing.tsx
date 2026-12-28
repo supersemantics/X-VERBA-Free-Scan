@@ -1,183 +1,130 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import GammaGauge from '../components/GammaGauge';
-import { getRecentScans } from '../lib/recentScans';
+import { useState, type FormEvent } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import GetInvolved from '../components/GetInvolved';
+import { Out } from '../components/Text';
 import { FEATURED_SCANS } from '../data/featuredScans';
-import { useSpotlight } from '../hooks/useSpotlight';
-
-function timeAgo(iso: string): string {
-  const ms = Date.now() - new Date(iso).getTime();
-  const hours = Math.floor(ms / 3_600_000);
-  if (hours < 1) return 'just now';
-  if (hours < 24) return `${hours}h ago`;
-  return `${Math.floor(hours / 24)}d ago`;
-}
+import { CLI, NOT_READ_YET, READS_TODAY } from '../data/links';
+import { getRecentScans } from '../lib/recentScans';
 
 export default function Landing() {
   const [repoUrl, setRepoUrl] = useState('');
   const [error, setError] = useState('');
-  const [openingFeatured, setOpeningFeatured] = useState<string | null>(null);
   const navigate = useNavigate();
-  const recentScans = getRecentScans();
-  const spotlight = useSpotlight();
+  const recent = getRecentScans();
 
-  // The server loads the same featured results at startup, so export,
-  // history and the shareable link all work without uploading anything.
-  const openFeatured = (slug: string) => {
-    const featured = FEATURED_SCANS.find((f) => f.slug === slug);
-    if (!featured) return;
-    setOpeningFeatured(slug);
-    // Only a summary is bundled; the report page fetches the full result.
-    navigate(`/results/${featured.result.scan_id}`);
-  };
-
-  const handleScan = () => {
-    const trimmed = repoUrl.trim();
-    if (!trimmed) {
-      setError('Paste a GitHub repository link to scan');
+  const scan = (event: FormEvent) => {
+    event.preventDefault();
+    const link = repoUrl.trim();
+    // A light check only: the server understands every shape GitHub links come
+    // in and says precisely what is wrong when it can't use one.
+    if (!/github\.com[/:]/i.test(link) && !/^[\w.-]+\/[\w.-]+\/?$/.test(link)) {
+      setError('Paste a GitHub link, like https://github.com/org/repo');
       return;
     }
-    // Light check only: the server understands every shape GitHub links come
-    // in (org/repo, github.com/…, branch, folder and file links) and gives a
-    // precise message when it can't use one.
-    if (!/github\.com[/:]/i.test(trimmed) && !/^[\w.-]+\/[\w.-]+\/?$/.test(trimmed)) {
-      setError('Paste a GitHub link, e.g. https://github.com/org/repo, a branch link (…/tree/<branch>), or just org/repo');
-      return;
-    }
-    setError('');
-    navigate('/scanning', { state: { repoUrl: trimmed } });
+    navigate('/scanning', { state: { repoUrl: link } });
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-[70vh]">
-      {/* Hero */}
-      <div className="text-center mb-12">
-        <h1 className="font-display text-6xl font-bold mb-3 tracking-tight">
-          <span className="bg-gradient-to-r from-white via-white to-verba-accent bg-clip-text text-transparent">
-            X-VERBA
-          </span>
-        </h1>
-        <p className="font-display text-xl font-medium text-verba-muted tracking-tight">
-          Agent Governance Scanner
-        </p>
-        <p className="text-sm text-verba-muted mt-2 max-w-md mx-auto">
-          Find governance gaps in your AI agents before they act.
-          <br />
-          Scan &rarr; See Problem &rarr; Export Solution.
-        </p>
-      </div>
-
-      {/* Featured scans — real, pre-computed results on real public agent apps */}
-      <div className="w-full max-w-3xl mb-10">
-        <h3 className="text-sm text-verba-muted mb-3 text-center">See it on real AI agents</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {FEATURED_SCANS.map(({ slug, blurb, result }) => (
-            <button
-              key={slug}
-              onClick={() => openFeatured(slug)}
-              onMouseMove={spotlight.onMouseMove}
-              disabled={openingFeatured !== null}
-              className={`text-left bg-verba-surface border border-verba-border hover:border-verba-accent rounded-xl p-4 transition-all hover:-translate-y-0.5 disabled:opacity-60 disabled:hover:translate-y-0 ${spotlight.className}`}
-            >
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-medium text-white">{result.repo_name}</span>
-                <GammaGauge value={result.gamma} size="sm" />
-              </div>
-              <p className="text-xs text-verba-muted mb-3">{blurb}</p>
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                {result.agent_actions && result.agent_actions.total.total > 0 ? (
-                  <span
-                    className={`px-2 py-0.5 rounded-full ${
-                      result.agent_actions.total.governed === result.agent_actions.total.total
-                        ? 'bg-verba-green/20 text-verba-green'
-                        : 'bg-verba-red/20 text-verba-red'
-                    }`}
-                  >
-                    {result.agent_actions.total.governed}/{result.agent_actions.total.total} agent actions governed
-                  </span>
-                ) : (
-                  <span className="bg-verba-red/20 text-verba-red px-2 py-0.5 rounded-full">
-                    {result.severity_breakdown.critical} critical
-                  </span>
-                )}
-                <span className="text-verba-muted">{result.files_scanned.toLocaleString()} files scanned</span>
-              </div>
-              {openingFeatured === slug && (
-                <p className="text-xs text-verba-accent mt-2">Loading&hellip;</p>
-              )}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Scan Input */}
-      <div className="w-full max-w-lg">
-        <div
-          onMouseMove={spotlight.onMouseMove}
-          className={`bg-verba-surface border border-verba-border rounded-2xl p-6 ${spotlight.className}`}
-        >
-          <label className="block text-sm text-verba-muted mb-2">
-            Or paste your own GitHub link
-          </label>
-          <input
-            type="text"
-            inputMode="url"
-            autoCapitalize="off"
-            autoCorrect="off"
-            spellCheck={false}
-            value={repoUrl}
-            onChange={(e) => { setRepoUrl(e.target.value); setError(''); }}
-            onKeyDown={(e) => e.key === 'Enter' && handleScan()}
-            placeholder="https://github.com/org/repo  or  org/repo"
-            className="w-full bg-verba-bg border border-verba-border rounded-lg px-4 py-3 text-white placeholder-verba-muted/50 focus:outline-none focus:border-verba-accent transition-colors font-mono text-sm"
-          />
-          {error && (
-            <p className="text-verba-red text-xs mt-2">{error}</p>
-          )}
-          <button
-            onClick={handleScan}
-            className="w-full mt-4 bg-verba-accent hover:bg-verba-accent/90 text-verba-bg font-semibold py-3 rounded-lg transition-all hover:shadow-lg hover:shadow-verba-accent/20"
-          >
-            Scan
-          </button>
-          <p className="mt-3 text-xs text-verba-muted text-center">
-            Public GitHub repositories only. No sign-in needed. For private code, run the{' '}
-            <a
-              href="https://github.com/supersemantics/X-verba-CLI"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-verba-accent hover:underline"
-            >
-              x-verba CLI
-            </a>{' '}
-            locally.
+    <div>
+      <section className="grid gap-10 py-4 md:py-10 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14">
+        <div className="min-w-0">
+          <p className="label">Free scan for AI agents</p>
+          <h1 className="mt-3 text-[1.75rem] md:text-4xl font-semibold text-white leading-tight">
+            What can your AI agent do before anyone <span className="text-lime">checks</span>?
+          </h1>
+          <p className="mt-3 text-soft">
+            Paste a GitHub link. We list the actions your agent can take, show the checks we recognise, and help you add the first one.
           </p>
-        </div>
-      </div>
-
-      {/* Your recent scans — real, from this browser's own history only */}
-      {recentScans.length > 0 && (
-        <div className="w-full max-w-lg mt-8">
-          <div className="border-t border-verba-border pt-6">
-            <h3 className="text-sm text-verba-muted mb-3">Your recent scans</h3>
-            <div className="space-y-2">
-              {recentScans.map((scan) => (
-                <button
-                  key={scan.repoUrl}
-                  onClick={() => setRepoUrl(scan.repoUrl)}
-                  className="w-full flex items-center justify-between p-3 rounded-lg hover:bg-verba-surface border border-transparent hover:border-verba-border transition-all text-left"
-                >
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm text-white">{scan.repoName}</span>
-                    <span className="text-xs text-verba-muted">({timeAgo(scan.scannedAt)})</span>
-                  </div>
-                  <GammaGauge value={scan.gamma} size="sm" />
-                </button>
+          <form onSubmit={scan} className="mt-6">
+            <label htmlFor="repo" className="block text-xs text-soft mb-2">Public GitHub repository, branch or folder</label>
+            <div className="flex flex-col sm:flex-row gap-2">
+              <input
+                id="repo" type="text" inputMode="url" autoCapitalize="off" autoCorrect="off" spellCheck={false}
+                value={repoUrl} onChange={(e) => { setRepoUrl(e.target.value); setError(''); }}
+                placeholder="https://github.com/org/repo" aria-invalid={Boolean(error)} aria-describedby="repo-help"
+                className="min-w-0 flex-1 rounded-lg border border-line bg-panel px-4 py-2.5 text-base sm:text-sm text-white placeholder-soft/60 focus:outline-none focus:border-mint"
+              />
+              <button type="submit" className="btn px-7">Scan</button>
+            </div>
+            <p id="repo-help" className={`mt-3 text-xs leading-relaxed ${error ? 'text-white' : 'text-soft'}`}>
+              {error || <>Public repositories only. No sign-in. We read the code and never run it. Private code? Use the <Out href={CLI}>X-VERBA CLI</Out> on your own computer.</>}
+            </p>
+          </form>
+          {recent.length > 0 && (
+            <div className="mt-5 flex flex-wrap items-center gap-2 text-xs">
+              <span className="text-soft" title="Kept in this browser only">Scan again</span>
+              {recent.map((r) => (
+                <button key={r.repoUrl} type="button" onClick={() => navigate('/scanning', { state: { repoUrl: r.repoUrl } })} className="pill">{r.repoName}</button>
               ))}
             </div>
-          </div>
+          )}
         </div>
-      )}
+        <Examples />
+      </section>
+      <Frameworks />
+      <GetInvolved />
     </div>
+  );
+}
+
+/** Real reports to try before scanning anything of your own. */
+function Examples() {
+  const [picked, setPicked] = useState(0);
+  const example = FEATURED_SCANS[picked];
+  return (
+    <div className="card min-w-0 p-5 sm:p-6">
+      <h2 className="label">Try a real report</h2>
+      <div role="group" aria-label="Example agents" className="mt-3 flex flex-wrap gap-2">
+        {FEATURED_SCANS.map((f, i) => (
+          <button key={f.slug} type="button" aria-pressed={i === picked} onClick={() => setPicked(i)} className="pill">{f.title}</button>
+        ))}
+      </div>
+      <div key={example.slug} className="rise" aria-live="polite">
+        <p className="mt-5 text-sm text-soft lg:min-h-[2.5rem]">{example.blurb}</p>
+        <dl className="mt-4 grid grid-cols-3 gap-2">
+          {([
+            [example.actions, example.actions === 1 ? 'action' : 'actions'],
+            [example.that_matter, example.that_matter === 1 ? 'that matters' : 'that matter'],
+            [example.recognised, example.recognised === 1 ? 'check recognised' : 'checks recognised'],
+          ] as const).map(([n, what], i) => (
+            <div key={i} className={`flex flex-col-reverse justify-end rounded-xl border px-3 py-3 ${i === 1 ? 'border-sage bg-forest' : 'border-line bg-night'}`}>
+              <dt className={`text-xs ${i === 1 ? 'text-white' : 'text-soft'}`}>{what}</dt>
+              <dd className="text-xl font-semibold tabular-nums text-white">{n}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <span className="text-xs text-soft">Built with {example.frameworks.join(', ')}</span>
+          <Link to={`/results/${example.scan_id}`} className="btn">Open this report</Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Frameworks() {
+  const [later, setLater] = useState(false);
+  return (
+    <section className="mt-10">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-xl font-semibold text-white">What you can scan</h2>
+        <div role="group" aria-label="Frameworks" className="flex gap-2">
+          <button type="button" aria-pressed={!later} onClick={() => setLater(false)} className="pill">Today, in Python</button>
+          <button type="button" aria-pressed={later} onClick={() => setLater(true)} className="pill">Not yet</button>
+        </div>
+      </div>
+      <p className="mt-2 text-sm text-soft max-w-2xl">
+        {later ? 'We can’t scan these yet, but VSL already works there.' : 'You don’t need VSL to run a scan.'} Each link opens the VSL adapter that adds checks inside that framework.
+      </p>
+      <ul key={String(later)} className="rise mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        {(later ? NOT_READ_YET : READS_TODAY).map((f) => (
+          <li key={f.name}>
+            <Out href={f.url} className="card flex h-full items-center justify-between gap-3 px-4 py-3 text-sm text-mist transition-colors hover:border-mint">
+              <span>{f.name}</span><span className="shrink-0 text-xs text-mint">Adapter</span>
+            </Out>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

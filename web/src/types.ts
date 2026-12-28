@@ -1,76 +1,75 @@
-// ── X-VERBA MVP1 Types ──────────────────────────────────────────────────────
+// The report `x-verba scan --format json` writes (report_version 4), and the
+// envelope the API puts around it.
 
-export interface UngovernedNode {
-  file: string;
-  line: number;
-  code: string;
-  drift_class: string;
-  drift_class_name: string;
-  severity: 'critical' | 'high' | 'medium';
-  recommendation: string;
-  issue: string;
-  provider: string;
-  confidence: 'high' | 'medium';
-  /** Link to the line on GitHub. */
-  source_url?: string;
-}
+export type Group =
+  | 'changes_something' | 'runs_code' | 'hands_over' | 'asks_a_person' | 'only_calls_ai' | 'only_reads' | 'you_decide';
 
-/** One decision point Structural Gamma counts (CLI 0.7.0+). */
-export interface BreakdownItem {
-  /** "agent_tool", "model_call", or the decision type of other code (e.g. "conditional_branch"). */
-  kind: string;
+export type CheckKind =
+  | 'person_approves' | 'framework_guardrail' | 'vsl_gate' | 'own_rule' | 'cannot_match' | 'not_recognised';
+
+export interface Action {
   name: string;
-  file: string;
-  line: number;
-  consequence_types: string[];
-  governed: boolean;
-  checkpoint: { type: string | null; strength: number | null; evidence: string | null } | null;
-  source_url?: string;
-}
-
-export interface DriftClassSummary {
-  [code: string]: number;
-}
-
-export interface SeverityBreakdown {
-  critical: number;
-  high: number;
-  medium: number;
-}
-
-export type ExportFormat = 'yaml' | 'json' | 'txt' | 'md';
-
-export interface AgentActionCount {
-  governed: number;
-  total: number;
-}
-
-export interface AgentActions {
-  tools: AgentActionCount;
-  model_calls: AgentActionCount;
-  total: AgentActionCount;
-}
-
-export interface VslGate {
-  kind: string;
-  name: string | null;
+  plain: string;
+  group: Group;
+  why: string;
   location: string;
-  source_url?: string;
+  check: { kind: CheckKind; note: string };
 }
 
-/** A human-approval mechanism found in the code (CLI 0.7.0+). */
-export interface HumanAuthorisation {
-  kind: string;
+export interface AiCall {
+  name: string;
+  plain: string;
   location: string;
-  evidence: string;
-  source_url?: string;
+  role: 'decides' | 'output' | 'unsure';
+  what: string;
+  models: string[];
 }
 
-export interface VslSummary {
-  detected: boolean;
-  gates_total: number;
-  gates_by_kind: Record<string, number>;
-  gates: VslGate[];
+export interface Report {
+  report_version: string;
+  project: { name: string; frameworks: string[]; language: string; files_read: number };
+  overview: Record<Group, number> & {
+    headline: string;
+    /** The same words the CLI's report uses. */
+    found: string;
+    ai_model_in_words: string;
+    ai_calls_in_words: string;
+    question: string;
+    ai_models: { name: string; made_by: string; runs: string; can_be_changed_by_a_setting: boolean }[];
+    actions: number;
+    that_matter: number;
+    that_matter_with_a_check_we_recognised: number;
+    pauses_we_could_not_match: boolean;
+    ai_calls: number;
+    ai_calls_that_decide: number;
+    ai_calls_that_only_write: number;
+  };
+  findings: {
+    actions: Action[];
+    ai_calls: AiCall[];
+    vsl: { construct: string; name: string; does: string; location: string; used: boolean }[];
+  };
+  how_to_fix: {
+    decide_first: { question: string; detail: string }[];
+    links: { name: string; url: string; what: string }[];
+    contact: string;
+    first_check?: { action: string; construct: string; where: string; install: string; example: string };
+  };
+  /** One refund agent with and without VSL, saved from a real run. The same in every report. */
+  see_vsl_work: {
+    rule: string;
+    vsl_core_version: string;
+    link: string;
+    cases: {
+      title: string;
+      story: string;
+      call: { customer: string; order_id: string; amount: number };
+      without_vsl: { paid: number };
+      with_vsl: { paid: number; message: string; enforcement: string; record_intact: boolean };
+    }[];
+  };
+  limits: string;
+  notes: string[];
 }
 
 export interface ScanResult {
@@ -78,46 +77,14 @@ export interface ScanResult {
   repo: string;
   repo_name: string;
   branch?: string;
-  gamma: number;
-  gamma_status: 'BELOW_THRESHOLD' | 'PARTIAL_COVERAGE' | 'ABOVE_THRESHOLD' | 'NO_AI_INTEGRATIONS';
-  files_scanned: number;
-  files_affected: number;
-  ungoverned_nodes: UngovernedNode[];
-  drift_class_summary: DriftClassSummary;
-  severity_breakdown: SeverityBreakdown;
-  frameworks_detected: string[];
-  contract_size_kb: number;
-  /** @deprecated Was an estimate, not a count; no longer produced (0.4.0). */
-  test_cases_count?: number;
-  pre_nodes_count: number;
-  stabilisation_operators_count: number;
+  subdir?: string;
+  commit?: string;
+  source_base: string;
   scan_date: string;
   scan_duration_ms: number;
-  agent_actions?: AgentActions;
-  vsl?: VslSummary;
-  /** Human-approval mechanisms the CLI recognised (CLI 0.7.0+). */
-  human_authorisations?: HumanAuthorisation[];
-  /** Every decision point behind the Governance Score, governed or not (CLI 0.7.0+). */
-  breakdown?: BreakdownItem[];
-  /** Folder scanned, when the link pointed at one (…/tree/<branch>/<folder>). */
-  subdir?: string;
-  /** x-verba engine version that produced this result. */
   engine_version?: string;
-  /** Free Scan app version that produced this result. */
-  app_version?: string;
+  app_version: string;
+  report: Report;
 }
 
-export interface ScanHistoryEntry {
-  scan_id: string;
-  date: string;
-  gamma: number;
-  node_count: number;
-}
-
-export interface ScanProgress {
-  status: 'connecting' | 'cloning' | 'scanning' | 'analyzing' | 'complete' | 'error';
-  progress: number;
-  message: string;
-  files_found?: number;
-  ai_nodes_found?: number;
-}
+export type ExportFormat = 'md' | 'json' | 'yaml' | 'toml';

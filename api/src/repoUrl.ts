@@ -123,9 +123,10 @@ export function resolveRef(
   return null;
 }
 
-export function buildTarget(parsed: ParsedRepo, branch?: string, subdir?: string): RepoTarget {
+/** `commit` pins the links to the exact version we read, so they still point at the right line after the project changes. */
+export function buildTarget(parsed: ParsedRepo, branch?: string, subdir?: string, commit?: string): RepoTarget {
   const { owner, repo } = parsed;
-  const ref = branch ? encodeURI(branch) : 'HEAD';
+  const ref = commit ?? (branch ? encodeURI(branch) : 'HEAD');
   const sub = subdir ? `/${subdir.split('/').map(encodeURIComponent).join('/')}` : '';
   const label = [branch, subdir].filter(Boolean).join(': ');
   return {

@@ -1,4 +1,4 @@
-import type { ExportFormat, ScanResult, ScanHistoryEntry } from '../types';
+import type { ExportFormat, ScanResult } from '../types';
 
 const API_BASE = `${import.meta.env.BASE_URL}api`.replace(/\/$/, '');
 
@@ -15,16 +15,10 @@ export async function startScan(repoUrl: string): Promise<ScanResult> {
   return res.json();
 }
 
-export async function getContract(scanId: string, format: ExportFormat = 'yaml'): Promise<string> {
-  const res = await fetch(`${API_BASE}/contract/${encodeURIComponent(scanId)}?format=${format}`);
-  if (!res.ok) throw new Error('Failed to fetch contract');
+export async function getReportFile(scanId: string, format: ExportFormat): Promise<string> {
+  const res = await fetch(`${API_BASE}/report/${encodeURIComponent(scanId)}?format=${format}`);
+  if (!res.ok) throw new Error('Failed to fetch the report');
   return res.text();
-}
-
-export async function getScanHistory(repo: string): Promise<ScanHistoryEntry[]> {
-  const res = await fetch(`${API_BASE}/scans/${encodeURIComponent(repo)}`);
-  if (!res.ok) throw new Error('Failed to fetch scan history');
-  return res.json();
 }
 
 /** A stored result by ID, or null if the server no longer has it. */

@@ -21,6 +21,9 @@ export const MESSAGES = {
   folderNotFound: (dir: string) => `Folder “${dir}” wasn’t found on that branch.`,
   timeout: 'The repository took too long to download or scan. Very large repositories may not finish on Free Scan; try a branch or folder link, or run the x-verba CLI locally.',
   engine: 'The scan engine couldn’t analyse this repository. Please try again, or run the x-verba CLI locally to see the full error.',
+  busy: 'Free Scan is busy right now. Please try again in a minute.',
+  badRequest: 'We couldn’t read that request.',
+  notFoundHere: 'There’s nothing at this address.',
   generic: 'The scan failed. Please try again in a moment.',
 } as const;
 
