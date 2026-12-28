@@ -9,7 +9,6 @@ const MAX_ENTRIES = 5;
 export interface RecentScan {
   repoName: string;
   repoUrl: string;
-  gamma: number;
   scannedAt: string;
 }
 
@@ -22,10 +21,10 @@ export function getRecentScans(): RecentScan[] {
   }
 }
 
-export function saveRecentScan(repoName: string, repoUrl: string, gamma: number): void {
+export function saveRecentScan(repoName: string, repoUrl: string): void {
   try {
     const existing = getRecentScans().filter((s) => s.repoUrl !== repoUrl);
-    const updated = [{ repoName, repoUrl, gamma, scannedAt: new Date().toISOString() }, ...existing].slice(0, MAX_ENTRIES);
+    const updated = [{ repoName, repoUrl, scannedAt: new Date().toISOString() }, ...existing].slice(0, MAX_ENTRIES);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
   } catch {
     // localStorage unavailable (private browsing, etc.) — silently skip.

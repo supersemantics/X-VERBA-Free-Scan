@@ -1,1115 +1,469 @@
-import { useState, useEffect } from 'react';
-import { useParams, useLocation, useNavigate, Link } from 'react-router-dom';
-import GammaGauge from '../components/GammaGauge';
-import FindingCard from '../components/FindingCard';
-import TrendChart from '../components/TrendChart';
-import GlossaryTerm from '../components/GlossaryTerm';
-import { useSpotlight } from '../hooks/useSpotlight';
-import { getContract, getScan, getScanHistory } from '../api/client';
-import type {
-  AgentActions,
-  BreakdownItem,
-  HumanAuthorisation,
-  ScanResult,
-  UngovernedNode,
-  ScanHistoryEntry,
-  ExportFormat,
-  VslSummary,
-} from '../types';
-import SourceLink from '../components/SourceLink';
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
+import { getReportFile, getScan } from '../api/client';
+import GetInvolved from '../components/GetInvolved';
+import { sourceUrl } from '../components/SourceLink';
+import { Code, Out, Rich } from '../components/Text';
+import VslDemo from '../components/VslDemo';
+import type { Action, AiCall, CheckKind, ExportFormat, Group, Report, ScanResult } from '../types';
 
-type Tab = 'overview' | 'findings' | 'history';
-type SortKey = 'severity' | 'file' | 'type';
-/** Which findings to show when a number on the overview is clicked. */
-type FindingsFilter = { severity?: 'critical' | 'high' | 'medium'; driftClass?: string; file?: string; label?: string };
-
-const severityOrder = { critical: 0, high: 1, medium: 2 };
-
-const EXPORT_FORMATS: { value: ExportFormat; label: string; mime: string; ext: string }[] = [
-  { value: 'yaml', label: 'YAML', mime: 'text/yaml', ext: 'yaml' },
-  { value: 'json', label: 'JSON', mime: 'application/json', ext: 'json' },
-  { value: 'txt', label: 'TXT', mime: 'text/plain', ext: 'txt' },
-  { value: 'md', label: 'MD report', mime: 'text/markdown', ext: 'md' },
-];
-
-function sortNodes(nodes: UngovernedNode[], sortKey: SortKey): UngovernedNode[] {
-  return [...nodes].sort((a, b) => {
-    if (sortKey === 'severity') return severityOrder[a.severity] - severityOrder[b.severity];
-    if (sortKey === 'file') return a.file.localeCompare(b.file);
-    return a.drift_class.localeCompare(b.drift_class);
-  });
-}
-
-const TABS: { key: Tab; label: string }[] = [
+const TABS = [
   { key: 'overview', label: 'Overview' },
-  { key: 'findings', label: 'Recommended fixes' },
-  { key: 'history', label: 'History' },
+  { key: 'found', label: 'What we found' },
+  { key: 'fix', label: 'How to fix it' },
+  { key: 'vsl', label: 'See VSL work' },
+] as const;
+type Tab = (typeof TABS)[number]['key'];
+/** Opens a tab. `show` picks a group in What we found, or a step in How to fix it. */
+type Open = (tab: Tab, show?: string, focus?: boolean) => void;
+
+const FORMATS: { value: ExportFormat; label: string }[] = [
+  { value: 'md', label: 'Markdown' }, { value: 'json', label: 'JSON' }, { value: 'yaml', label: 'YAML' }, { value: 'toml', label: 'TOML' },
 ];
+
+const GROUPS: { key: Group; title: string; intro: string }[] = [
+  { key: 'changes_something', title: 'Looks like it changes something', intro: '' },
+  { key: 'runs_code', title: 'Runs code or commands', intro: '' },
+  { key: 'you_decide', title: 'You decide', intro: 'The code doesn’t say clearly enough. Do any of these change something?' },
+  { key: 'hands_over', title: 'Hands over to another agent', intro: 'The next agent may be able to do things this one can’t.' },
+  { key: 'asks_a_person', title: 'Asks a person', intro: '' },
+  { key: 'only_calls_ai', title: 'Only calls the AI', intro: '' },
+  { key: 'only_reads', title: 'Only reads', intro: '' },
+];
+
+const CHECKS: Record<CheckKind, string> = {
+  person_approves: 'A person approves', framework_guardrail: 'Framework guardrail', vsl_gate: 'VSL gate',
+  own_rule: 'Its own code', cannot_match: 'Can’t tell', not_recognised: 'We didn’t recognise one',
+};
 
 export default function Results() {
   const { scanId } = useParams();
-  const location = useLocation();
-  const navigate = useNavigate();
-  const stateResult = (location.state as { result?: ScanResult })?.result;
-  // Opened from a link or refreshed: there's no in-page result, so ask the
-  // server, which keeps recent results until it's redeployed.
+  const passed = (useLocation().state as { result?: ScanResult } | null)?.result;
+  // Opened from a link or refreshed: ask the server, which keeps recent
+  // results until it is redeployed.
   const [fetched, setFetched] = useState<ScanResult | null>(null);
-  const [loadState, setLoadState] = useState<'idle' | 'loading' | 'missing' | 'error'>(stateResult ? 'idle' : 'loading');
-  useEffect(() => {
-    if (stateResult || !scanId) return;
-    let cancelled = false;
-    setLoadState('loading');
-    getScan(scanId)
-      .then((r) => {
-        if (cancelled) return;
-        setFetched(r);
-        setLoadState(r ? 'idle' : 'missing');
-      })
-      .catch(() => !cancelled && setLoadState('error'));
-    return () => {
-      cancelled = true;
-    };
-  }, [scanId, stateResult]);
-  const result = stateResult ?? fetched ?? undefined;
-  const [tab, setTab] = useState<Tab>('overview');
-  const [findingsFilter, setFindingsFilter] = useState<FindingsFilter>({});
-  const [findingsSort, setFindingsSort] = useState<SortKey>('severity');
+  const [problem, setProblem] = useState<'' | 'missing' | 'error'>('');
+  const result = passed?.scan_id === scanId ? passed : fetched?.scan_id === scanId ? fetched : null;
 
-  const openFindings = (filter: FindingsFilter = {}, sort: SortKey = 'severity') => {
-    setFindingsFilter(filter);
-    setFindingsSort(sort);
-    setTab('findings');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  useEffect(() => {
+    if (result || !scanId) return;
+    let stale = false;
+    setProblem('');
+    getScan(scanId)
+      .then((r) => { if (!stale) { setFetched(r); if (!r) setProblem('missing'); } })
+      .catch(() => { if (!stale) setProblem('error'); });
+    return () => { stale = true; };
+  }, [scanId, result]);
 
   if (!result) {
-    if (loadState === 'loading') {
-      return <div className="text-center py-20 text-verba-muted">Loading report…</div>;
-    }
+    if (!problem) return <p className="py-20 text-center text-soft">Loading the report</p>;
     return (
-      <div className="text-center py-20 max-w-md mx-auto">
-        <p className="text-white font-semibold mb-2">
-          {loadState === 'error' ? 'Couldn’t reach Free Scan to load this report.' : 'This report is no longer available.'}
+      <div className="py-20 max-w-md mx-auto text-center">
+        <h1 className="text-xl font-semibold text-white">{problem === 'error' ? 'We couldn’t load this report' : 'This report is gone'}</h1>
+        <p className="mt-3 text-soft">
+          {problem === 'error' ? 'Check your connection and refresh the page.' : 'We keep reports for a short time only. Scan the repository again to get a fresh one.'}
         </p>
-        <p className="text-sm text-verba-muted">
-          {loadState === 'error'
-            ? 'Check your connection and refresh the page.'
-            : 'Free Scan keeps recent results for a limited time, and clears them when the site is updated. Scan the repository again to get a fresh report, or download the contract next time to keep a copy.'}
-        </p>
-        <button onClick={() => navigate('/')} className="mt-4 text-verba-accent hover:underline">
-          Start a new scan
-        </button>
+        <Link to="/" className="btn mt-6">New scan</Link>
       </div>
     );
   }
+  return <ReportView key={result.scan_id} scan={result} />;
+}
 
-  const noAi = result.gamma_status === 'NO_AI_INTEGRATIONS';
+function ReportView({ scan }: { scan: ScanResult }) {
+  const { report } = scan;
+  const [params, setParams] = useSearchParams();
+  const asked = params.get('tab');
+  const tab: Tab = TABS.find((t) => t.key === asked)?.key ?? 'overview';
+  const tabs = useRef<Partial<Record<Tab, HTMLButtonElement | null>>>({});
+  const open: Open = (next, show, focus = false) => {
+    setParams({ ...(next !== 'overview' && { tab: next }), ...(show && { show }) }, { replace: true, state: { result: scan } });
+    if (focus) tabs.current[next]?.focus();
+    else window.scrollTo({ top: 0 });
+  };
+  const arrows = (event: KeyboardEvent) => {
+    const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    if (!step) return;
+    event.preventDefault();
+    const at = TABS.findIndex((t) => t.key === tab);
+    open(TABS[(at + step + TABS.length) % TABS.length].key, undefined, true);
+  };
 
   return (
     <div>
-      {/* Header */}
-      <div className="mb-6">
-        <div className="flex items-center gap-2 text-sm text-verba-muted mb-1">
-          <Link to="/" className="hover:text-white transition-colors">Home</Link>
-          <span>/</span>
-          <span className="text-white">{result.repo_name}</span>
-        </div>
-        <h1 className="font-display text-2xl font-bold text-white tracking-tight">X-VERBA Governance Report</h1>
-        {(result.branch || result.subdir) && (
-          <p className="text-xs text-verba-muted mt-1 flex flex-wrap gap-x-3 gap-y-1">
-            {result.branch && (
-              <span>
-                Branch <span className="font-mono text-white bg-verba-bg border border-verba-border px-1.5 py-0.5 rounded">{result.branch}</span>
-              </span>
-            )}
-            {result.subdir && (
-              <span>
-                Folder <span className="font-mono text-white bg-verba-bg border border-verba-border px-1.5 py-0.5 rounded">{result.subdir}/</span>
-              </span>
-            )}
-          </p>
-        )}
-        <p className="text-sm text-verba-muted mt-1">
-          Scanned {result.files_scanned} files &middot; {new Date(result.scan_date).toLocaleDateString()}
-          {result.scan_duration_ms > 0 && <> &middot; {(result.scan_duration_ms / 1000).toFixed(1)}s</>}
-          {' '}&middot; {result.engine_version ? <>x-verba {result.engine_version}</> : <>engine version not recorded</>}
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="min-w-0">
+      <p className="label">Scan report</p>
+      <h1 className="mt-1 text-xl font-semibold text-white break-words">{scan.repo_name}</h1>
+      <p className="mt-1 text-xs text-soft break-words">
+        {report.project.files_read} Python {report.project.files_read === 1 ? 'file' : 'files'} read &middot; {new Date(scan.scan_date).toLocaleDateString()}{scan.commit && <> &middot; version {scan.commit.slice(0, 7)}</>}
+      </p>
+      </div>
+      <Exports scan={scan} />
       </div>
 
-      {/* Tabs */}
-      <div className="flex items-center gap-6 border-b border-verba-border mb-8">
+      <div role="tablist" aria-label="Report" onKeyDown={arrows} className="mt-6 grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:flex sm:gap-7 border-b border-line">
         {TABS.map(({ key, label }) => (
           <button
-            key={key}
-            onClick={() => {
-              if (key === 'findings') setFindingsFilter({});
-              setTab(key);
-            }}
-            className={`text-sm pb-3 -mb-px border-b-2 transition-colors ${
-              tab === key
-                ? 'border-verba-accent text-white font-medium'
-                : 'border-transparent text-verba-muted hover:text-white'
-            }`}
+            key={key} ref={(el) => { tabs.current[key] = el; }} type="button" role="tab" id={`tab-${key}`}
+            aria-selected={tab === key} aria-controls="panel" tabIndex={tab === key ? 0 : -1} onClick={() => open(key)}
+            className={`whitespace-nowrap py-2.5 border-b-2 transition-colors ${tab === key ? 'border-mint text-white font-semibold' : 'border-transparent text-soft hover:text-white'}`}
           >
             {label}
-            {key === 'findings' && result.ungoverned_nodes.length > 0 && (
-              <span className="ml-2 text-xs bg-verba-red/20 text-verba-red px-1.5 py-0.5 rounded-full">
-                {result.ungoverned_nodes.length}
-              </span>
-            )}
           </button>
         ))}
       </div>
 
-      {tab === 'overview' && (
-        <OverviewTab result={result} noAi={noAi} navigate={navigate} openFindings={openFindings} />
-      )}
-      {tab === 'findings' && (
-        <FindingsTab
-          result={result}
-          scanId={scanId!}
-          filter={findingsFilter}
-          clearFilter={() => setFindingsFilter({})}
-          sortKey={findingsSort}
-          setSortKey={setFindingsSort}
-        />
-      )}
-      {tab === 'history' && <HistoryTab repoName={result.repo_name} />}
-    </div>
-  );
-}
-
-// ── Agent actions + VSL gates ─────────────────────────────────────────────────
-
-type Spotlight = ReturnType<typeof useSpotlight>;
-
-function AgentActionsCard({
-  actions,
-  items,
-  spotlight,
-  showItem,
-}: {
-  actions: AgentActions;
-  items: BreakdownItem[];
-  spotlight: Spotlight;
-  showItem: (item: BreakdownItem | null) => void;
-}) {
-  const { total, tools, model_calls } = actions;
-  const allGoverned = total.governed === total.total;
-  return (
-    <div
-      onMouseMove={spotlight.onMouseMove}
-      className={`bg-verba-surface border border-verba-border rounded-xl p-5 ${spotlight.className}`}
-    >
-      <h3 className="text-sm font-medium text-white mb-3">Agent Actions Governed</h3>
-      <button
-        type="button"
-        onClick={() => showItem(null)}
-        className={`text-3xl font-bold hover:underline ${allGoverned ? 'text-verba-green' : total.governed === 0 ? 'text-verba-red' : 'text-verba-amber'}`}
-        title="Show every agent action in the breakdown"
-      >
-        {total.governed} / {total.total}
-      </button>
-      <div className="text-xs text-verba-muted mt-2">
-        Tools the agent can call {tools.governed}/{tools.total} &middot; Model calls {model_calls.governed}/{model_calls.total}
+      <div role="tabpanel" id="panel" aria-labelledby={`tab-${tab}`} className="rise pt-6" key={tab}>
+        {tab === 'overview' && <Overview report={report} open={open} />}
+        {tab === 'found' && <Found report={report} base={scan.source_base} open={open} show={params.get('show') ?? 'all'} />}
+        {tab === 'fix' && <Fix report={report} open={open} show={params.get('show')} />}
+        {tab === 'vsl' && <VslDemo report={report} onFix={() => open('fix', 'check')} />}
       </div>
-      {items.length > 0 && (
-        <ul className="mt-3 space-y-1">
-          {items.map((item) => (
-            <li key={`${item.file}:${item.line}`}>
-              <button
-                type="button"
-                onClick={() => showItem(item)}
-                className="w-full flex items-center gap-2 text-left text-xs hover:bg-verba-bg rounded px-1 py-0.5"
-              >
-                <StatusIcon governed={item.governed} />
-                <span className="font-mono text-gray-200 truncate">{item.kind === 'model_call' ? item.name : `${item.name}()`}</span>
-                <span className="ml-auto text-verba-muted whitespace-nowrap">{item.governed ? 'governed' : 'not governed'}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
+      <GetInvolved scan={scan} />
     </div>
   );
 }
 
-function StatusIcon({ governed }: { governed: boolean }) {
-  return governed ? (
-    <span className="text-verba-green" aria-label="Governed">&#x2713;</span>
-  ) : (
-    <span className="text-verba-red" aria-label="Not governed">&#x2715;</span>
+/** Shows the whole file before anything is saved. The download is made from the text on screen, so the two always match. */
+function Exports({ scan }: { scan: ScanResult }) {
+  const [format, setFormat] = useState<ExportFormat>('md');
+  const [text, setText] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const latest = useRef<ExportFormat>('md');
+
+  const load = async (value: ExportFormat) => {
+    latest.current = value;
+    setFormat(value);
+    setText(null);
+    setFailed(false);
+    setCopied(false);
+    try {
+      const next = await getReportFile(scan.scan_id, value);
+      if (latest.current === value) setText(next);
+    } catch {
+      if (latest.current === value) setFailed(true);
+    }
+  };
+  const name = `${scan.report.project.name}-scan-report.${format}`;
+  const save = () => {
+    if (text === null) return;
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = name;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+  const size = text === null ? 0 : new Blob([text]).size;
+
+  return (
+    <div className="print:hidden">
+      <button type="button" onClick={() => { dialog.current?.showModal(); void load(format); }} className="quiet bg-panel">Preview and download</button>
+      <dialog
+        ref={dialog} aria-labelledby="preview-title"
+        onClick={(e) => { if (e.target === dialog.current) dialog.current.close(); }}
+        className="card m-auto w-[min(52rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-hidden p-0 text-mist backdrop:bg-black/70"
+      >
+        <div className="flex h-[min(44rem,calc(100dvh-2rem-2px))] flex-col p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="preview-title" className="text-base font-semibold text-white break-all">{name}</h2>
+            <div role="group" aria-label="File format" className="flex flex-wrap gap-2">
+              {FORMATS.map((f) => <button key={f.value} type="button" aria-pressed={f.value === format} onClick={() => load(f.value)} className="pill">{f.label}</button>)}
+            </div>
+          </div>
+          <p className="mt-2 text-xs text-soft" aria-live="polite">
+            {failed ? <span className="text-white">That didn&apos;t work. Scan again, then try once more.</span>
+              : text === null ? 'Getting the file'
+              : <>{size < 1024 ? `${size} bytes` : `${(size / 1024).toFixed(1)} KB`}. This is the whole file. It&apos;s plain text, so opening it runs nothing.</>}
+          </p>
+          <pre tabIndex={0} aria-label="File contents" className="mt-3 min-h-0 flex-1 overflow-auto rounded-lg border border-line bg-night p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap break-words">{text}</pre>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {text !== null && <button type="button" onClick={save} className="btn">Download</button>}
+            {text !== null && <button type="button" onClick={() => navigator.clipboard.writeText(text).then(() => setCopied(true), () => {})} className="quiet">{copied ? 'Copied' : 'Copy text'}</button>}
+            <button type="button" onClick={() => dialog.current?.close()} className="quiet">Close</button>
+          </div>
+        </div>
+      </dialog>
+    </div>
   );
 }
 
-// ── The decision points behind the Governance Score ──────────────────────────
+const many = (n: number, one: string, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
 
-const KIND_LABELS: Record<string, string> = {
-  agent_tool: 'Tool the agent can call',
-  model_call: 'AI model call',
-};
-
-const CONSEQUENCE_LABELS: Record<string, string> = {
-  external_api_call: 'External API call',
-  state_mutation: 'Changes stored data',
-  database_write: 'Database write',
-  file_write: 'File write',
-  irreversible_action: 'Irreversible action',
-};
-
-const GOVERNED_BAR = 0.7;
-const BREAKDOWN_PAGE = 100;
-
-function isAgentAction(item: BreakdownItem): boolean {
-  return item.kind === 'agent_tool' || item.kind === 'model_call';
+function Next({ onClick, children }: { onClick: () => void; children: ReactNode }) {
+  return <button type="button" onClick={onClick} className="btn mt-6">{children}</button>;
 }
 
-function kindLabel(item: BreakdownItem): string {
-  if (KIND_LABELS[item.kind]) return KIND_LABELS[item.kind];
-  const consequence = item.consequence_types[0] ?? item.kind;
-  if (CONSEQUENCE_LABELS[consequence]) return CONSEQUENCE_LABELS[consequence];
-  const text = consequence.replace(/_/g, ' ');
-  return text.charAt(0).toUpperCase() + text.slice(1);
-}
+// ── 1. Overview ─────────────────────────────────────────────────────────────
 
-function checkpointText(item: BreakdownItem): string {
-  const cp = item.checkpoint;
-  if (item.governed) {
-    return cp?.evidence ? `Governed by ${cp.evidence}` : 'Governed by a checkpoint';
-  }
-  // The engine reports the decorator that registers a tool (e.g. "@tool") as
-  // a weak checkpoint. It only makes the function callable by the agent; it
-  // checks nothing, so don't call it a checkpoint.
-  if (cp?.evidence && /^@[\w.]+$/.test(cp.evidence.trim())) {
-    return `No checkpoint in front of it. (${cp.evidence.trim()} only registers it as a tool the agent can call.)`;
-  }
-  if (cp?.evidence && cp.strength !== null) {
+function Overview({ report, open }: { report: Report; open: Open }) {
+  const { overview: view, project } = report;
+  const recognised = view.that_matter_with_a_check_we_recognised;
+  if (!view.actions) {
     return (
-      `Checkpoint found (${cp.evidence}) but it does not count as governance: ` +
-      `strength ${cp.strength.toFixed(1)}, ${GOVERNED_BAR.toFixed(1)} needed.`
+      <div>
+        <h2 className="text-2xl font-semibold text-white max-w-3xl">{project.files_read ? 'We didn’t find any actions we recognise' : 'We found no Python files here'}</h2>
+        <p className="mt-3 text-soft max-w-2xl">
+          {project.files_read ? 'That doesn’t mean there aren’t any. ' : 'Python is all we can read for now. '}We read Python agents built with LangGraph, LangChain, OpenAI Agents SDK and CrewAI. If your agent is in a subfolder, try a link to that folder.
+        </p>
+        <Notes report={report} />
+        <Next onClick={() => open('vsl')}>See VSL work on an example</Next>
+      </div>
     );
   }
-  return 'No checkpoint in front of it.';
-}
-
-function itemId(item: BreakdownItem): string {
-  return `bd-${item.file}-${item.line}`.replace(/[^A-Za-z0-9_-]/g, '-');
-}
-
-type BreakdownView = 'all' | 'ungoverned' | 'governed';
-
-function GovernanceBreakdown({
-  items,
-  view,
-  setView,
-  highlight,
-}: {
-  items: BreakdownItem[];
-  view: BreakdownView;
-  setView: (v: BreakdownView) => void;
-  highlight: string | null;
-}) {
-  const governed = items.filter((i) => i.governed).length;
-  const [showAll, setShowAll] = useState(false);
-  // Agent actions first (they're what an agent can actually do), then what
-  // isn't governed, so the important rows aren't buried in long repos.
-  const rank = (i: BreakdownItem) => (isAgentAction(i) ? 0 : 2) + (i.governed ? 1 : 0);
-  const matching = items
-    .filter((i) => (view === 'all' ? true : view === 'governed' ? i.governed : !i.governed))
-    .sort((a, b) => rank(a) - rank(b));
-  const highlighted = highlight ? matching.findIndex((i) => itemId(i) === highlight) : -1;
-  const limit = showAll || highlighted >= BREAKDOWN_PAGE ? matching.length : BREAKDOWN_PAGE;
-  const shown = matching.slice(0, limit);
-  const agentCount = items.filter(isAgentAction).length;
-  const views: { key: BreakdownView; label: string }[] = [
-    { key: 'all', label: `All ${items.length}` },
-    { key: 'ungoverned', label: `Not governed ${items.length - governed}` },
-    { key: 'governed', label: `Governed ${governed}` },
-  ];
   return (
-    <section id="breakdown" className="bg-verba-surface border border-verba-border rounded-xl p-5 mb-6 scroll-mt-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-1">
-        <h3 className="text-sm font-medium text-white">What the Governance Score counts</h3>
-        <div className="flex gap-1">
-          {views.map((v) => (
-            <button
-              key={v.key}
-              type="button"
-              onClick={() => setView(v.key)}
-              className={`text-xs px-2.5 py-1 rounded-full transition-all ${
-                view === v.key
-                  ? 'bg-verba-accent text-verba-bg font-semibold'
-                  : 'bg-verba-bg border border-verba-border text-verba-muted hover:text-white'
-              }`}
-            >
-              {v.label}
+    <div>
+      <h2 className="text-2xl font-semibold text-white">
+        {view.found}
+      </h2>
+      <p className="mt-1 text-sm text-soft">Pick a group to open it.</p>
+      <div className="mt-5 grid grid-cols-2 gap-2 md:grid-flow-col md:auto-cols-fr md:grid-cols-none">
+        {GROUPS.filter((g) => view[g.key] > 0).map((g) => {
+          const matters = g.key === 'changes_something' || g.key === 'runs_code';
+          return (
+            <button key={g.key} type="button" onClick={() => open('found', g.key)} className={`group flex flex-col rounded-xl border p-4 text-left transition hover:-translate-y-0.5 hover:border-mint motion-reduce:transform-none ${matters ? 'bg-forest border-sage' : 'bg-panel border-line'}`}>
+              <span className="text-2xl font-semibold tabular-nums text-white">{view[g.key]}</span>
+              <span className={`mt-1 flex-1 text-xs ${matters ? 'text-white font-semibold' : 'text-soft'}`}>{g.title}</span>
+              <span aria-hidden="true" className={`mt-3 text-xs font-medium ${matters ? 'text-white' : 'text-mint'} group-hover:underline`}>Open</span>
+            </button>
+          );
+        })}
+      </div>
+      {view.question && (
+        <p className="card mt-3 flex items-center gap-3 px-4 py-3 font-semibold text-white">
+          <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-lime" />{view.question}
+        </p>
+      )}
+
+      <div className="card mt-3 grid gap-x-10 gap-y-4 p-5 md:grid-cols-2 text-sm">
+        <Fact title="Built with">{project.frameworks.join(', ') || 'No agent framework we can read'}</Fact>
+        <Fact title="AI / language model">
+          <Rich text={view.ai_model_in_words} />
+        </Fact>
+        {view.ai_calls > 0 && (
+          <Fact title="What the AI does">{view.ai_calls_in_words}</Fact>
+        )}
+        {(recognised > 0 || view.pauses_we_could_not_match) && (
+          <Fact title="Checks we recognised">
+            {view.pauses_we_could_not_match
+              ? 'This project pauses for a person, but we couldn’t tell which actions that covers.'
+              : `In front of ${recognised === view.that_matter ? (recognised === 1 ? "the one" : `all ${recognised}`) : `${recognised} of the ${view.that_matter}`} that ${view.that_matter === 1 ? 'matters' : 'matter'}`}
+          </Fact>
+        )}
+      </div>
+      <Next onClick={() => open('found')}>See them in the code</Next>
+    </div>
+  );
+}
+
+function Fact({ title, children }: { title: string; children: ReactNode }) {
+  return <div><h3 className="label">{title}</h3><p className="mt-1 text-sm text-mist break-words">{children}</p></div>;
+}
+
+function Notes({ report }: { report: Report }) {
+  return (
+    <div className="mt-8 text-xs text-soft max-w-3xl space-y-2">
+      <p>{report.limits}</p>
+      {report.notes.map((n) => <p key={n}><Rich text={n} /></p>)}
+    </div>
+  );
+}
+
+// ── 2. What we found in the code ────────────────────────────────────────────
+
+const ROLES: Record<AiCall['role'], string> = { decides: 'Decides', output: 'Only writes', unsure: 'We couldn’t tell' };
+const matters = (a: Action) => a.group === 'changes_something' || a.group === 'runs_code';
+
+function Found({ report, base, open, show }: { report: Report; base: string; open: Open; show: string }) {
+  const { actions, ai_calls: calls, vsl } = report.findings;
+  const sorted = [...calls].sort((a, b) => Object.keys(ROLES).indexOf(a.role) - Object.keys(ROLES).indexOf(b.role));
+  const sections = [
+    ...GROUPS.map((g) => ({
+      ...g,
+      intro: g.key === 'changes_something' || g.key === 'runs_code' ? 'These look like they change something outside the agent, so a check belongs before they run. Afterwards is too late.' : g.intro,
+      rows: actions.filter((a) => a.group === g.key).map((a, i) => <ActionRow key={a.location + a.name} action={a} base={base} first={i === 0 && matters(a)} open={open} />),
+    })),
+    {
+      key: 'ai', title: 'Does the AI decide, or only write?', short: 'AI calls',
+      intro: 'When the AI decides, a wrong answer turns into a wrong action. When it only writes, a wrong answer is a wrong text.',
+      rows: sorted.map((c) => (
+        <Row key={c.location + c.name} name={c.plain} location={c.location} base={base} badge={ROLES[c.role]} lit={c.role === 'decides'}>
+          <Detail title="What happens with the answer"><Sentence text={c.what} /></Detail>
+          {c.models.length > 0 && <Detail title="AI / language model">{c.models.join(', ')}</Detail>}
+        </Row>
+      )),
+    },
+    {
+      key: 'vsl', title: 'VSL in this project', short: 'VSL', intro: '',
+      rows: vsl.map((c) => (
+        <Row key={c.location + c.name} name={c.name} location={c.location} base={base} badge={c.construct} lit>
+          <Detail title="What it does"><Sentence text={c.does} />{!c.used && <span className="mt-1 block">We saw nothing that uses it</span>}</Detail>
+        </Row>
+      )),
+    },
+  ].filter((s) => s.rows.length > 0);
+  const picked = sections.some((s) => s.key === show) ? show : 'all';
+  const pills = [{ key: 'all', label: 'Everything', count: 0 }, ...sections.map((s) => ({ key: s.key as string, label: 'short' in s ? s.short : s.title, count: s.rows.length }))];
+  return (
+    <div>
+      {sections.length > 1 && (
+        <div role="group" aria-label="Show" className="mb-6 flex flex-wrap gap-2 print:hidden">
+          {pills.map((p) => (
+            <button key={p.key} type="button" aria-pressed={p.key === picked} onClick={() => open('found', p.key === 'all' ? undefined : p.key)} className="pill">
+              {p.label}{p.count > 0 && <span className="ml-1.5 tabular-nums opacity-80">{p.count}</span>}
             </button>
           ))}
         </div>
-      </div>
-      <p className="text-xs text-verba-muted mb-4">
-        {governed} of {items.length} consequential decision points have a governance check: places where code calls a
-        model, runs an agent tool, or changes data, files or outside systems. Governance Score = {governed} &divide;{' '}
-        {items.length}.{agentCount > 0 && <> The agent&apos;s own actions ({agentCount}) are listed first.</>}
-      </p>
-      {shown.length === 0 && <p className="text-xs text-verba-muted">Nothing in this view.</p>}
-      <ul className="divide-y divide-verba-border">
-        {shown.map((item) => {
-          const id = itemId(item);
-          return (
-            <li
-              key={id}
-              id={id}
-              className={`py-3 flex gap-3 scroll-mt-24 rounded transition-colors ${highlight === id ? 'bg-verba-accent/10' : ''}`}
-            >
-              <div className="pt-0.5 w-4 text-center"><StatusIcon governed={item.governed} /></div>
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-baseline gap-x-2">
-                  <span className="text-sm text-white font-mono break-all">
-                    {item.kind === 'agent_tool' ? `${item.name}()` : item.name}
-                  </span>
-                  <span className="text-xs text-verba-muted">{kindLabel(item)}</span>
-                </div>
-                <div className={`text-xs mt-1 ${item.governed ? 'text-verba-green' : 'text-verba-amber'}`}>
-                  {checkpointText(item)}
-                </div>
-                <SourceLink file={item.file} line={item.line} url={item.source_url} className="text-xs mt-1" />
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-      {matching.length > shown.length && (
-        <button
-          type="button"
-          onClick={() => setShowAll(true)}
-          className="mt-3 text-xs text-verba-accent hover:underline"
-        >
-          Show all {matching.length} ({matching.length - shown.length} more)
-        </button>
       )}
+      <div key={picked} className="rise space-y-8">
+        {sections.filter((s) => picked === 'all' || s.key === picked).map((s) => (
+          <Section key={s.key} title={s.title} intro={s.intro}><Rows>{s.rows}</Rows></Section>
+        ))}
+      </div>
+      <Notes report={report} />
+      <Next onClick={() => open('fix')}>How to fix it</Next>
+    </div>
+  );
+}
+
+function Section({ title, intro, children }: { title: string; intro: string; children: ReactNode }) {
+  return (
+    <section>
+      <h2 className="text-lg font-semibold text-white">{title}</h2>
+      {intro && <p className="mt-0.5 text-sm text-soft max-w-2xl">{intro}</p>}
+      <div className="mt-3">{children}</div>
     </section>
   );
 }
 
-function VslGatesCard({
-  vsl,
-  items,
-  spotlight,
-  showItem,
-}: {
-  vsl: VslSummary;
-  items: BreakdownItem[];
-  spotlight: Spotlight;
-  showItem: (item: BreakdownItem) => void;
-}) {
-  const kinds = Object.entries(vsl.gates_by_kind).sort(([a], [b]) => a.localeCompare(b));
+function Rows({ children }: { children: ReactNode[] }) {
+  const [all, setAll] = useState(false);
   return (
-    <div
-      onMouseMove={spotlight.onMouseMove}
-      className={`bg-verba-surface border border-verba-accent/40 rounded-xl p-5 ${spotlight.className}`}
-    >
-      <h3 className="text-sm font-medium text-white mb-3">VSL Gates Recognised</h3>
-      <div className="flex items-baseline gap-3">
-        <div className="text-3xl font-bold text-verba-accent">{vsl.gates_total}</div>
-        <div className="text-xs text-verba-muted">{kinds.map(([k, n]) => `${n} ${k}`).join(' · ')}</div>
-      </div>
-      <ul className="mt-3 space-y-2">
-        {vsl.gates.map((g) => {
-          const guarded = g.name ? items.filter((i) => i.checkpoint?.evidence?.includes(`'${g.name}'`)) : [];
-          return (
-            <li key={`${g.kind}-${g.location}`} className="text-xs text-gray-300">
-              <span className="text-verba-muted">{g.kind}</span> {g.name ?? '(unnamed)'}
-              <SourceLink file={g.location.replace(/:\d+$/, '')} line={Number(g.location.split(':').pop())} url={g.source_url} className="ml-1" compact />
-              {guarded.length > 0 && (
-                <div className="text-verba-muted mt-0.5">
-                  Guards:{' '}
-                  {guarded.map((i, n) => (
-                    <span key={`${i.file}:${i.line}`}>
-                      {n > 0 && ', '}
-                      <button type="button" onClick={() => showItem(i)} className="font-mono text-verba-accent hover:underline">
-                        {i.kind === 'agent_tool' ? `${i.name}()` : i.name}
-                      </button>
-                    </span>
-                  ))}
-                </div>
-              )}
-            </li>
-          );
-        })}
-      </ul>
-      <p className="text-xs text-verba-muted mt-3">
-        Credited from their wiring. Not verified: declared F1/F2 assurance, Gamma monitors, or runtime behaviour.
-      </p>
-    </div>
+    <>
+      <ul className="card divide-y divide-line overflow-hidden">{all ? children : children.slice(0, 12)}</ul>
+      {!all && children.length > 12 && <button type="button" onClick={() => setAll(true)} className="quiet mt-3">Show all {children.length}</button>}
+    </>
   );
 }
 
-function HumanAuthorisationCard({ items, spotlight }: { items: HumanAuthorisation[]; spotlight: Spotlight }) {
+/** One finding. Closed, it is a name and a badge; open, it shows what we saw. Printing shows every row open. */
+function Row({ name, location, base, badge, lit = false, first = false, children }: { name: string; location: string; base: string; badge?: string; lit?: boolean; first?: boolean; children: ReactNode }) {
+  const [shown, setShown] = useState(first);
+  const id = useId();
   return (
-    <div
-      onMouseMove={spotlight.onMouseMove}
-      className={`bg-verba-surface border border-verba-green/40 rounded-xl p-5 ${spotlight.className}`}
-    >
-      <h3 className="text-sm font-medium text-white mb-3">Human Authorisation</h3>
-      <ul className="space-y-2">
-        {items.map((h) => (
-          <li key={`${h.kind}-${h.location}`} className="text-xs text-gray-300">
-            <span className="text-verba-green">{h.kind}</span>
-            <div className="text-verba-muted">{h.evidence}</div>
-            <SourceLink file={h.location.replace(/:\d+$/, '')} line={Number(h.location.split(':').pop())} url={h.source_url} />
-          </li>
-        ))}
-      </ul>
-      <p className="text-xs text-verba-muted mt-3">
-        Recognised from the code: an action that cannot run without a person&apos;s approval.
-      </p>
-    </div>
-  );
-}
-
-const STATUS_LABELS: Record<string, { label: string; className: string }> = {
-  ABOVE_THRESHOLD: { label: 'Well governed', className: 'text-verba-green' },
-  PARTIAL_COVERAGE: { label: 'Partial coverage', className: 'text-verba-amber' },
-  BELOW_THRESHOLD: { label: 'Significant gaps', className: 'text-verba-red' },
-};
-
-// ── Overview tab ──────────────────────────────────────────────────────────────
-
-const FILES_SHOWN = 5;
-
-const BAND_TEXT: Record<string, string> = {
-  ABOVE_THRESHOLD: 'Γ is 0.9 or more, the bar for well governed.',
-  PARTIAL_COVERAGE: 'Γ is between 0.5 and 0.9; 0.9 or more counts as well governed.',
-  BELOW_THRESHOLD: 'Γ is below 0.5; 0.9 or more counts as well governed.',
-};
-
-function fixesBySeverity(result: ScanResult): string {
-  return (['critical', 'high', 'medium'] as const)
-    .filter((sev) => result.severity_breakdown[sev])
-    .map((sev) => `${result.severity_breakdown[sev]} ${sev}`)
-    .join(', ');
-}
-
-// One verdict for the whole report, worked out from the same numbers as the
-// Governance Score, so the top of the page can never contradict the score.
-function Verdict({
-  result,
-  breakdown,
-  showUngoverned,
-  openFindings,
-}: {
-  result: ScanResult;
-  breakdown: BreakdownItem[];
-  showUngoverned: () => void;
-  openFindings: () => void;
-}) {
-  const governed = breakdown.filter((i) => i.governed).length;
-  const ungoverned = breakdown.length - governed;
-  const fixes = result.ungoverned_nodes.length;
-  const actions = result.agent_actions?.total;
-  const allClear = result.gamma_status === 'ABOVE_THRESHOLD' && ungoverned === 0 && fixes === 0;
-  const status = STATUS_LABELS[result.gamma_status] ?? STATUS_LABELS.BELOW_THRESHOLD;
-  const border = allClear
-    ? 'border-verba-green/40'
-    : result.gamma_status === 'PARTIAL_COVERAGE'
-      ? 'border-verba-amber/40'
-      : 'border-verba-red/40';
-
-  return (
-    <div className={`mb-6 bg-verba-surface border rounded-2xl p-6 ${border}`}>
-      <h2 className={`font-display text-lg font-semibold mb-2 ${allClear ? 'text-verba-green' : status.className}`}>
-        {allClear ? 'No governance gaps found' : status.label}
-      </h2>
-      <ul className="text-sm text-gray-300 space-y-1">
-        {breakdown.length > 0 ? (
-          <li>
-            <strong className="text-white">{governed} of {breakdown.length}</strong> consequential decision points have a
-            governance check, so the Governance Score is <strong className="text-white">Γ {result.gamma.toFixed(2)}</strong>.{' '}
-            <span className="text-verba-muted">{BAND_TEXT[result.gamma_status] ?? ''}</span>
-          </li>
-        ) : (
-          <li>
-            Governance Score <strong className="text-white">Γ {result.gamma.toFixed(2)}</strong>.{' '}
-            <span className="text-verba-muted">{BAND_TEXT[result.gamma_status] ?? ''}</span>
-          </li>
-        )}
-        {actions && actions.total > 0 && (
-          <li>
-            <strong className={actions.governed === actions.total ? 'text-verba-green' : actions.governed === 0 ? 'text-verba-red' : 'text-verba-amber'}>
-              {actions.governed} of {actions.total}
-            </strong>{' '}
-            actions the agent can take (tools it can call and model calls) are governed.
-          </li>
-        )}
-        {fixes > 0 ? (
-          <li>
-            X-VERBA has <strong className="text-white">{fixes} recommended {fixes === 1 ? 'fix' : 'fixes'}</strong> ({fixesBySeverity(result)}).
-          </li>
-        ) : ungoverned > 0 ? (
-          <li className="text-verba-muted">
-            X-VERBA has no specific fix recommendations for this code, but the {ungoverned} decision points without a check
-            are listed below.
-          </li>
-        ) : null}
-      </ul>
-      {!allClear && (ungoverned > 0 || fixes > 0) && (
-        <div className="flex flex-wrap gap-3 mt-4">
-          {ungoverned > 0 && (
-            <button
-              type="button"
-              onClick={showUngoverned}
-              className="bg-verba-accent hover:bg-verba-accent/90 text-verba-bg px-4 py-2 rounded-lg text-sm font-semibold"
-            >
-              See what isn&apos;t governed ({ungoverned})
-            </button>
-          )}
-          {fixes > 0 && (
-            <button
-              type="button"
-              onClick={openFindings}
-              className="border border-verba-border hover:border-verba-accent text-white px-4 py-2 rounded-lg text-sm"
-            >
-              View recommended fixes ({fixes})
-            </button>
-          )}
-        </div>
-      )}
-    </div>
-  );
-}
-
-function OverviewTab({
-  result,
-  noAi,
-  navigate,
-  openFindings,
-}: {
-  result: ScanResult;
-  noAi: boolean;
-  navigate: ReturnType<typeof useNavigate>;
-  openFindings: (filter?: FindingsFilter, sort?: SortKey) => void;
-}) {
-  const dcEntries = Object.entries(result.drift_class_summary).sort((a, b) => b[1] - a[1]);
-  const spotlight = useSpotlight();
-  const breakdown = result.breakdown ?? [];
-  const agentItems = breakdown.filter((i) => i.kind === 'agent_tool' || i.kind === 'model_call');
-  const governedCount = breakdown.filter((i) => i.governed).length;
-  const [view, setView] = useState<BreakdownView>('all');
-  const [highlight, setHighlight] = useState<string | null>(null);
-
-  // Open the breakdown, optionally on one item, and scroll to it.
-  const showItem = (item: BreakdownItem | null, nextView: BreakdownView = 'all') => {
-    setView(nextView);
-    const id = item ? itemId(item) : 'breakdown';
-    setHighlight(item ? id : null);
-    // One item: centre it. The whole list: start at its heading (centring a
-    // long section would land halfway down the list).
-    requestAnimationFrame(() =>
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: item ? 'center' : 'start' }),
-    );
-  };
-
-  if (noAi) {
-    return (
-      <div className="bg-verba-surface border border-verba-border rounded-2xl p-8 text-center">
-        <div className="text-4xl mb-4">&#x1F50D;</div>
-        <h2 className="font-display text-lg font-semibold text-white mb-2">No AI Integrations Detected</h2>
-        <p className="text-sm text-verba-muted max-w-md mx-auto mb-4">
-          X-Verba scanned <strong className="text-white">{result.files_scanned} files</strong> in{' '}
-          <strong className="text-white">{result.repo_name}</strong> and found no AI SDK calls.
-        </p>
-        <button
-          onClick={() => navigate('/')}
-          className="bg-verba-accent hover:bg-verba-accent/90 text-verba-bg px-6 py-2.5 rounded-lg transition-all text-sm font-semibold"
-        >
-          Scan Another Repo
-        </button>
-      </div>
-    );
-  }
-
-  return (
-    <div>
-      <Verdict
-        result={result}
-        breakdown={breakdown}
-        showUngoverned={() => showItem(null, 'ungoverned')}
-        openFindings={() => openFindings()}
-      />
-
-      {/* Score + summary grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-6">
-        <div
-          onMouseMove={spotlight.onMouseMove}
-          className={`bg-verba-surface border border-verba-border rounded-xl p-4 sm:col-span-1 transition-transform hover:-translate-y-0.5 ${spotlight.className}`}
-        >
-          <GammaGauge value={result.gamma} size="sm" />
-          <div className="text-xs text-verba-muted mt-2">
-            <GlossaryTerm id="GAMMA">Governance Score</GlossaryTerm>
-          </div>
-          <div className="text-xs text-verba-muted mt-1">
-            Share of consequential decision points with a governance check
-          </div>
-          {breakdown.length > 0 && (
-            <button type="button" onClick={() => showItem(null)} className="text-xs text-verba-accent hover:underline mt-1">
-              {governedCount} of {breakdown.length} governed &rarr; see which
-            </button>
-          )}
-        </div>
-        {breakdown.length > 0 ? (
-          <button
-            type="button"
-            onMouseMove={spotlight.onMouseMove}
-            onClick={() => showItem(null, 'ungoverned')}
-            disabled={breakdown.length === governedCount}
-            className={`flex flex-col items-start justify-start text-left bg-verba-surface border border-verba-border rounded-xl p-4 transition-transform enabled:hover:-translate-y-0.5 enabled:hover:border-verba-accent ${spotlight.className}`}
-          >
-            <div className={`text-3xl font-bold ${breakdown.length === governedCount ? 'text-verba-green' : 'text-white'}`}>
-              {breakdown.length - governedCount}
-            </div>
-            <div className="text-sm text-verba-muted">Not governed</div>
-            <div className="text-xs text-verba-muted mt-1">decision points with no governance check</div>
-            {breakdown.length > governedCount && <div className="text-xs text-verba-accent mt-1">See which &rarr;</div>}
-          </button>
-        ) : (
-          <div className="bg-verba-surface border border-verba-border rounded-xl p-4">
-            <div className="text-sm text-verba-muted">Not governed</div>
-            <div className="text-xs text-verba-muted mt-1">
-              Not reported for this scan (needs x-verba 0.7.0 or later).
-            </div>
-          </div>
-        )}
-        <div
-          onMouseMove={spotlight.onMouseMove}
-          className={`bg-verba-surface border border-verba-border rounded-xl p-4 transition-transform hover:-translate-y-0.5 ${spotlight.className}`}
-        >
-          <button
-            type="button"
-            onClick={() => openFindings()}
-            disabled={result.ungoverned_nodes.length === 0}
-            className="text-left enabled:hover:underline"
-          >
-            <div className="text-3xl font-bold text-white">{result.ungoverned_nodes.length}</div>
-            <div className="text-sm text-verba-muted">Recommended fixes</div>
-          </button>
-          {result.ungoverned_nodes.length > 0 && (
-            <>
-              <div className="text-xs text-verba-muted mt-1">
-                in {result.files_affected} {result.files_affected === 1 ? 'file' : 'files'}
-              </div>
-              <ul className="mt-1 space-y-0.5">
-                {Array.from(new Set(result.ungoverned_nodes.map((n) => n.file)))
-                  .slice(0, FILES_SHOWN)
-                  .map((file) => (
-                    <li key={file}>
-                      <button
-                        type="button"
-                        onClick={() => openFindings({ file, label: file }, 'file')}
-                        className="text-xs font-mono text-verba-accent hover:underline break-all text-left"
-                      >
-                        {file}
-                      </button>
-                    </li>
-                  ))}
-                {result.files_affected > FILES_SHOWN && (
-                  <li>
-                    <button type="button" onClick={() => openFindings()} className="text-xs text-verba-accent hover:underline">
-                      and {result.files_affected - FILES_SHOWN} more &rarr;
-                    </button>
-                  </li>
-                )}
-              </ul>
-            </>
-          )}
-        </div>
-        <div
-          onMouseMove={spotlight.onMouseMove}
-          className={`bg-verba-surface border border-verba-border rounded-xl p-4 transition-transform hover:-translate-y-0.5 ${spotlight.className}`}
-        >
-          <div className={`text-xl font-bold ${(STATUS_LABELS[result.gamma_status] ?? STATUS_LABELS.BELOW_THRESHOLD).className}`}>
-            {STATUS_LABELS[result.gamma_status]?.label ?? result.gamma_status}
-          </div>
-          <div className="text-sm text-verba-muted">Governance Status</div>
-          <div className="text-xs text-verba-muted mt-1">
-            From the score: below 0.5 significant gaps, 0.5 to 0.9 partial, 0.9 or more well governed.
-          </div>
-        </div>
-      </div>
-
-      {/* Agent actions, VSL gates, human authorisation (CLI 0.7.0+) */}
-      {(result.agent_actions?.total.total || result.vsl?.detected || result.human_authorisations?.length) ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
-          {result.agent_actions && result.agent_actions.total.total > 0 && (
-            <AgentActionsCard actions={result.agent_actions} items={agentItems} spotlight={spotlight} showItem={showItem} />
-          )}
-          {result.vsl?.detected && <VslGatesCard vsl={result.vsl} items={breakdown} spotlight={spotlight} showItem={showItem} />}
-          {result.human_authorisations && result.human_authorisations.length > 0 && (
-            <HumanAuthorisationCard items={result.human_authorisations} spotlight={spotlight} />
-          )}
-        </div>
-      ) : null}
-
-      {breakdown.length > 0 && (
-        <GovernanceBreakdown items={breakdown} view={view} setView={setView} highlight={highlight} />
-      )}
-
-      {/* Severity + Agent Frameworks */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-        <div
-          onMouseMove={spotlight.onMouseMove}
-          className={`bg-verba-surface border border-verba-border rounded-xl p-5 ${spotlight.className}`}
-        >
-          <h3 className="text-sm font-medium text-white mb-3">Recommended fixes by severity</h3>
-          <div className="space-y-2">
-            {(['critical', 'high', 'medium'] as const).map((sev) => {
-              const count = result.severity_breakdown[sev] || 0;
-              const max = Math.max(1, ...Object.values(result.severity_breakdown));
-              const color = sev === 'critical' ? 'bg-verba-red' : sev === 'high' ? 'bg-verba-amber' : 'bg-verba-muted';
-              return (
-                <button
-                  key={sev}
-                  type="button"
-                  disabled={count === 0}
-                  onClick={() => openFindings({ severity: sev, label: `${sev} severity` })}
-                  className="w-full flex items-center gap-3 rounded enabled:hover:bg-verba-bg enabled:cursor-pointer"
-                  title={count ? `Show the ${sev} findings` : undefined}
-                >
-                  <span className="w-16 text-left text-xs text-verba-muted capitalize">{sev}</span>
-                  <div className="flex-1 h-2 bg-verba-bg rounded-full overflow-hidden">
-                    <div className={`h-full ${color}`} style={{ width: `${(count / max) * 100}%` }} />
-                  </div>
-                  <span className={`text-xs w-4 text-right ${count ? 'text-verba-accent' : 'text-white'}`}>{count}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Scoped to the 3 agentic frameworks this tool governs (LangChain,
-            LangGraph, OpenAI Agents SDK) — no raw provider SDK badges (no
-            Anthropic/Google/Cohere/etc.), since a direct provider API call
-            isn't an agent-orchestration pattern this tool is about. */}
-        <div
-          onMouseMove={spotlight.onMouseMove}
-          className={`bg-verba-surface border border-verba-border rounded-xl p-5 ${spotlight.className}`}
-        >
-          <h3 className="text-sm font-medium text-white mb-3">Agent Frameworks Detected</h3>
-          <div className="flex flex-wrap gap-2">
-            {result.frameworks_detected.length === 0 && (
-              <span className="text-xs text-verba-muted">No agent frameworks detected</span>
-            )}
-            {result.frameworks_detected.map((fw) => (
-              <span key={fw} className="text-xs bg-verba-bg border border-verba-border text-gray-300 px-2 py-1 rounded-full">
-                {fw}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Drift class breakdown */}
-      {dcEntries.length > 0 && (
-        <div
-          onMouseMove={spotlight.onMouseMove}
-          className={`bg-verba-surface border border-verba-border rounded-xl p-5 mb-6 ${spotlight.className}`}
-        >
-          <h3 className="text-sm font-medium text-white mb-3">Recommended fixes by drift class</h3>
-          <div className="space-y-2">
-            {dcEntries.map(([code, count]) => {
-              const node = result.ungoverned_nodes.find((n) => n.drift_class === code);
-              return (
-                <div key={code} className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <GlossaryTerm id={code}>
-                      <span className="font-mono text-sm text-verba-accent">{code}</span>
-                    </GlossaryTerm>
-                    <span className="text-sm text-gray-400">{node?.drift_class_name || code}</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => openFindings({ driftClass: code, label: node?.drift_class_name || code })}
-                    className="text-sm text-verba-accent font-mono hover:underline"
-                  >
-                    {count} {count === 1 ? 'instance' : 'instances'} &rarr;
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* CTA */}
-      {result.ungoverned_nodes.length > 0 && (
-        <div className="bg-verba-surface border-2 border-verba-accent/60 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div>
-            <h3 className="text-white font-semibold mb-1">
-              {result.ungoverned_nodes.length} recommended {result.ungoverned_nodes.length === 1 ? 'fix' : 'fixes'}
-              {' '}
-              <span className="text-verba-muted font-normal">({fixesBySeverity(result)})</span>
-            </h3>
-            <p className="text-sm text-verba-muted">
-              Each comes with a plain-English explanation and a suggested change. Export them as a governance contract
-              to work through.
-            </p>
-          </div>
-          <button
-            onClick={() => openFindings()}
-            className="bg-verba-accent hover:bg-verba-accent/90 text-verba-bg px-5 py-2.5 rounded-lg transition-all text-sm font-semibold whitespace-nowrap"
-          >
-            View recommended fixes
-          </button>
-        </div>
-      )}
-    </div>
-  );
-}
-
-// ── Findings tab (findings list + export) ────────────────────────────────────
-
-function FindingsTab({
-  result,
-  scanId,
-  filter,
-  clearFilter,
-  sortKey,
-  setSortKey,
-}: {
-  result: ScanResult;
-  scanId: string;
-  filter: FindingsFilter;
-  clearFilter: () => void;
-  sortKey: SortKey;
-  setSortKey: (key: SortKey) => void;
-}) {
-  const [format, setFormat] = useState<ExportFormat>('yaml');
-  const [contract, setContract] = useState<string | null>(null);
-  const [showPreview, setShowPreview] = useState(false);
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    setContract(null);
-    getContract(scanId, format)
-      .then(setContract)
-      .catch(() => setContract('Failed to load contract. Try scanning again.'));
-  }, [scanId, format]);
-
-  const filtered = result.ungoverned_nodes.filter(
-    (n) =>
-      (!filter.severity || n.severity === filter.severity) &&
-      (!filter.driftClass || n.drift_class === filter.driftClass) &&
-      (!filter.file || n.file === filter.file),
-  );
-  const sorted = sortNodes(filtered, sortKey);
-  const filtering = Boolean(filter.severity || filter.driftClass || filter.file);
-  const formatMeta = EXPORT_FORMATS.find((f) => f.value === format)!;
-
-  const handleDownload = () => {
-    if (!contract) return;
-    const blob = new Blob([contract], { type: formatMeta.mime });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `governance.${formatMeta.ext}`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
-  const handleCopy = async () => {
-    if (!contract) return;
-    await navigator.clipboard.writeText(contract);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  if (result.ungoverned_nodes.length === 0) {
-    const ungoverned = (result.breakdown ?? []).filter((i) => !i.governed).length;
-    return (
-      <p className="text-sm text-verba-muted">
-        X-VERBA has no specific fix recommendations for this code.
-        {ungoverned > 0 && (
-          <>
-            {' '}That doesn&apos;t mean it&apos;s fully governed: {ungoverned} decision points have no governance check. See
-            &ldquo;What the Governance Score counts&rdquo; on the Overview tab.
-          </>
-        )}
-      </p>
-    );
-  }
-
-  return (
-    <div>
-      {/* Contract stats + export — placed above the findings list so it's
-          visible without scrolling past every finding card first. */}
-      <div className="bg-verba-surface border border-verba-border rounded-xl p-5 mb-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-          <div className="flex gap-6 text-sm">
-            <div>
-              <div className="text-verba-muted text-xs">Contract size</div>
-              <div className="text-white font-mono">{result.contract_size_kb} KB</div>
-            </div>
-            <div>
-              <div className="text-verba-muted text-xs">Pre-Nodes</div>
-              <div className="text-white font-mono">{result.pre_nodes_count}</div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 flex-wrap">
-            <div className="flex items-center gap-1 bg-verba-bg border border-verba-border rounded-lg p-1">
-              {EXPORT_FORMATS.map((f) => (
-                <button
-                  key={f.value}
-                  onClick={() => setFormat(f.value)}
-                  className={`text-xs px-3 py-1.5 rounded-md transition-all ${
-                    format === f.value
-                      ? 'bg-verba-accent text-verba-bg font-semibold'
-                      : 'text-verba-muted hover:text-white'
-                  }`}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
-            <button
-              onClick={handleDownload}
-              disabled={!contract}
-              className="bg-verba-accent hover:bg-verba-accent/90 disabled:opacity-50 text-verba-bg px-4 py-2 rounded-lg transition-all text-sm font-semibold"
-            >
-              Export
-            </button>
-            <button
-              onClick={handleCopy}
-              disabled={!contract}
-              className="bg-verba-bg border border-verba-border hover:border-verba-accent disabled:opacity-50 text-white px-4 py-2 rounded-lg transition-all text-sm"
-            >
-              {copied ? 'Copied!' : 'Copy'}
-            </button>
-            <button
-              onClick={() => setShowPreview(!showPreview)}
-              className="text-verba-muted hover:text-white text-sm px-2"
-            >
-              {showPreview ? 'Hide' : 'Preview'}
-            </button>
-          </div>
-        </div>
-
-        {showPreview && contract && (
-          <pre className="bg-verba-bg border border-verba-border rounded-xl p-4 overflow-x-auto text-xs font-mono text-gray-300 max-h-96 overflow-y-auto">
-            {contract}
-          </pre>
-        )}
-      </div>
-
-      {filtering && (
-        <div className="flex flex-wrap items-center gap-2 mb-4 text-sm">
-          <span className="text-verba-muted">
-            Showing {sorted.length} of {result.ungoverned_nodes.length} findings:
-          </span>
-          <span className={`text-white ${filter.file ? 'font-mono break-all' : 'capitalize'}`}>{filter.label}</span>
-          <button type="button" onClick={clearFilter} className="text-xs text-verba-accent hover:underline">
-            Show all
-          </button>
-        </div>
-      )}
-
-      {/* Sort controls */}
-      <div className="flex items-center gap-2 mb-6">
-        <span className="text-xs text-verba-muted">Sort by:</span>
-        {(['severity', 'file', 'type'] as SortKey[]).map((key) => (
-          <button
-            key={key}
-            onClick={() => setSortKey(key)}
-            className={`text-xs px-3 py-1 rounded-full transition-all ${
-              sortKey === key
-                ? 'bg-verba-accent text-verba-bg font-semibold'
-                : 'bg-verba-surface border border-verba-border text-verba-muted hover:text-white'
-            }`}
-          >
-            {key.charAt(0).toUpperCase() + key.slice(1)}
-          </button>
-        ))}
-      </div>
-
-      {/* Finding cards */}
-      <div className="space-y-4 mb-8">
-        {sorted.map((node, i) => (
-          // Keyed by file+line+drift_class, not just file+line: a single call
-          // site typically produces BOTH a DC-I11 and a DC-S7 finding at the
-          // same location, so file:line alone collided into duplicate React
-          // keys. With duplicate keys, React's reconciliation doesn't reorder
-          // the DOM correctly when the sort key changes — this was the actual
-          // cause of "Sort by" appearing to do nothing.
-          <FindingCard key={`${node.file}:${node.line}:${node.drift_class}`} node={node} index={i} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-// ── History tab ───────────────────────────────────────────────────────────────
-
-function HistoryTab({ repoName }: { repoName: string }) {
-  const [entries, setEntries] = useState<ScanHistoryEntry[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    getScanHistory(repoName)
-      .then(setEntries)
-      .catch(() => setEntries([]))
-      .finally(() => setLoading(false));
-  }, [repoName]);
-
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center py-20">
-        <div className="animate-spin text-verba-accent text-2xl">&#x25CE;</div>
-      </div>
-    );
-  }
-
-  if (entries.length < 2) {
-    return (
-      <div className="bg-verba-surface border border-verba-border rounded-xl p-8 text-center text-verba-muted text-sm">
-        Run a second scan on this repo to start tracking your Gamma trend here.
-      </div>
-    );
-  }
-
-  const current = entries[entries.length - 1];
-  const prev = entries[entries.length - 2];
-  const delta = current.gamma - prev.gamma;
-  const trend = delta > 0 ? 'Improving' : delta < 0 ? 'Degrading' : 'Stable';
-
-  return (
-    <div>
-      <div className="mb-6">
-        <TrendChart entries={entries} />
-      </div>
-
-      <div className="space-y-3 mb-6">
-        {[...entries].reverse().map((entry) => (
-          <div
-            key={entry.scan_id}
-            className="bg-verba-surface border border-verba-border rounded-xl p-4 flex items-center justify-between"
-          >
-            <div className="flex items-center gap-4">
-              <span className="text-sm text-gray-300">
-                {new Date(entry.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
-              </span>
-              <GammaGauge value={entry.gamma} size="sm" />
-            </div>
-            <span className="text-sm text-verba-muted">{entry.node_count} ungoverned nodes</span>
-          </div>
-        ))}
-      </div>
-
-      <div className="bg-verba-surface border border-verba-border rounded-xl p-4">
-        <span className="text-sm text-verba-muted">Trend: </span>
-        <span className={`text-sm font-medium ${delta > 0 ? 'text-verba-green' : delta < 0 ? 'text-verba-red' : 'text-verba-muted'}`}>
-          {trend} ({delta > 0 ? '+' : ''}{delta.toFixed(2)} this scan)
+    <li>
+      <button type="button" aria-expanded={shown} aria-controls={id} onClick={() => setShown(!shown)} className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-line/60 -outline-offset-2">
+        <span aria-hidden="true" className={`shrink-0 text-mint transition-transform motion-reduce:transition-none ${shown ? 'rotate-90' : ''}`}>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M4 2l4 4-4 4" /></svg>
         </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-semibold text-white break-words">{name}</span>
+          <span className="block text-xs text-soft break-all">{location}</span>
+        </span>
+        {badge && <span className={`max-w-[45%] shrink-0 rounded-full border px-2.5 py-1 text-xs ${lit ? 'border-sage bg-forest text-white' : 'border-line text-soft'}`}>{badge}</span>}
+      </button>
+      <div id={id} className={`${shown ? 'rise' : 'hidden print:block'} px-4 pb-4 pl-10`}>
+        <div className="grid gap-x-8 gap-y-3 sm:grid-cols-2">{children}</div>
+        <Out href={sourceUrl(location, base)} className="mt-3 inline-block text-xs font-medium text-mint hover:underline">Open this line on GitHub</Out>
       </div>
+    </li>
+  );
+}
+
+function Detail({ title, children }: { title: string; children: ReactNode }) {
+  return <div className="min-w-0"><h3 className="label">{title}</h3><div className="mt-1 text-sm text-soft break-words">{children}</div></div>;
+}
+
+const Sentence = ({ text }: { text: string }) => <Rich text={text.charAt(0).toUpperCase() + text.slice(1)} />;
+
+function ActionRow({ action, base, first, open }: { action: Action; base: string; first: boolean; open: Open }) {
+  const { kind, note } = action.check;
+  const ask = matters(action);
+  const missing = kind === 'not_recognised';
+  const quiet = !ask && (missing || action.group === 'only_reads' || action.group === 'only_calls_ai');
+  return (
+    <Row name={action.plain} location={action.location} base={base} first={first} badge={quiet ? undefined : missing ? 'What stops this?' : CHECKS[kind]} lit={!missing && kind !== 'cannot_match'}>
+      <Detail title="What the code shows"><Sentence text={action.why} /></Detail>
+      {!quiet && (
+        <Detail title="Check in front">
+          {missing && <strong className="block font-semibold text-white">What stops this if the AI is wrong?</strong>}
+          <span className="block">{CHECKS[kind]}</span>
+          {note && <span className="mt-1 block"><Rich text={note} /></span>}
+          {missing && <button type="button" onClick={() => open('fix', 'check')} className="quiet mt-3 print:hidden">Add a check</button>}
+        </Detail>
+      )}
+    </Row>
+  );
+}
+
+// ── 3. How to fix it ────────────────────────────────────────────────────────
+
+function Fix({ report, open, show }: { report: Report; open: Open; show: string | null }) {
+  const { decide_first: decide, first_check: first, links } = report.how_to_fix;
+  const steps = [
+    ...(decide.length ? [{ key: 'decide', label: 'Decide' }] : []),
+    ...(first ? [{ key: 'check', label: 'Add your first check' }] : []),
+    { key: 'get', label: 'Where to get it' },
+  ];
+  const [step, setStep] = useState(Math.max(0, steps.findIndex((s) => s.key === show)));
+  const at = steps[step].key;
+  const [done, setDone] = useState<string[]>([]);
+  return (
+    <div>
+      <ol className="mb-6 flex flex-wrap gap-2">
+        {steps.map((s, i) => (
+          <li key={s.key}><button type="button" aria-pressed={i === step} onClick={() => setStep(i)} className="pill"><span className="mr-1.5 tabular-nums opacity-80">{i + 1}</span>{s.label}</button></li>
+        ))}
+      </ol>
+      <div key={at} className="rise">
+        {at === 'decide' && (
+          <Section title="Decide these first" intro="The code can’t answer these. Your team can. Tick them off as you go.">
+            <ul className="card divide-y divide-line">
+              {decide.map((q) => {
+                const ticked = done.includes(q.question);
+                return (
+                  <li key={q.question}>
+                    <label className="flex cursor-pointer gap-3 px-4 py-3 transition-colors hover:bg-line/60">
+                      <input type="checkbox" checked={ticked} onChange={() => setDone(ticked ? done.filter((d) => d !== q.question) : [...done, q.question])} className="mt-1 h-4 w-4 shrink-0 accent-sage" />
+                      <span className="min-w-0">
+                        <span className={`block text-sm font-semibold ${ticked ? 'text-soft line-through' : 'text-white'}`}><Rich text={q.question} /></span>
+                        <span className="mt-0.5 block text-sm text-soft break-words"><Rich text={q.detail} /></span>
+                      </span>
+                    </label>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="mt-2 text-xs text-soft">Your ticks aren&apos;t saved.</p>
+          </Section>
+        )}
+        {at === 'check' && first && (
+          <Section title="Add your first check" intro="">
+            <p className="text-sm text-soft max-w-2xl">
+              This puts an <strong className="text-white">Invariant</strong>, a rule that must hold every time, in front of <Rich text={`\`${first.action}\``} />, if nothing checks it yet. <Rich text={first.where} />, then write your rule.
+            </p>
+            <div className="mt-4 space-y-3">
+              <Code text={first.install} label="Install" />
+              <Code text={first.example} label="Python" />
+            </div>
+          </Section>
+        )}
+        {at === 'get' && (
+          <Section title="Where to get it" intro="">
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {links.map((l) => (
+                <li key={l.url}><Out href={l.url} className="card block h-full px-4 py-3 transition-colors hover:border-mint"><span className="block text-sm font-semibold text-mint">{l.name}</span><span className="mt-0.5 block text-sm text-soft">{l.what}</span></Out></li>
+              ))}
+            </ul>
+          </Section>
+        )}
+      </div>
+      {step < steps.length - 1
+        ? <Next onClick={() => setStep(step + 1)}>Next: {steps[step + 1].label.charAt(0).toLowerCase() + steps[step + 1].label.slice(1)}</Next>
+        : <Next onClick={() => open('vsl')}>See VSL work</Next>}
     </div>
   );
 }

@@ -10,10 +10,10 @@ export default defineConfig({
     __APP_VERSION__: JSON.stringify(version),
   },
   server: {
-    port: 5174,
+    port: parseInt(process.env.PORT ?? '5174', 10),
     proxy: {
       '/api': {
-        target: 'http://localhost:3001',
+        target: process.env.API_URL ?? 'http://localhost:3001',
         changeOrigin: true,
       },
     },

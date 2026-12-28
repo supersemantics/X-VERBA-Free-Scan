@@ -2,6 +2,53 @@
 
 All notable changes to X-VERBA Free Scan. Versions follow [semantic versioning](https://semver.org/); the API and web packages share one version.
 
+## 0.5.0: a report anyone can read
+
+**Engine:** x-verba 0.9.0 (pinned in the Dockerfile; was 0.7.1).
+
+**Before:** the results page led with a score and a list of governance terms.
+
+**After:** it leads with what the agent can do, in four tabs:
+
+- **Overview:** how many actions we found, how many look like they change something, and one question to answer.
+- **What we found:** each action with a link to its line on GitHub, what the code shows, and the check we recognised in front of it.
+- **How to fix it:** what your team needs to decide, and a first check to copy for your framework.
+- **See VSL work:** a refund agent with and without VSL. The results come from a real run of VSL-Core 0.6.0.
+
+When we don't recognise a check, the page asks "What stops this if the AI is wrong?" It never says a check is missing.
+
+The website now shows exactly what `x-verba scan` reports. It has no findings or scores of its own.
+
+**Also new:**
+
+- Reports download as Markdown, JSON, YAML and TOML. A preview shows the whole file before you download it.
+- The home page says which frameworks can be scanned now and which can't yet, with a link to the VSL adapter for each.
+- "Help us make this better" asks people to test the scan, improve it, and build with us.
+- Three new example reports: an airline help desk (OpenAI Agents SDK), a landing page builder (CrewAI) and a refund agent with VSL (LangGraph).
+- You can explore the report: pick a group to open its actions, open an action for the details, tick off what your team has decided, and run the VSL example step by step.
+- The home page lets you try three real reports before scanning anything of your own.
+- The Super Semantics brand design, with smaller, calmer text.
+
+**Removed:**
+
+- The Gamma score, the History tab, the Docs page and the glossary.
+- Scans of JavaScript, TypeScript, Go, Rust and C#. The new report can't read these yet.
+- The file counts shown while a scan ran. They were made up.
+
+**Changed for anyone calling the API:** scan results have a new shape, with the x-verba report under `report`. `/api/contract/<id>` is now `/api/report/<id>`, and `/api/scans/<repo>` is gone. Links to the old example reports no longer open.
+
+**Safer and steadier:**
+
+- Links inside a scanned repository are no longer followed, so a scan can't be led to files outside it.
+- Links to the code open the exact version we scanned, so they still show the right line after the project changes.
+- Report files are made once and kept, and only a few are made at a time, so downloads can't overload the site.
+- Errors are short, plain messages. They no longer show how the server is set up.
+- The server uses Python 3.13 (was 3.11), so it can read newer code.
+- Packages with known security problems are updated.
+- The tests now cover a whole scan and its downloads, and run on GitHub for every change.
+
+The README is rewritten to match, and no longer lists commands that were never built.
+
 ## 0.4.3: dead links removed
 
 The README no longer links to repositories that don't exist. Nothing else changes: the code behaves as in 0.4.2.

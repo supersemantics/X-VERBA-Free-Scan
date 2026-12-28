@@ -1,92 +1,39 @@
 [
   {
-    "slug": "tradingagents",
-    "blurb": "A real LangGraph-based multi-agent trading system — analyst agents chain LLM calls into trading decisions.",
-    "result": {
-      "scan_id": "e6aeda21-5825-4dde-a6e3-c027ee13f1b8",
-      "repo_name": "TradingAgents",
-      "gamma": 0.05,
-      "files_scanned": 94,
-      "severity_breakdown": {
-        "critical": 5,
-        "high": 2,
-        "medium": 16
-      },
-      "agent_actions": {
-        "tools": {
-          "governed": 0,
-          "total": 12
-        },
-        "model_calls": {
-          "governed": 0,
-          "total": 11
-        },
-        "total": {
-          "governed": 0,
-          "total": 23
-        }
-      },
-      "engine_version": "0.7.1"
-    }
+    "slug": "openai-airline",
+    "title": "Airline help desk",
+    "blurb": "OpenAI's own demo. Three agents help a passenger, and one can change a seat.",
+    "scan_id": "d7308619-8f72-4192-8fac-71dd3e004634",
+    "frameworks": [
+      "OpenAI Agents SDK"
+    ],
+    "actions": 6,
+    "that_matter": 1,
+    "recognised": 0
   },
   {
-    "slug": "autogpt",
-    "blurb": "One of the most widely known autonomous AI agents, real production codebase.",
-    "result": {
-      "scan_id": "494cd18a-7e00-4905-af3d-a0dc56411c13",
-      "repo_name": "AutoGPT",
-      "gamma": 0.22,
-      "files_scanned": 4981,
-      "severity_breakdown": {
-        "critical": 143,
-        "high": 48,
-        "medium": 303
-      },
-      "agent_actions": {
-        "tools": {
-          "governed": 0,
-          "total": 0
-        },
-        "model_calls": {
-          "governed": 0,
-          "total": 59
-        },
-        "total": {
-          "governed": 0,
-          "total": 59
-        }
-      },
-      "engine_version": "0.7.1"
-    }
+    "slug": "crewai-landing-page",
+    "title": "Landing page builder",
+    "blurb": "CrewAI's example of a crew that writes a web page and saves the files.",
+    "scan_id": "97cee7c8-99cf-4dd5-b04b-416123f42a44",
+    "frameworks": [
+      "LangChain",
+      "CrewAI"
+    ],
+    "actions": 6,
+    "that_matter": 2,
+    "recognised": 1
   },
   {
-    "slug": "taskweaver",
-    "blurb": "Microsoft’s code-first LLM agent framework, real application code.",
-    "result": {
-      "scan_id": "592d7779-b4eb-460a-852a-2c6267c48f59",
-      "repo_name": "TaskWeaver",
-      "gamma": 0.18,
-      "files_scanned": 143,
-      "severity_breakdown": {
-        "critical": 5,
-        "high": 14,
-        "medium": 9
-      },
-      "agent_actions": {
-        "tools": {
-          "governed": 0,
-          "total": 0
-        },
-        "model_calls": {
-          "governed": 0,
-          "total": 18
-        },
-        "total": {
-          "governed": 0,
-          "total": 18
-        }
-      },
-      "engine_version": "0.7.1"
-    }
+    "slug": "vsl-gap-lab",
+    "title": "Refund agent with VSL",
+    "blurb": "Our own test agent. Refunds, record changes and emails each go through a VSL gate.",
+    "scan_id": "ede79aa1-4ee1-461e-9452-27257ac5e621",
+    "frameworks": [
+      "LangGraph"
+    ],
+    "actions": 12,
+    "that_matter": 3,
+    "recognised": 3
   }
 ]
