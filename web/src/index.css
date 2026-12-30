@@ -5,34 +5,62 @@
 @layer base {
   html { color-scheme: dark; }
   html { @apply bg-night; }
-  body { @apply text-mist font-sans antialiased; font-size: 0.9375rem; line-height: 1.55; }
+  body { @apply text-mist font-sans antialiased; font-size: 0.9375rem; line-height: 1.6; }
   h1, h2, h3 { letter-spacing: -0.02em; }
   :focus-visible { outline: 2px solid #7CC9A4; outline-offset: 2px; }
 }
 
-/* A soft brand-green glow behind the page. */
-body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(60% 65% at 58% 50%, #1b3a2e 0%, transparent 100%); }
+/* The page's own dark green. The moving light (Backdrop.tsx) sits on top of it. */
+body::before { content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none; background: radial-gradient(70% 60% at 60% 108%, #11412f 0%, transparent 100%), radial-gradient(50% 45% at 85% -10%, #0e2a20 0%, transparent 100%), #070b09; }
 
 @layer components {
-  .label { @apply text-[0.6875rem] font-semibold uppercase text-mint; letter-spacing: 0.12em; }
-  .card { @apply rounded-2xl border border-line bg-panel; }
-  .btn { @apply inline-block rounded-lg bg-forest px-5 py-2.5 text-sm font-semibold text-white transition-colors; }
-  .btn:hover { background: #47906f; }
-  .quiet { @apply inline-block rounded-lg border border-line px-4 py-2 text-sm font-medium text-mist transition-colors hover:border-mint; }
-  .pill { @apply rounded-full border border-line bg-panel px-3 py-1.5 text-xs font-medium text-soft transition-colors hover:border-mint hover:text-white; }
-  .pill[aria-pressed='true'] { @apply border-sage bg-forest text-white; }
-  .bar { @apply rounded-lg border border-line px-3 py-1.5 text-xs font-medium text-mist transition-colors hover:border-mint; }
-  .bar-main { @apply border-sage bg-forest text-white; }
-  .side-label { @apply mb-1 px-3 text-xs font-medium text-soft/70; }
-  .lit { background: linear-gradient(120deg, #245040, #1a3229); }
+  .label { @apply text-[0.6875rem] font-medium uppercase text-mint; letter-spacing: 0.12em; }
+
+  /* The brand shape: two corners cut off. The gradients draw the border along each cut. */
+  .cut {
+    --cut: 14px; --edge: #22312A;
+    border: 1px solid var(--edge);
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+    background-image: linear-gradient(45deg, transparent calc(50% - 1px), var(--edge) 0), linear-gradient(225deg, transparent calc(50% - 1px), var(--edge) 0);
+    background-position: top right, bottom left;
+    background-size: var(--cut) var(--cut);
+    background-repeat: no-repeat;
+    background-origin: border-box;
+  }
+  /* The cut would hide an outline drawn outside it. */
+  .cut:focus-visible, .btn:focus-visible { outline-offset: -4px; }
+
+  .card { @apply cut; background-color: #0b120fc7; }
+  .btn { --cut: 11px; @apply inline-block bg-forest px-6 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-sage; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
+  .quiet { @apply cut inline-block px-5 py-2.5 text-sm font-medium text-mist transition-colors duration-300 hover:text-white; --cut: 10px; --edge: #35473E; background-color: #f2f5f10d; }
+  .quiet:hover { --edge: #7CC9A4; background-color: #f2f5f117; }
+  .pill { @apply cut px-3.5 py-1.5 text-xs font-medium text-soft transition-colors duration-300 hover:text-white; --cut: 7px; background-color: #0b120f99; }
+  .pill:hover { --edge: #4B6A5C; }
+  .pill[aria-pressed='true'] { @apply text-white; --edge: #7CC9A4; background-color: #12382b; }
+  .bar { @apply cut px-3.5 py-1.5 text-xs font-medium text-mist transition-colors duration-300 hover:text-white; --cut: 7px; --edge: #2C3D35; background-color: #f2f5f10a; }
+  .bar:hover, .bar[aria-expanded='true'] { --edge: #7CC9A4; }
+  .bar-main { @apply text-white; --edge: #2F6B54; background-color: #12382b; }
+  .side-label { @apply mb-1.5 px-3 text-xs font-medium text-soft/80; }
+  .tile { @apply cut transition-colors duration-300; }
+  .lit { --edge: #2F6B54; background-color: #0f3a2cdb; }
+  .tile:hover, .tile[aria-pressed='true'], a.card:hover { --edge: #7CC9A4; }
+  .field { @apply cut transition-colors duration-300; --edge: #3A4F45; background-color: #040806b8; }
+  .field:focus-within { --edge: #7CC9A4; }
 }
+
+/* The 0s and 1s that turn back into a button's words (lib/decode.ts). They lie over the real words, which only go see-through. */
+.btn, .quiet, .bar, .pill { position: relative; }
+.decoding { -webkit-text-fill-color: transparent; }
+.decode { pointer-events: none; }
+.decode > span { position: absolute; text-align: center; white-space: pre; }
+.decode > .digit { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.86em; font-weight: 500; -webkit-text-fill-color: #C6F84A !important; }
 
 @keyframes scanning {
   from { transform: translateX(-100%); }
   to { transform: translateX(300%); }
 }
-@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
-.rise { animation: rise 0.25s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+.rise { animation: rise 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
 .scanning { animation: scanning 1.6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
   .scanning { animation: none; width: 100%; }
@@ -42,5 +70,5 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 @media print {
   html, body { background: #fff !important; }
   body::before { display: none; }
-  * { color: #121817 !important; background: transparent !important; }
+  * { color: #121817 !important; background: transparent !important; clip-path: none !important; }
 }

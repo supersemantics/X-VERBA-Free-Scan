@@ -20,7 +20,7 @@ export default function Examples() {
         <p role="status" className="text-sm text-soft">{failed ? 'We couldn’t load the examples. Refresh the page to try again.' : 'Loading the examples'}</p>
       ) : (
         <>
-          <div role="group" aria-label="Framework" className="mb-4 flex flex-wrap gap-2">
+          <div role="group" aria-label="Framework" className="mb-5 flex flex-wrap gap-2">
             {['', ...frameworks].map((f) => (
               <button key={f} type="button" aria-pressed={f === framework} onClick={() => setFramework(f)} className="pill">
                 {f || 'All'}<span className="ml-1.5 tabular-nums opacity-80">{f ? examples!.filter((e) => e.frameworks.includes(f)).length : examples!.length}</span>
@@ -41,12 +41,12 @@ function Row({ example: e }: { example: Example }) {
   const [open, setOpen] = useState(false);
   const id = useId();
   return (
-    <li className="px-5 py-4">
+    <li className="px-5 py-5 sm:px-6">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <div className="min-w-0 flex-1 basis-72">
-          <h2 className="font-semibold text-white">{e.title}</h2>
-          <p className="mt-0.5 text-sm text-soft">{e.blurb}</p>
-          <p className="mt-1 text-xs text-soft">{e.frameworks.join(', ')} &middot; <Out href={e.repo}>See the code</Out></p>
+          <h2 className="font-medium text-white">{e.title}</h2>
+          <p className="mt-1 text-sm text-soft">{e.blurb}</p>
+          <p className="mt-2 text-xs text-soft">{e.frameworks.join(', ')} &middot; <Out href={e.repo}>See the code</Out></p>
           {e.pauses && <p className="mt-1 text-xs text-mist">Pauses for a person. We couldn&apos;t tell every action that covers.</p>}
         </div>
         <dl className="flex gap-4">
@@ -55,13 +55,13 @@ function Row({ example: e }: { example: Example }) {
             [e.that_matter, e.that_matter === 1 ? 'matters' : 'matter'],
             [e.pauses ? `${e.recognised}+` : e.recognised, !e.pauses && e.recognised === 1 ? 'check seen' : 'checks seen'],
           ] as const).map(([n, what]) => (
-            <div key={what} className="flex w-[4.5rem] flex-col-reverse"><dt className="text-xs text-soft">{what}</dt><dd className="text-lg font-semibold tabular-nums text-white">{n}</dd></div>
+            <div key={what} className="flex w-[4.5rem] flex-col-reverse"><dt className="text-xs text-soft">{what}</dt><dd className="text-2xl font-medium tabular-nums tracking-[-0.03em] text-white">{n}</dd></div>
           ))}
         </dl>
         <div className="flex items-center gap-2">
           <Link to={`/results/${e.scan_id}`} aria-label={`View the report: ${e.title}`} className="bar bar-main">View</Link>
           <Link to="/scanning" state={{ repoUrl: e.repo }} aria-label={`Rescan: ${e.title}`} className="bar">Rescan</Link>
-          <button type="button" aria-expanded={open} aria-controls={id} aria-label={`History: ${e.title}`} onClick={() => setOpen(!open)} className={`bar ${open ? 'border-mint' : ''}`}>
+          <button type="button" aria-expanded={open} aria-controls={id} aria-label={`History: ${e.title}`} onClick={() => setOpen(!open)} className="bar">
             History <span className="tabular-nums text-soft">{e.history.length}</span>
           </button>
         </div>

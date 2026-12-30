@@ -1,5 +1,4 @@
 import express, { type NextFunction, type Request, type Response } from 'express';
-import cors from 'cors';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,7 +8,7 @@ import * as db from './db.js';
 import { Examples } from './examples.js';
 import { MESSAGES, ScanError } from './errors.js';
 import { BusyError, FileMaker } from './exports.js';
-import { ScanLimiter } from './limits.js';
+import { ScanLimiter, addressOf } from './limits.js';
 import { APP_VERSION } from './version.js';
 
 const app = express();
@@ -24,15 +23,16 @@ setInterval(() => limiter.prune(), 60_000).unref();
 const examples = Examples.load(new URL('../data/featured-scans.json', import.meta.url));
 const getScan = (id: string) => examples.result(id) ?? db.getScan(id);
 
-// Behind Railway's proxy, req.ip must come from X-Forwarded-For, or every
-// visitor would share one rate limit. TRUST_PROXY = number of proxy hops.
+// Behind a proxy, req.ip must come from X-Forwarded-For, or every visitor would
+// share one rate limit. TRUST_PROXY = number of proxy hops. On Railway the
+// address comes from X-Real-IP instead: see addressOf in limits.ts.
 app.set('trust proxy', parseInt(process.env.TRUST_PROXY ?? '1', 10) || false);
 app.disable('x-powered-by');
 app.use((_req, res, next) => {
   res.set('X-Content-Type-Options', 'nosniff'); // a report is text, never a page
   next();
 });
-app.use(cors());
+// Only our own pages may call the API from a browser: there are no CORS headers, on purpose.
 app.use(express.json({ limit: '16kb' }));
 
 // Keep the scan UI and its API under /scan when hosted alongside the main site.
@@ -52,20 +52,29 @@ api.post('/scan', async (req, res) => {
     return;
   }
 
-  const admission = limiter.admit(req.ip ?? 'unknown');
+  const admission = limiter.admit(addressOf(req.headers, req.ip));
   if (!admission.ok) {
     res.set('Retry-After', String(admission.retryAfterSec));
     res.status(admission.status).json({ error: admission.message });
     return;
   }
 
+  // The visitor closed the window or left the page: stop the work, and give the place to the next one.
+  const gone = new AbortController();
+  res.on('close', () => {
+    if (res.writableFinished) return;
+    gone.abort();
+    admission.release();
+  });
+
   try {
     await admission.wait;
-    const result = await runScan(repo_url);
+    const result = await runScan(repo_url, { signal: gone.signal, find: (wanted) => db.findScan(wanted) ?? examples.find(wanted) });
     db.saveScan(result);
     examples.record(repo_url, result);
     res.json(result);
   } catch (err: unknown) {
+    if (gone.signal.aborted) return; // nobody is there to read an answer
     const scanErr = err instanceof ScanError ? err : new ScanError(500, MESSAGES.generic, String(err));
     examples.record(repo_url);
     // Full detail stays in the server log; the visitor gets the plain message.

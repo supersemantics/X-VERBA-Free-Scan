@@ -2,13 +2,15 @@ import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 're
 import { Link, useLocation } from 'react-router-dom';
 import { getHealth } from '../api/client';
 import { CLI, CONTACT, DEMO, GITHUB, HOME } from '../data/links';
+import { decodeButtons } from '../lib/decode';
 import { getRecentScans } from '../lib/recentScans';
 import { Shell, TABS, tabFrom, tabUrl } from '../lib/shell';
 import type { ScanResult } from '../types';
+import Backdrop from './Backdrop';
 import { Out } from './Text';
 
 const logo = `${import.meta.env.BASE_URL}super-semantics-lockup.png`;
-const mark = `${import.meta.env.BASE_URL}apple-touch-icon.png`;
+const mark = `${import.meta.env.BASE_URL}super-semantics-mark.svg`;
 
 const TITLES: Record<string, string> = {
   '/': 'New scan', '/examples': 'Example reports', '/frameworks': 'Frameworks', '/get-involved': 'Get involved', '/scanning': 'Scanning',
@@ -41,6 +43,8 @@ export default function Layout({ children }: { children: ReactNode }) {
   const { pathname, search } = useLocation();
   const tab = tabFrom(new URLSearchParams(search));
   const title = report ? report.repo_name : TITLES[pathname] ?? 'Scan report';
+
+  useEffect(decodeButtons, []);
 
   // The engine version comes from the running server, so the side panel always
   // names the engine that will actually scan, not the one we built against.
@@ -95,17 +99,18 @@ export default function Layout({ children }: { children: ReactNode }) {
   const side = <Side report={report} pathname={pathname} tab={tab} engine={engine} onPick={onPick} />;
   return (
     <Shell.Provider value={{ setReport, actions }}>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-20 focus:rounded-lg focus:bg-forest focus:px-4 focus:py-2 focus:text-white">Skip to the page</a>
-      <aside ref={aside} id="side-panel" className={`fixed inset-y-0 left-0 z-20 hidden overflow-hidden border-r border-line bg-night transition-[width] motion-reduce:transition-none lg:block print:hidden ${open || peek ? 'w-60' : 'w-14'} ${peek && !open ? 'shadow-2xl shadow-black' : ''}`}>{open || peek ? <div className="h-full w-60">{side}</div> : <Strip pathname={pathname} />}</aside>
+      <Backdrop mood={pathname === '/' ? 'home' : pathname === '/scanning' ? 'scan' : 'read'} />
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-20 focus:bg-forest focus:px-4 focus:py-2 focus:text-white">Skip to the page</a>
+      <aside ref={aside} id="side-panel" className={`fixed inset-y-0 left-0 z-20 hidden overflow-hidden border-r border-line transition-[width] motion-reduce:transition-none lg:block print:hidden ${open || peek ? 'w-60' : 'w-14'} ${peek && !open ? 'bg-night shadow-2xl shadow-black' : 'bg-night/70'}`}>{open || peek ? <div className="h-full w-60">{side}</div> : <Strip pathname={pathname} />}</aside>
       <dialog ref={menu} aria-label="Menu" onClick={(e) => { if (e.target === menu.current) menu.current.close(); }} className="m-0 h-dvh max-h-none w-72 max-w-[85vw] border-r border-line bg-night p-0 text-mist backdrop:bg-black/70 lg:hidden">
         <button type="button" onClick={() => menu.current?.close()} aria-label="Close menu" className="absolute right-3 top-4 p-2 text-soft hover:text-white"><Icon name="close" /></button>
         {side}
       </dialog>
       <div className={`flex min-h-dvh flex-col transition-[padding] motion-reduce:transition-none print:pl-0 ${open ? 'lg:pl-60' : 'lg:pl-14'}`}>
-        <header className="sticky top-0 z-10 flex h-14 items-center gap-3 border-b border-line bg-night px-4 sm:px-6 print:hidden">
+        <header className="sticky top-0 z-10 flex h-16 items-center gap-3 border-b border-line bg-night/60 px-4 backdrop-blur-lg sm:px-6 print:hidden">
           <button type="button" onClick={() => menu.current?.showModal()} aria-label="Open menu" className="-ml-2 p-2 text-soft hover:text-white lg:hidden"><Icon name="menu" /></button>
           <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="side-panel" aria-label="Side panel" title={open ? 'Hide the side panel' : 'Show the side panel'} className="-ml-2 hidden p-2 text-soft hover:text-white lg:block"><Icon name="panel" /></button>
-          <p className="min-w-0 flex-1 truncate text-sm font-semibold text-white" title={title}>
+          <p className="min-w-0 flex-1 truncate text-sm font-medium text-white" title={title}>
             {report && <span className="hidden font-normal text-soft sm:inline">Report <span aria-hidden="true" className="px-1.5 text-line">/</span> </span>}{title}
           </p>
           <div ref={setActions} className="flex shrink-0 items-center gap-2" />
@@ -115,9 +120,9 @@ export default function Layout({ children }: { children: ReactNode }) {
               <Out href={GITHUB} className="bar hidden sm:inline-block">GitHub</Out>
             </>
           )}
-          <a href={DEMO} className={`shrink-0 rounded-lg bg-lime px-3 py-1.5 text-xs font-semibold text-night transition-opacity hover:opacity-90 ${report ? 'hidden sm:inline-block' : ''}`}>Book a demo</a>
+          <a href={DEMO} className={`btn shrink-0 px-4 py-2 text-xs ${report ? 'hidden sm:inline-block' : ''}`}>Book a demo</a>
         </header>
-        <main id="main" tabIndex={-1} className="flex flex-1 flex-col px-4 py-8 outline-none sm:px-8">
+        <main id="main" tabIndex={-1} className="flex flex-1 flex-col px-4 py-10 outline-none sm:px-8 lg:py-14">
           <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col">{children}</div>
         </main>
       </div>
@@ -128,11 +133,11 @@ export default function Layout({ children }: { children: ReactNode }) {
 /** The side panel when it is put away: the same places, as icons. */
 function Strip({ pathname }: { pathname: string }) {
   const go = (to: string, icon: keyof typeof ICONS) => (
-    <Link to={to} title={TITLES[to]} aria-label={TITLES[to]} aria-current={pathname === to ? 'page' : undefined} className={`rounded-lg p-3 transition-colors ${pathname === to ? 'bg-line text-white' : 'text-soft hover:bg-line/60 hover:text-white'}`}><Icon name={icon} /></Link>
+    <Link to={to} title={TITLES[to]} aria-label={TITLES[to]} aria-current={pathname === to ? 'page' : undefined} className={`p-3 transition-colors ${pathname === to ? 'bg-white/10 text-lime' : 'text-soft hover:bg-white/5 hover:text-white'}`}><Icon name={icon} /></Link>
   );
   return (
     <nav aria-label="Explore" className="flex h-full flex-col items-center gap-1 py-3">
-      <a href={HOME} title="Back to supersemantics.org" aria-label="Back to supersemantics.org" className="mb-3"><img src={mark} alt="" className="h-8 w-8 rounded-lg" /></a>
+      <a href={HOME} title="Back to supersemantics.org" aria-label="Back to supersemantics.org" className="mb-3"><img src={mark} alt="" className="h-8 w-8" /></a>
       {go('/', 'plus')}
       {go('/examples', 'examples')}
       {go('/frameworks', 'frameworks')}
@@ -143,35 +148,35 @@ function Strip({ pathname }: { pathname: string }) {
 
 function Side({ report, pathname, tab, engine, onPick }: { report: ScanResult | null; pathname: string; tab: string; engine: string | null; onPick: (e: MouseEvent) => void }) {
   const recent = getRecentScans();
-  const item = (on: boolean) => `flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors ${on ? 'bg-line font-semibold text-white' : 'text-soft hover:bg-line/60 hover:text-white'}`;
+  const item = (on: boolean) => `flex items-center gap-2.5 px-3 py-2 text-sm transition-colors ${on ? 'bg-white/10 font-medium text-white [&>svg]:text-lime' : 'text-soft hover:bg-white/5 hover:text-white'}`;
   const page = (to: string, icon: keyof typeof ICONS) => (
     <Link to={to} onClick={onPick} aria-current={pathname === to ? 'page' : undefined} className={item(pathname === to)}><Icon name={icon} />{TITLES[to]}</Link>
   );
   return (
-    <div className="flex h-full flex-col overflow-y-auto px-3 py-4">
+    <div className="flex h-full flex-col overflow-y-auto px-3 py-5">
       <a href={HOME} className="group block px-3">
         <img src={logo} alt="Super Semantics" className="h-9 w-auto" />
-        <span className="mt-3 flex items-center gap-1.5 text-xs text-soft group-hover:text-white"><Icon name="back" />Back to supersemantics.org</span>
+        <span className="mt-4 flex items-center gap-1.5 text-xs text-soft group-hover:text-white"><Icon name="back" />Back to supersemantics.org</span>
       </a>
-      <Link to="/" className="mt-5 block border-t border-line px-3 pt-4 text-sm font-semibold text-white">X-VERBA Free Scan</Link>
-      <Link to="/" aria-current={pathname === '/' ? 'page' : undefined} className="btn mt-3 flex items-center justify-center gap-2"><Icon name="plus" />New scan</Link>
+      <Link to="/" className="mt-5 block border-t border-line px-3 pt-5 text-sm font-medium text-white">X-VERBA Free Scan</Link>
+      <Link to="/" aria-current={pathname === '/' ? 'page' : undefined} className="quiet mt-4 flex items-center justify-center gap-2"><Icon name="plus" />New scan</Link>
 
       {report && (
-        <nav aria-label="This report" className="mt-6">
+        <nav aria-label="This report" className="mt-8">
           <h2 className="side-label">This report</h2>
           {TABS.map((t) => (
             <Link key={t.key} to={tabUrl(report.scan_id, t.key)} state={{ result: report }} aria-current={t.key === tab ? 'page' : undefined} className={item(t.key === tab)}>{t.label}</Link>
           ))}
         </nav>
       )}
-      <nav aria-label="Explore" className="mt-6">
+      <nav aria-label="Explore" className="mt-8">
         <h2 className="side-label">Explore</h2>
         {page('/examples', 'examples')}
         {page('/frameworks', 'frameworks')}
         {page('/get-involved', 'involved')}
       </nav>
       {recent.length > 0 && (
-        <nav aria-label="Your recent scans" className="mt-6">
+        <nav aria-label="Your recent scans" className="mt-8">
           <h2 className="side-label" title="Kept in this browser only">Your recent scans</h2>
           {recent.map((r) => (
             <Link

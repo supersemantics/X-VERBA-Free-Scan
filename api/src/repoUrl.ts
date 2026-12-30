@@ -139,6 +139,12 @@ export function buildTarget(parsed: ParsedRepo, branch?: string, subdir?: string
   };
 }
 
+/** The version a branch or tag points at, from the same output, or the one HEAD points at. A branch wins over a tag of the same name, as in `git clone --branch`. */
+export function commitOf(stdout: string, ref?: string): string | undefined {
+  const found = new Map(stdout.split('\n').map((line) => line.trim().split('\t')).filter((parts) => parts.length === 2).map(([sha, name]) => [name, sha]));
+  return ref ? found.get(`refs/heads/${ref}`) ?? found.get(`refs/tags/${ref}^{}`) ?? found.get(`refs/tags/${ref}`) : found.get('HEAD');
+}
+
 /** Branch and tag names from `git ls-remote --heads --tags` output. */
 export function parseLsRemote(stdout: string): Set<string> {
   const refs = new Set<string>();

@@ -25,6 +25,15 @@ export function saveScan(result: ScanResult): void {
   }
 }
 
+/** A report we already have for exactly this code: same project, branch, folder and version, read by the same scanner. */
+export function sameScan(a: ScanResult, b: Pick<ScanResult, 'source_base' | 'repo_name' | 'engine_version'>): boolean {
+  return Boolean(a.commit && a.engine_version) && a.source_base === b.source_base && a.repo_name === b.repo_name && a.engine_version === b.engine_version;
+}
+
+export function findScan(wanted: Parameters<typeof sameScan>[1]): ScanResult | undefined {
+  return [...scanStore.values()].reverse().find((scan) => sameScan(scan, wanted));
+}
+
 export function getScan(scanId: string): ScanResult | undefined {
   return scanStore.get(scanId);
 }

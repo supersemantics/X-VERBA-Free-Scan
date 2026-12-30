@@ -6,6 +6,7 @@
 
 import { readFileSync } from 'node:fs';
 import { parseRepoUrl } from './repoUrl.js';
+import { sameScan } from './db.js';
 import type { ScanResult } from './types.js';
 
 export interface HistoryEntry {
@@ -73,6 +74,11 @@ export class Examples {
 
   result(scanId: string): ScanResult | undefined {
     for (const { example } of this.byKey.values()) if (example.result?.scan_id === scanId) return example.result;
+    return undefined;
+  }
+
+  find(wanted: Parameters<typeof sameScan>[1]): ScanResult | undefined {
+    for (const { example } of this.byKey.values()) if (example.result && sameScan(example.result, wanted)) return example.result;
     return undefined;
   }
 
