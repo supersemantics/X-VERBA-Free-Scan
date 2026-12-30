@@ -4,8 +4,8 @@ export const CLI = `${GITHUB}/X-verba-CLI`;
 export const FREE_SCAN = `${GITHUB}/X-VERBA-Free-Scan`;
 export const HOME = 'https://www.supersemantics.org/';
 export const CONTACT = 'hello@supersemantics.org';
-/** An email until there is a booking page. Put its address here when there is one. */
-export const DEMO = `mailto:${CONTACT}?subject=${encodeURIComponent('Book a demo')}&body=${encodeURIComponent('Hello,\n\nI would like a 30-minute demo of Super Semantics.\n\nMy company:\nWhat our agents do:\nTimes that suit me:\n')}`;
+/** Opens a new message in the visitor's email app. Put a booking page's address here when there is one. */
+export const DEMO = `mailto:${CONTACT}?subject=${encodeURIComponent('Request for Demo')}&body=${encodeURIComponent('Hello,\r\n\r\nI would like a 30-minute demo of Super Semantics.\r\n\r\nMy company:\r\nWhat our agents do:\r\nTimes that suit me:\r\n')}`;
 
 export interface Framework {
   name: string;

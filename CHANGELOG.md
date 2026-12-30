@@ -2,6 +2,29 @@
 
 All notable changes to X-VERBA Free Scan. Versions follow [semantic versioning](https://semver.org/); the API and web packages share one version.
 
+## 0.7.0: a new look, and fair limits
+
+**Engine:** x-verba 0.9.2, unchanged. What a scan finds is the same as in 0.6.2.
+
+### The look
+
+- Darker green pages with larger headings, more space, and the cut corners of the Super Semantics brand on buttons and cards.
+- A slow green light moves behind the page, and follows the mouse. It is dimmer behind a report, so the words stay easy to read.
+- A button's letters show as 0s and 1s for a moment when the mouse moves onto it.
+- Both effects stay still for people who have asked their computer for less motion, and neither is printed.
+- File names and code are in a code font (JetBrains Mono).
+- **Book a demo** starts an email with the subject "Request for Demo" (was "Book a demo").
+
+### The limits
+
+- Each visitor can start one scan a minute and 30 in 24 hours (was 8 in 10 minutes). All visitors together can start 120 an hour.
+- When a limit is reached, the page says when to try again, and has a button to retry the same link.
+- Closing the window or leaving the site during a scan stops it.
+- A project of more than 300 MB, or 1 GB once unpacked, is refused with a clear message.
+- If neither the project nor the scanner has changed since an earlier scan, that report is shown at once.
+- Addresses from one IPv6 connection count as one visitor. On Railway the visitor's address comes from the header Railway sets.
+- Other websites can no longer use the scanner from their visitors' browsers.
+
 ## 0.6.2: the x-verba 0.9.2 scanner
 
 **Engine:** x-verba 0.9.2 (was 0.9.0).

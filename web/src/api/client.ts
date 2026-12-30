@@ -2,6 +2,9 @@ import type { Example, ExportFormat, ScanResult } from '../types';
 
 const API_BASE = `${import.meta.env.BASE_URL}api`.replace(/\/$/, '');
 
+/** The scan never began: this visitor has reached a limit, or the site is busy. The message says when to try again. */
+export class NotStarted extends Error {}
+
 export async function startScan(repoUrl: string): Promise<ScanResult> {
   const res = await fetch(`${API_BASE}/scan`, {
     method: 'POST',
@@ -10,7 +13,8 @@ export async function startScan(repoUrl: string): Promise<ScanResult> {
   });
   if (!res.ok) {
     const err = await res.json().catch(() => ({ error: 'Scan failed' }));
-    throw new Error(err.error || `Scan failed (${res.status})`);
+    const message = err.error || `Scan failed (${res.status})`;
+    throw res.status === 429 || res.status === 503 ? new NotStarted(message) : new Error(message);
   }
   return res.json();
 }

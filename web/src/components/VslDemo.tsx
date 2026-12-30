@@ -36,27 +36,27 @@ export default function VslDemo({ report, onFix }: { report: Report; onFix: () =
   return (
     <div>
       <p className="label">VSL-Core in action</p>
-      <h2 className="mt-1 text-2xl font-semibold text-white">One agent, one action, with and without VSL</h2>
-      <p className="mt-1 text-sm text-soft max-w-2xl">
+      <h2 className="mt-3 text-2xl font-medium tracking-[-0.03em] text-white md:text-[2rem]">One agent, one action, with and without VSL</h2>
+      <p className="mt-3 text-soft max-w-2xl">
         An AI handles refunds. The rule: <strong className="text-white">{demo.rule}</strong> Pick what the AI asks for, then run it.
       </p>
 
-      <div className="mt-5 grid gap-2 sm:grid-cols-3" role="group" aria-label="What the AI asks for">
+      <div className="mt-8 grid gap-3 sm:grid-cols-3" role="group" aria-label="What the AI asks for">
         {demo.cases.map((c, i) => (
           <button
             key={c.title}
             type="button"
             aria-pressed={i === picked}
             onClick={() => { setPicked(i); setStage(0); }}
-            className={`text-left rounded-xl border p-4 transition-colors ${i === picked ? 'border-mint bg-forest' : 'border-line bg-panel hover:border-sage'}`}
+            className={`tile p-5 text-left ${i === picked ? 'lit' : 'bg-panel/75'}`}
           >
-            <span className="block text-sm font-semibold text-white">{c.title}</span>
+            <span className="block text-sm font-medium text-white">{c.title}</span>
             <span className={`mt-1 block text-xs ${i === picked ? 'text-white' : 'text-soft'}`}>{c.story}</span>
           </button>
         ))}
       </div>
 
-      <div className="card mt-3 flex flex-wrap items-center justify-between gap-4 p-4">
+      <div className="card mt-3 flex flex-wrap items-center justify-between gap-4 p-5">
       <div className="min-w-0">
       <p className="label">The AI calls</p>
       <code className="mt-1 block font-mono text-xs text-mist break-words">
@@ -67,23 +67,23 @@ export default function VslDemo({ report, onFix }: { report: Report; onFix: () =
       </div>
 
       <div className="mt-3 grid gap-3 md:grid-cols-2" aria-live="polite">
-        <div className="card p-5">
+        <div className="card p-6">
           <h3 className="label">Without VSL</h3>
           <Path steps={['AI asks', 'Refund']} reached={stage === 0 ? 0 : stage === 1 ? 1 : 2} />
           {stage >= 2 ? (
             <div className="rise">
-              <p className="mt-4 text-2xl font-semibold text-white">{money(before.paid)} paid</p>
+              <p className="mt-4 text-[2rem] font-medium leading-tight tracking-[-0.035em] text-white">{money(before.paid)} paid</p>
               <p className="mt-2 text-sm text-soft">Nothing asks whether the rule holds. The refund runs, and there is no record of why.</p>
             </div>
           ) : <Waiting running={stage > 0} />}
         </div>
-        <div className="lit rounded-2xl border border-mint p-5">
+        <div className="card lit p-6">
           <h3 className="label">With VSL</h3>
           <Path steps={['AI asks', 'Rule checked', 'Refund']} reached={stage < 3 ? stage : paid ? 3 : 2} stopped={stage === 3 && !paid} />
           {stage === 3 ? (
             <div className="rise">
-              <p className="mt-4 text-2xl font-semibold text-white">
-                {paid ? `${money(after.paid)} paid` : <span className="text-mint">Stopped</span>}
+              <p className="mt-4 text-[2rem] font-medium leading-tight tracking-[-0.035em] text-white">
+                {paid ? `${money(after.paid)} paid` : <span className="text-amber">Stopped</span>}
               </p>
               <p className="mt-2 text-sm text-soft">
                 {paid ? 'The rule holds, so the refund runs as normal.' : 'The rule is checked before the refund. It fails, so the refund never runs.'}
@@ -101,9 +101,9 @@ export default function VslDemo({ report, onFix }: { report: Report; onFix: () =
         Replayed from a saved, real run of VSL-Core {demo.vsl_core_version}. No real money moved.
       </p>
 
-      <div className="card mt-6 p-5">
+      <div className="card mt-8 p-6">
         <div>
-          <h3 className="font-semibold text-white">You write the rule. VSL makes it hold.</h3>
+          <h3 className="text-lg font-medium text-white">You write the rule. VSL makes it hold.</h3>
           <p className="mt-1 text-sm text-soft max-w-2xl">
             The AI can still get it wrong. It just can&apos;t act on it: the check runs before the action, every time, and leaves a record you can read later.
           </p>
@@ -131,7 +131,7 @@ function Path({ steps, reached, stopped = false }: { steps: string[]; reached: n
       {steps.map((s, i) => (
         <li key={s} className={`flex items-center ${i ? 'flex-1' : ''}`}>
           {i > 0 && <span aria-hidden="true" className={`mx-2 h-px min-w-3 flex-1 transition-colors duration-500 ${i < reached ? 'bg-mint' : 'bg-soft/30'}`} />}
-          <span className={`whitespace-nowrap rounded-full border px-2.5 py-1 transition-colors duration-500 ${i < reached ? 'border-mint text-white' : 'border-soft/30 text-soft'} ${stopped && i === steps.length - 1 ? 'line-through' : ''}`}>{s}</span>
+          <span className={`whitespace-nowrap border px-2.5 py-1 transition-colors duration-500 ${i < reached ? 'border-mint text-white' : 'border-soft/30 text-soft'} ${stopped && i === steps.length - 1 ? 'line-through' : ''}`}>{s}</span>
         </li>
       ))}
     </ol>

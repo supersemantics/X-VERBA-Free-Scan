@@ -29,34 +29,34 @@ export default function Landing() {
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center pb-[12vh] text-center">
-      <h1 className="text-[1.75rem] font-semibold leading-tight text-white md:text-4xl">
+    <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center pb-[8vh] text-center">
+      <h1 className="text-[2.25rem] font-medium leading-[1.05] tracking-[-0.045em] text-white md:text-[3.75rem]">
         What can your AI agent do before anyone <span className="text-mint">checks</span>?
       </h1>
-      <form onSubmit={scan} className="mt-8 text-left">
-        <label htmlFor="repo" className="mb-2 block text-sm font-semibold text-white">Paste your GitHub link</label>
-        <div className="flex flex-col gap-2 rounded-2xl sm:flex-row sm:bg-white sm:p-2 sm:shadow-[0_0_0_4px_rgba(124,201,164,0.25)] sm:focus-within:shadow-[0_0_0_4px_rgba(124,201,164,0.6)]">
+      <form onSubmit={scan} className="mx-auto mt-12 w-full max-w-2xl text-left">
+        <label htmlFor="repo" className="mb-3 block text-sm font-medium text-white">Paste your GitHub link</label>
+        <div className="field flex flex-col gap-2 p-2 sm:flex-row">
           <input
             ref={box} id="repo" type="text" inputMode="url" autoCapitalize="off" autoCorrect="off" spellCheck={false}
             value={repoUrl} onChange={(e) => { setRepoUrl(e.target.value); setError(''); }}
             placeholder="https://github.com/org/repo" aria-invalid={Boolean(error)} aria-describedby="repo-help"
-            className="min-w-0 flex-1 rounded-xl bg-white px-4 py-3.5 text-base text-night placeholder-[#5b6a63] sm:focus-visible:outline-none"
+            className="min-w-0 flex-1 bg-transparent px-4 py-3.5 text-base text-white placeholder-[#7F8E87] focus-visible:outline-none"
           />
-          <button type="submit" className="btn rounded-xl px-8 py-3.5 text-base">Scan</button>
+          <button type="submit" className="btn px-10 py-3.5 text-base">Scan</button>
         </div>
-        <p id="repo-help" role={error ? 'alert' : undefined} className={`mt-3 text-sm ${error ? 'font-semibold text-white' : 'text-soft'}`}>
+        <p id="repo-help" role={error ? 'alert' : undefined} className={`mt-3 text-sm ${error ? 'font-medium text-amber' : 'text-soft'}`}>
           {error || <>Public projects only. We read the code and never run it. Private code? <Out href={CLI}>Use the CLI</Out>.</>}
         </p>
       </form>
-      <dl className="mt-6 grid gap-x-5 gap-y-2 border-t border-line pt-5 text-left text-sm sm:grid-cols-[auto_1fr]">
-        <dt className="font-semibold text-white">Frameworks</dt>
+      <dl className="mx-auto mt-8 grid w-full max-w-2xl gap-x-8 gap-y-1 border-t border-line pt-7 text-left text-sm max-sm:[&>dd]:mb-3 sm:grid-cols-[auto_1fr] sm:gap-y-3">
+        <dt className="font-medium text-white">Frameworks</dt>
         <dd><Ticks items={READS_TODAY.map((f) => f.name)} /></dd>
-        <dt className="font-semibold text-white">Language</dt>
+        <dt className="font-medium text-white">Language</dt>
         <dd><Ticks items={['Python']} /></dd>
         <dt className="text-soft">Can&rsquo;t scan yet</dt>
         <dd className="text-soft">TypeScript, C#, and {NOT_READ_YET.length} more frameworks that VSL already works with. <Link to="/frameworks" className="text-mint hover:underline">See the list</Link></dd>
       </dl>
-      <p className="mt-8 text-sm text-soft">
+      <p className="mt-10 text-sm text-soft">
         Just looking? <Link to="/examples" className="font-medium text-mint hover:underline">Open an example report</Link>
       </p>
     </div>

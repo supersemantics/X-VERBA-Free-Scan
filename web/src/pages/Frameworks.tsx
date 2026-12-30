@@ -5,20 +5,20 @@ import { CONTACT, CORE, NOT_READ_YET, READS_TODAY } from '../data/links';
 export default function Frameworks() {
   return (
     <Page title="Frameworks" intro="A framework is the toolkit your AI agent is built with. We can scan agents built with these.">
-      <div className="grid items-start gap-6 lg:grid-cols-2">
+      <div className="grid items-start gap-10 lg:grid-cols-2">
         <List title="Ready to scan" note="If your agent is written in Python." items={READS_TODAY} ready />
         <List title="Can’t scan yet" note="VSL already works with these. We can’t scan them yet, or agents written in TypeScript or C#." items={NOT_READ_YET} />
       </div>
-      <p className="mt-4 text-sm text-soft">Need another one? <a href={`mailto:${CONTACT}`} className="text-mint hover:underline">{CONTACT}</a></p>
+      <p className="mt-6 text-sm text-soft">Need another one? <a href={`mailto:${CONTACT}`} className="text-mint hover:underline">{CONTACT}</a></p>
 
-      <section className="mt-10 border-t border-line pt-8">
-        <h2 className="text-lg font-semibold text-white">Want to add checks to your agent?</h2>
-        <p className="mt-1 max-w-2xl text-sm text-soft">
+      <section className="mt-14 border-t border-line pt-12">
+        <h2 className="text-2xl font-medium tracking-[-0.03em] text-white">Want to add checks to your agent?</h2>
+        <p className="mt-3 max-w-2xl text-sm text-soft">
           That is a separate step, and you don&rsquo;t need it to scan. <Out href={CORE}>VSL</Out> is our free, open source way to check an action before your agent takes it. Pick your language to open the setup guide on GitHub.
         </p>
-        <ul className="mt-4 grid gap-x-10 text-sm lg:grid-cols-2">
+        <ul className="mt-6 grid gap-x-10 text-sm lg:grid-cols-2">
           {[...READS_TODAY, ...NOT_READ_YET].map((f) => (
-            <li key={f.name} className="flex items-center justify-between gap-3 border-b border-line py-2 text-mist">
+            <li key={f.name} className="flex items-center justify-between gap-3 border-b border-line py-2.5 text-mist">
               {f.name}
               <span className="flex shrink-0 gap-2">
                 {f.guides.map((g) => (
@@ -36,11 +36,11 @@ export default function Frameworks() {
 function List({ title, note, items, ready = false }: { title: string; note: string; items: { name: string }[]; ready?: boolean }) {
   return (
     <section>
-      <h2 className="font-semibold text-white">{title}</h2>
-      <p className="text-sm text-soft">{note}</p>
-      <ul className="mt-3 space-y-2 text-sm">
+      <h2 className="text-lg font-medium text-white">{title}</h2>
+      <p className="mt-1.5 text-sm text-soft lg:min-h-[3.2em]">{note}</p>
+      <ul className="mt-5 divide-y divide-line border-y border-line text-sm">
         {items.map((f) => (
-          <li key={f.name} className={`flex items-center gap-2.5 ${ready ? 'text-mist' : 'text-soft'}`}>
+          <li key={f.name} className={`flex items-center gap-2.5 py-2.5 ${ready ? 'text-mist' : 'text-soft'}`}>
             <span aria-hidden="true" className={`w-4 text-center ${ready ? 'text-mint' : ''}`}>{ready ? '\u2713' : '\u2013'}</span>{f.name}
           </li>
         ))}

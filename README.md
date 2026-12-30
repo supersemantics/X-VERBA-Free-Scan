@@ -116,12 +116,18 @@ The [`Dockerfile`](./Dockerfile) builds everything into one image, and `railway.
 
 | Setting | Default | What it does |
 |---|---|---|
-| `SCAN_RATE_MAX`, `SCAN_RATE_WINDOW_MS` | 8, 600000 | Scans each visitor can start in 10 minutes |
+| `SCAN_RATE_MAX`, `SCAN_RATE_WINDOW_MS` | 1, 60000 | Scans each visitor can start in a minute |
+| `SCAN_DAILY_MAX` | 30 | Scans each visitor can start in 24 hours |
+| `SCAN_SITE_HOURLY_MAX` | 120 | Scans all visitors together can start in an hour |
 | `SCAN_MAX_CONCURRENT`, `SCAN_MAX_QUEUED` | 2, 6 | Scans running at once, and how many can wait |
+| `SCAN_MAX_DOWNLOAD_MB`, `SCAN_MAX_UNPACKED_MB` | 300, 1024 | The largest project it will download, and the largest it will unpack |
 | `MAX_STORED_SCANS` | 500 | Reports kept in memory |
 | `TRUST_PROXY` | 1 | Proxies in front of the app, so each visitor is counted correctly |
+| `CLIENT_IP_HEADER` | `x-real-ip` on Railway, otherwise none | A header your proxy always sets to the visitor's address. Used instead of `TRUST_PROXY` |
 | `X_VERBA_BIN` | `x-verba` | Where the scanner is |
 | `GIT_USE_LOCAL_CREDENTIALS` | off | On your own computer only: `1` lets git use your stored GitHub login, so you can scan your private repositories. Never turn it on for a shared site |
+
+There is no login. A visitor is an internet address, so people who share a connection share its limits, and closing the browser doesn't reset them. The server keeps a scrambled form of each address in memory for up to a day, and never writes it to disk. If a visitor leaves during a scan, the scan stops. If we already have a report for the same version of a project, made by the same scanner, that report is used again. Other websites can't call the API from a visitor's browser.
 
 ## License
 
