@@ -5,7 +5,7 @@ import { getReportFile, getScan } from '../api/client';
 import { sourceUrl } from '../components/SourceLink';
 import { Code, Out, Rich } from '../components/Text';
 import VslDemo from '../components/VslDemo';
-import { mistakeUrl } from '../data/links';
+import { mistakeUrl, READS_TODAY, type Framework } from '../data/links';
 import { getRecentScans } from '../lib/recentScans';
 import { TABS, tabFrom, tabUrl, useShell, type Tab } from '../lib/shell';
 import type { Action, AiCall, CheckKind, ExportFormat, Group, Report, ScanResult } from '../types';
@@ -28,7 +28,7 @@ const GROUPS: { key: Group; title: string; intro: string }[] = [
 ];
 
 const CHECKS: Record<CheckKind, string> = {
-  person_approves: 'A person approves', framework_guardrail: 'Framework guardrail', vsl_gate: 'VSL gate',
+  person_approves: 'Pauses for a person', framework_guardrail: 'Framework guardrail', vsl_gate: 'VSL gate',
   own_rule: 'Its own code', cannot_match: 'Can’t tell', not_recognised: 'We didn’t recognise one',
 };
 
@@ -94,7 +94,7 @@ function ReportView({ scan }: { scan: ScanResult }) {
         </>, actions)}
       <h1 className="sr-only print:not-sr-only">Scan report: {scan.repo_name}</h1>
       <p className="text-xs text-soft break-words">
-        {report.project.files_read} Python {report.project.files_read === 1 ? 'file' : 'files'} read &middot; {new Date(scan.scan_date).toLocaleDateString()}{scan.commit && <> &middot; version {scan.commit.slice(0, 7)}</>}
+        {report.project.files_read ? `${report.project.files_read} ${report.project.language} ${report.project.files_read === 1 ? 'file' : 'files'}` : 'No files'} read &middot; {new Date(scan.scan_date).toLocaleDateString()}{scan.commit && <> &middot; version {scan.commit.slice(0, 7)}</>}
       </p>
       {/* The side panel has these links too. On a small screen it is closed, so they are also here. */}
       <nav aria-label="Report pages" className="mt-3 grid grid-cols-2 gap-x-6 border-b border-line text-sm sm:flex sm:gap-7 lg:hidden print:hidden">
@@ -192,15 +192,18 @@ function Next({ onClick, children }: { onClick: () => void; children: ReactNode 
 
 // ── 1. Overview ─────────────────────────────────────────────────────────────
 
+const listed = (frameworks: Framework[]) => frameworks.map((f) => f.name).join(', ').replace(/, ([^,]*)$/, ' and $1');
+
 function Overview({ report, open }: { report: Report; open: Open }) {
   const { overview: view, project } = report;
-  const recognised = view.that_matter_with_a_check_we_recognised;
+  // The headline is what we found, then what we saw in front of it. The tiles show the first part.
+  const checks = view.headline.slice(view.headline.indexOf(view.found)).split(/(?<=\.) /).slice(1).join(' ');
   if (!view.actions) {
     return (
       <div>
-        <h2 className="text-3xl font-medium leading-tight tracking-[-0.035em] text-white max-w-3xl md:text-[2.75rem]">{project.files_read ? 'We didn’t find any actions we recognise' : 'We found no Python files here'}</h2>
+        <h2 className="text-3xl font-medium leading-tight tracking-[-0.035em] text-white max-w-3xl md:text-[2.75rem]">{project.files_read ? 'We didn’t find any actions we recognise' : 'We found no code here that we can read'}</h2>
         <p className="mt-3 text-soft max-w-2xl">
-          {project.files_read ? 'That doesn’t mean there aren’t any. ' : 'Python is all we can read for now. '}We read Python agents built with LangGraph, LangChain, OpenAI Agents SDK and CrewAI. If your agent is in a subfolder, try a link to that folder.
+          {project.files_read ? 'That doesn’t mean there aren’t any. ' : ''}We read Python agents built with {listed(READS_TODAY)}, and TypeScript or JavaScript agents built with {listed(READS_TODAY.filter((f) => f.scans.includes('TypeScript')))}. If your agent is in a subfolder, try a link to that folder.
         </p>
         <Notes report={report} />
         <Next onClick={() => open('vsl')}>See VSL work on an example</Next>
@@ -226,8 +229,9 @@ function Overview({ report, open }: { report: Report; open: Open }) {
         })}
       </div>
       {view.question && (
-        <p className="card mt-3 flex items-center gap-3 px-5 py-4 font-medium text-white">
-          <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-lime" />{view.question}
+        <p className="card mt-3 flex items-baseline gap-3 px-5 py-4 text-mist">
+          <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 -translate-y-0.5 bg-lime" />
+          <span>{checks} <strong className="font-medium text-white">{view.question}</strong></span>
         </p>
       )}
 
@@ -238,13 +242,6 @@ function Overview({ report, open }: { report: Report; open: Open }) {
         </Fact>
         {view.ai_calls > 0 && (
           <Fact title="What the AI does">{view.ai_calls_in_words}</Fact>
-        )}
-        {(recognised > 0 || view.pauses_we_could_not_match) && (
-          <Fact title="Checks we recognised">
-            {view.pauses_we_could_not_match
-              ? 'This project pauses for a person, but we couldn’t tell which actions that covers.'
-              : `In front of ${recognised === view.that_matter ? (recognised === 1 ? "the one" : `all ${recognised}`) : `${recognised} of the ${view.that_matter}`} that ${view.that_matter === 1 ? 'matters' : 'matter'}`}
-          </Fact>
         )}
       </div>
       <Next onClick={() => open('found')}>See them in the code</Next>
@@ -440,7 +437,7 @@ function Fix({ report, open, show }: { report: Report; open: Open; show: string 
             </p>
             <div className="mt-4 space-y-3">
               <Code text={first.install} label="Install" />
-              <Code text={first.example} label="Python" />
+              <Code text={first.example} label={first.language === 'typescript' ? 'TypeScript' : 'Python'} />
             </div>
           </Section>
         )}

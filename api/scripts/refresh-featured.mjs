@@ -3,7 +3,8 @@
 // the reports to api/data/featured-scans.json, which the API loads at startup.
 //
 // Usage (run the API first, with SCAN_RATE_MAX=100):
-//   node api/scripts/refresh-featured.mjs [http://localhost:3001]
+//   node api/scripts/refresh-featured.mjs [http://localhost:3001] [slug ...]
+// Name one or more examples to scan only those.
 //
 // To add an example, add { slug, title, blurb, repo } to the file and run this.
 // Read its report against the real code before publishing it: these are other
@@ -13,6 +14,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const base = (process.argv[2] ?? 'http://localhost:3001').replace(/\/$/, '');
+const only = process.argv.slice(3);
 const path = new URL('../data/featured-scans.json', import.meta.url);
 const examples = JSON.parse(readFileSync(path, 'utf-8'));
 
@@ -23,6 +25,7 @@ const summary = (r) => ({
 const same = (a, b) => JSON.stringify({ ...a, date: '' }) === JSON.stringify({ ...b, date: '' });
 
 for (const e of examples) {
+  if (only.length && !only.includes(e.slug)) continue;
   const res = await fetch(`${base}/api/scan`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

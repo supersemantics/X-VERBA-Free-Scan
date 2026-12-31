@@ -46,7 +46,7 @@ function Row({ example: e }: { example: Example }) {
         <div className="min-w-0 flex-1 basis-72">
           <h2 className="font-medium text-white">{e.title}</h2>
           <p className="mt-1 text-sm text-soft">{e.blurb}</p>
-          <p className="mt-2 text-xs text-soft">{e.frameworks.join(', ')} &middot; <Out href={e.repo}>See the code</Out></p>
+          <p className="mt-2 text-xs text-soft">{e.frameworks.join(', ')} &middot; {e.language} &middot; <Out href={e.repo}>See the code</Out></p>
           {e.pauses && <p className="mt-1 text-xs text-mist">Pauses for a person. We couldn&apos;t tell every action that covers.</p>}
         </div>
         <dl className="flex gap-4">

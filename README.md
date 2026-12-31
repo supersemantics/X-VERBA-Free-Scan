@@ -31,16 +31,18 @@ You don't need VSL to run a scan. Adding checks is a separate step: each link in
 
 | Framework | Free Scan | Add checks with |
 |---|---|---|
-| LangGraph | Python | [Python](https://github.com/supersemantics/VSL-Langgraph), [TypeScript](https://github.com/supersemantics/VSL-Langgraphjs) |
-| LangChain | Python | [Python](https://github.com/supersemantics/VSL-LangChain) |
+| LangGraph | Python, TypeScript | [Python](https://github.com/supersemantics/VSL-Langgraph), [TypeScript](https://github.com/supersemantics/VSL-Langgraphjs) |
+| LangChain | Python, TypeScript | [Python](https://github.com/supersemantics/VSL-LangChain) |
 | OpenAI Agents SDK | Python | [Python](https://github.com/supersemantics/vsl-openai-agents) |
 | CrewAI | Python | [Python](https://github.com/supersemantics/vsl-crewai) |
-| Google ADK | Not yet | [Python](https://github.com/supersemantics/vsl-google-adk) |
+| Google ADK | Python | [Python](https://github.com/supersemantics/vsl-google-adk) |
 | Microsoft Agent Framework | Not yet | [Python](https://github.com/supersemantics/VSL-Microsoft-agent-framework), [.NET](https://github.com/supersemantics/VSL-Microsoft-agent-framework.NET) |
 | Microsoft Agent Governance Toolkit | Not yet | [Python](https://github.com/supersemantics/VSL-agent-governance-toolkit) |
 | AWS Strands | Not yet | [Python](https://github.com/supersemantics/vsl-strands), [TypeScript](https://github.com/supersemantics/vsl-strandsjs) |
 | AWS Bedrock AgentCore | Not yet | [Python](https://github.com/supersemantics/vsl-agentcore), [TypeScript](https://github.com/supersemantics/vsl-agentcorejs) |
 | ROS 2 (robots) | Not yet | [Python](https://github.com/supersemantics/VSL-ROS2) |
+
+TypeScript includes JavaScript. Other languages and notebooks are counted in the report, not read.
 
 These links work:
 
@@ -70,7 +72,7 @@ Questions? [hello@supersemantics.org](mailto:hello@supersemantics.org)
 You need Node.js 22, Python 3.10 or later, and git.
 
 ```bash
-pip install "x-verba>=0.9.2"
+pip install "x-verba>=0.11.3"
 
 # Terminal 1: the API, on http://localhost:3001
 cd api

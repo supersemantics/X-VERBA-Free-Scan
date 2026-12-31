@@ -99,7 +99,7 @@ export class Examples {
         .map(({ scan_id, ...entry }) => ({ ...entry, ...(scan_id && stored(scan_id) && { scan_id }) }));
       return {
         slug: example.slug, title: example.title, blurb: example.blurb, repo: example.repo,
-        frameworks: example.result!.report.project.frameworks,
+        frameworks: example.result!.report.project.frameworks, language: example.result!.report.project.language,
         scan_id: published.scan_id, actions: published.actions, that_matter: published.that_matter, recognised: published.recognised,
         /** It pauses for a person, but we couldn't tell which actions that covers. */
         pauses: Boolean(example.result!.report.overview.pauses_we_could_not_match),
