@@ -9,24 +9,26 @@ export const DEMO = `mailto:${CONTACT}?subject=${encodeURIComponent('Request for
 
 export interface Framework {
   name: string;
+  /** The languages the scanner reads it in. None yet: an empty list. */
+  scans: string[];
   /** Where to learn how to add VSL checks to it, one for each language. */
   guides: { language: string; url: string }[];
 }
-const framework = (name: string, guides: Record<string, string>): Framework => ({
-  name, guides: Object.entries(guides).map(([language, repo]) => ({ language, url: `${GITHUB}/${repo}` })),
+const framework = (name: string, guides: Record<string, string>, scans: string[] = []): Framework => ({
+  name, scans, guides: Object.entries(guides).map(([language, repo]) => ({ language, url: `${GITHUB}/${repo}` })),
 });
 
-/** What the scanner reads today, in Python. */
+/** What the scanner reads today. TypeScript includes JavaScript. */
 export const READS_TODAY = [
-  framework('LangGraph', { Python: 'VSL-Langgraph', TypeScript: 'VSL-Langgraphjs' }),
-  framework('LangChain', { Python: 'VSL-LangChain' }),
-  framework('OpenAI Agents SDK', { Python: 'vsl-openai-agents' }),
-  framework('CrewAI', { Python: 'vsl-crewai' }),
+  framework('LangGraph', { Python: 'VSL-Langgraph', TypeScript: 'VSL-Langgraphjs' }, ['Python', 'TypeScript']),
+  framework('LangChain', { Python: 'VSL-LangChain' }, ['Python', 'TypeScript']),
+  framework('OpenAI Agents SDK', { Python: 'vsl-openai-agents' }, ['Python']),
+  framework('CrewAI', { Python: 'vsl-crewai' }, ['Python']),
+  framework('Google ADK', { Python: 'vsl-google-adk' }, ['Python']),
 ];
 
 /** VSL works with these, but the scanner can't read them yet. Except for ROS 2, the CLI's report names them too, in the same words. */
 export const NOT_READ_YET = [
-  framework('Google ADK', { Python: 'vsl-google-adk' }),
   framework('Microsoft Agent Framework', { Python: 'VSL-Microsoft-agent-framework', '.NET': 'VSL-Microsoft-agent-framework.NET' }),
   framework('Microsoft Agent Governance Toolkit', { Python: 'VSL-agent-governance-toolkit' }),
   framework('AWS Strands', { Python: 'vsl-strands', TypeScript: 'vsl-strandsjs' }),

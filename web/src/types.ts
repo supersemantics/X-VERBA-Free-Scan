@@ -27,7 +27,7 @@ export interface AiCall {
 
 export interface Report {
   report_version: string;
-  project: { name: string; frameworks: string[]; language: string; files_read: number };
+  project: { name: string; frameworks: string[]; /** Such as "Python and TypeScript". */ language: string; files_read: number };
   overview: Record<Group, number> & {
     headline: string;
     /** The same words the CLI's report uses. */
@@ -53,7 +53,7 @@ export interface Report {
     decide_first: { question: string; detail: string }[];
     links: { name: string; url: string; what: string }[];
     contact: string;
-    first_check?: { action: string; construct: string; where: string; install: string; example: string };
+    first_check?: { action: string; construct: string; where: string; language: 'python' | 'typescript'; install: string; example: string };
   };
   /** One refund agent with and without VSL, saved from a real run. The same in every report. */
   see_vsl_work: {
@@ -109,6 +109,8 @@ export interface Example {
   blurb: string;
   repo: string;
   frameworks: string[];
+  /** Such as "Python and TypeScript". */
+  language: string;
   scan_id: string;
   actions: number;
   that_matter: number;

@@ -2,6 +2,20 @@
 
 All notable changes to X-VERBA Free Scan. Versions follow [semantic versioning](https://semver.org/); the API and web packages share one version.
 
+## 0.8.0: TypeScript and Google ADK
+
+**Engine:** x-verba 0.11.3 (was 0.9.2).
+
+- **Reads Google ADK** agents written in Python.
+- **Reads LangGraph and LangChain agents written in TypeScript or JavaScript.** The report and the first check to copy are in the project's own language.
+- **"Pauses for a person" replaces "A person approves".** The report says what we saw, then asks: "We saw a pause before this. Can it be skipped?"
+- **A pause that can be skipped is "Can't tell",** with the reason, for example a setting that can switch it off. Before, it could be shown as an approval.
+- **"Add your first check" names what a graph step reads.** Before, it could name the inputs of another function, also in the example reports.
+- The Overview uses the CLI's own sentence for what we saw in front of the actions, right before the question about it.
+- The New scan and Frameworks pages show which languages we can scan each framework in.
+- **Two new example reports,** so there are 21: Google's money transfer sample (Google ADK) and LangChain's social media agent (TypeScript). The Example reports page now shows each project's language.
+- **The other 19 were scanned again.** Three changed: LangChain's email agent (one tool list was counted twice), OpenAI's handoffs (OpenAI changed the code) and our own test agent (two steps that only refuse are now "You decide").
+
 ## 0.7.0: a new look, and fair limits
 
 **Engine:** x-verba 0.9.2, unchanged. What a scan finds is the same as in 0.6.2.

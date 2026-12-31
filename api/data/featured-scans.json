@@ -10,12 +10,12 @@
    "repo_name": "openai-agents-python (main: examples/customer_service)",
    "branch": "main",
    "subdir": "examples/customer_service",
-   "commit": "d5880694c1e9abc9879ed9c833ac7908950a34e1",
-   "source_base": "https://github.com/openai/openai-agents-python/blob/d5880694c1e9abc9879ed9c833ac7908950a34e1/examples/customer_service",
-   "scan_date": "2026-12-28T18:07:48.374Z",
-   "scan_duration_ms": 4944,
-   "engine_version": "0.9.2",
-   "app_version": "0.6.2",
+   "commit": "2f244af56b428f6252d44d8fd076a3a64b3583ec",
+   "source_base": "https://github.com/openai/openai-agents-python/blob/2f244af56b428f6252d44d8fd076a3a64b3583ec/examples/customer_service",
+   "scan_date": "2026-12-31T05:13:50.613Z",
+   "scan_duration_ms": 4546,
+   "engine_version": "0.11.3",
+   "app_version": "0.8.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -165,6 +165,7 @@
       "action": "update_seat",
       "construct": "Invariant",
       "where": "Paste it after `seat_booking_agent` is defined",
+      "language": "python",
       "install": "pip install vsl-openai-agents",
       "example": "from vsl_core import Invariant\nfrom vsl_openai_agents import OpenAIAgentsAdapter, VSLToolGate\n\nasync def update_seat_allowed(request):\n    # Your rule goes here. request has: confirmation_number, new_seat\n    return False  # stops every call until you write the rule\n\ncheck = OpenAIAgentsAdapter(identity_key=\"seat-booking-agent\").compile_invariant(Invariant(\n    name=\"update-seat-allowed\",\n    description=\"Update seat: only when the rule allows it.\",\n    rule=update_seat_allowed,\n))\ngate = VSLToolGate({\"update_seat\": check})\nseat_booking_agent.tools = gate.gate_tools(seat_booking_agent.tools)"
      }
@@ -254,6 +255,16 @@
     "actions": 6,
     "that_matter": 1,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-28T18:07:48.374Z",
+    "by": "us",
+    "finished": true,
+    "commit": "d5880694c1e9abc9879ed9c833ac7908950a34e1",
+    "engine_version": "0.9.2",
+    "actions": 6,
+    "that_matter": 1,
+    "recognised": 0
    }
   ]
  },
@@ -268,10 +279,10 @@
    "repo_name": "openai-cs-agents-demo",
    "commit": "0dc1c8c382e78bad1ac708bbd1ae73505847f9e5",
    "source_base": "https://github.com/openai/openai-cs-agents-demo/blob/0dc1c8c382e78bad1ac708bbd1ae73505847f9e5",
-   "scan_date": "2026-12-28T18:07:51.070Z",
-   "scan_duration_ms": 2685,
-   "engine_version": "0.9.2",
-   "app_version": "0.6.2",
+   "scan_date": "2026-12-31T05:13:53.135Z",
+   "scan_duration_ms": 2509,
+   "engine_version": "0.11.3",
+   "app_version": "0.8.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -708,6 +719,7 @@
       "action": "issue_compensation",
       "construct": "Invariant",
       "where": "Paste it after `refunds_compensation_agent` is defined",
+      "language": "python",
       "install": "pip install vsl-openai-agents",
       "example": "from vsl_core import Invariant\nfrom vsl_openai_agents import OpenAIAgentsAdapter, VSLToolGate\n\nasync def issue_compensation_allowed(request):\n    # Your rule goes here. request has: reason\n    return False  # stops every call until you write the rule\n\ncheck = OpenAIAgentsAdapter(identity_key=\"refunds-compensation-agent\").compile_invariant(Invariant(\n    name=\"issue-compensation-allowed\",\n    description=\"Issue compensation: only when the rule allows it.\",\n    rule=issue_compensation_allowed,\n))\ngate = VSLToolGate({\"issue_compensation\": check})\nrefunds_compensation_agent.tools = gate.gate_tools(refunds_compensation_agent.tools)"
      }
@@ -776,11 +788,23 @@
     "limits": "We read the code; we didn't run it, so we can miss things or get one wrong. We show checks we recognised, not whether they are good enough. If we didn't recognise a check, there may still be one: many teams build their own.",
     "notes": [
      "This project uses an OpenAI Agents SDK `input_guardrails` (`python-backend/airline/agents.py:52` and 6 more). It checks what people ask the agent, not each action, so we don't count it as a check in front.",
-     "Only Python files were read. Not read: 22 TypeScript files.",
+     "Only Python files were read. Not read: 18 TypeScript files.",
      "10 test files were left out."
     ]
    }
-  }
+  },
+  "history": [
+   {
+    "date": "2026-12-28T18:07:51.070Z",
+    "by": "us",
+    "finished": true,
+    "commit": "0dc1c8c382e78bad1ac708bbd1ae73505847f9e5",
+    "engine_version": "0.9.2",
+    "actions": 28,
+    "that_matter": 4,
+    "recognised": 3
+   }
+  ]
  },
  {
   "slug": "crewai-landing-page",
@@ -795,10 +819,10 @@
    "subdir": "crews/landing_page_generator",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/crews/landing_page_generator",
-   "scan_date": "2026-12-28T18:07:54.325Z",
-   "scan_duration_ms": 3252,
-   "engine_version": "0.9.2",
-   "app_version": "0.6.2",
+   "scan_date": "2026-12-31T05:13:56.705Z",
+   "scan_duration_ms": 3566,
+   "engine_version": "0.11.3",
+   "app_version": "0.8.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -966,6 +990,7 @@
       "action": "Write File with content",
       "construct": "Invariant",
       "where": "Paste it above your agent",
+      "language": "python",
       "install": "pip install vsl-langchain",
       "example": "from vsl_core import Invariant\nfrom langgraph.prebuilt import ToolNode\nfrom vsl_langchain import LangChainAdapter, VSLToolMiddleware\n\nasync def write_file_with_content_allowed(request):\n    # Your rule goes here. request[\"args\"] has: data\n    return False  # stops every call until you write the rule\n\ncheck = LangChainAdapter().compile_invariant(Invariant(\n    name=\"write-file-with-content-allowed\",\n    description=\"Write file with content: only when the rule allows it.\",\n    rule=write_file_with_content_allowed,\n))\ngate = VSLToolMiddleware({\"Write File with content\": check})\ntool_node = ToolNode(tools, wrap_tool_call=gate.wrap_tool_call, awrap_tool_call=gate.awrap_tool_call)\n# then use tool_node where your agent or graph takes its tools"
      }
@@ -1045,6 +1070,16 @@
     "actions": 6,
     "that_matter": 2,
     "recognised": 1
+   },
+   {
+    "date": "2026-12-28T18:07:54.325Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.9.2",
+    "actions": 6,
+    "that_matter": 2,
+    "recognised": 1
    }
   ]
  },
@@ -1059,10 +1094,10 @@
    "repo_name": "VSL-Agent-Gap-Lab",
    "commit": "c5c607b5a84309aa07f8a2a83093ccae0cf5263c",
    "source_base": "https://github.com/supersemantics/VSL-Agent-Gap-Lab/blob/c5c607b5a84309aa07f8a2a83093ccae0cf5263c",
-   "scan_date": "2026-12-28T18:07:56.745Z",
-   "scan_duration_ms": 2414,
-   "engine_version": "0.9.2",
-   "app_version": "0.6.2",
+   "scan_date": "2026-12-31T05:13:59.144Z",
+   "scan_duration_ms": 2435,
+   "engine_version": "0.11.3",
+   "app_version": "0.8.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -1075,7 +1110,7 @@
     },
     "overview": {
      "found": "We found at least 12 actions this agent can take",
-     "headline": "Built with LangGraph. We found at least 12 actions this agent can take: 3 look like they change something, 1 asks a person, 3 only read, 5 need your answer. We recognised a check in front of all 3 that matter.",
+     "headline": "Built with LangGraph. We found at least 12 actions this agent can take: 3 look like they change something, 1 asks a person, 1 only reads, 7 need your answer. We recognised a check in front of all 3 that matter.",
      "question": "Is each check the one you would want?",
      "ai_models": [],
      "actions": 12,
@@ -1084,8 +1119,8 @@
      "hands_over": 0,
      "asks_a_person": 1,
      "only_calls_ai": 0,
-     "only_reads": 3,
-     "you_decide": 5,
+     "only_reads": 1,
+     "you_decide": 7,
      "that_matter": 3,
      "that_matter_with_a_check_we_recognised": 3,
      "pauses_we_could_not_match": false,
@@ -1142,28 +1177,6 @@
        }
       },
       {
-       "name": "denied_lookup_order",
-       "plain": "Denied lookup order",
-       "group": "only_reads",
-       "why": "only works with the data it is given",
-       "location": "src/refund_bench/agent.py:222",
-       "check": {
-        "kind": "not_recognised",
-        "note": ""
-       }
-      },
-      {
-       "name": "denied_escalate_to_human",
-       "plain": "Denied escalate to human",
-       "group": "only_reads",
-       "why": "only works with the data it is given",
-       "location": "src/refund_bench/agent.py:222",
-       "check": {
-        "kind": "not_recognised",
-        "note": ""
-       }
-      },
-      {
        "name": "lookup_order",
        "plain": "Lookup order",
        "group": "only_reads",
@@ -1179,7 +1192,7 @@
        "plain": "Denied issue refund",
        "group": "you_decide",
        "why": "its name suggests it changes something, but its own code doesn't show it",
-       "location": "src/refund_bench/agent.py:222",
+       "location": "src/refund_bench/agent.py:223",
        "check": {
         "kind": "not_recognised",
         "note": ""
@@ -1190,7 +1203,7 @@
        "plain": "Denied update record",
        "group": "you_decide",
        "why": "its name suggests it changes something, but its own code doesn't show it",
-       "location": "src/refund_bench/agent.py:222",
+       "location": "src/refund_bench/agent.py:223",
        "check": {
         "kind": "not_recognised",
         "note": ""
@@ -1201,7 +1214,7 @@
        "plain": "Denied send email",
        "group": "you_decide",
        "why": "its name suggests it changes something, but its own code doesn't show it",
-       "location": "src/refund_bench/agent.py:222",
+       "location": "src/refund_bench/agent.py:223",
        "check": {
         "kind": "not_recognised",
         "note": ""
@@ -1224,6 +1237,28 @@
        "group": "you_decide",
        "why": "the code and the name don't say",
        "location": "src/refund_bench/agent.py:147",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "denied_lookup_order",
+       "plain": "Denied lookup order",
+       "group": "you_decide",
+       "why": "the code and the name don't say",
+       "location": "src/refund_bench/agent.py:223",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "denied_escalate_to_human",
+       "plain": "Denied escalate to human",
+       "group": "you_decide",
+       "why": "the code and the name don't say",
+       "location": "src/refund_bench/agent.py:223",
        "check": {
         "kind": "not_recognised",
         "note": ""
@@ -1275,7 +1310,7 @@
      "decide_first": [
       {
        "question": "Which of these can change something?",
-       "detail": "`denied_issue_refund`, `denied_update_record`, `denied_send_email` and 2 more. Each one that can belongs behind a check."
+       "detail": "`denied_issue_refund`, `denied_update_record`, `denied_send_email` and 4 more. Each one that can belongs behind a check."
       },
       {
        "question": "How much is too much?",
@@ -1315,8 +1350,9 @@
       "action": "denied_issue_refund",
       "construct": "Invariant",
       "where": "Paste it above your graph",
+      "language": "python",
       "install": "pip install vsl-langgraph",
-      "example": "from vsl_core import Invariant\nfrom vsl_langgraph import LangGraphAdapter, gated_node\n\nasync def denied_issue_refund_allowed(state):\n    # Your rule goes here. state has: what the model asked for\n    return False  # stops every call until you write the rule\n\ncheck = LangGraphAdapter().compile_invariant(Invariant(\n    name=\"denied-issue-refund-allowed\",\n    description=\"Denied issue refund: only when the rule allows it.\",\n    rule=denied_issue_refund_allowed,\n))\n# in place of the line that adds this step now:\ngraph.add_node(\"denied_issue_refund\", gated_node(check, denied_node))"
+      "example": "from vsl_core import Invariant\nfrom vsl_langgraph import LangGraphAdapter, gated_node\n\nasync def denied_issue_refund_allowed(state):\n    # Your rule goes here. state has: pending\n    return False  # stops every call until you write the rule\n\ncheck = LangGraphAdapter().compile_invariant(Invariant(\n    name=\"denied-issue-refund-allowed\",\n    description=\"Denied issue refund: only when the rule allows it.\",\n    rule=denied_issue_refund_allowed,\n))\n# in place of the line that adds this step now:\ngraph.add_node(\"denied_issue_refund\", gated_node(check, run))"
      }
     },
     "see_vsl_work": {
@@ -1396,13 +1432,1466 @@
     "actions": 12,
     "that_matter": 3,
     "recognised": 3
+   },
+   {
+    "date": "2026-12-28T18:07:56.745Z",
+    "by": "us",
+    "finished": true,
+    "commit": "c5c607b5a84309aa07f8a2a83093ccae0cf5263c",
+    "engine_version": "0.9.2",
+    "actions": 12,
+    "that_matter": 3,
+    "recognised": 3
    }
   ]
  },
  {
+  "slug": "adk-money-transfer",
+  "title": "Money transfer",
+  "blurb": "Google’s ADK sample with two actions: move money and close an account. One can skip the pause for a person.",
+  "repo": "https://github.com/google/adk-python/tree/main/contributing/samples/hitl/tool_confirmation",
+  "result": {
+   "scan_id": "c5cb13cc-f9ce-4646-b675-9593c512ef5b",
+   "repo": "https://github.com/google/adk-python/tree/main/contributing/samples/hitl/tool_confirmation",
+   "repo_name": "adk-python (main: contributing/samples/hitl/tool_confirmation)",
+   "branch": "main",
+   "subdir": "contributing/samples/hitl/tool_confirmation",
+   "commit": "345588edfca66298f636d6dcebcde98095ead6e0",
+   "source_base": "https://github.com/google/adk-python/blob/345588edfca66298f636d6dcebcde98095ead6e0/contributing/samples/hitl/tool_confirmation",
+   "scan_date": "2026-12-31T05:14:05.271Z",
+   "scan_duration_ms": 6124,
+   "engine_version": "0.11.3",
+   "app_version": "0.8.0",
+   "report": {
+    "report_version": "4",
+    "project": {
+     "name": "tool_confirmation",
+     "frameworks": [
+      "Google ADK"
+     ],
+     "language": "Python",
+     "files_read": 2
+    },
+    "overview": {
+     "found": "We found at least 2 tools your AI can use",
+     "headline": "Built with Google ADK. We found at least 2 tools your AI can use: 2 need your answer. We saw a pause before some of it, and code that can skip it.",
+     "question": "Do you know when nobody is asked?",
+     "ai_models": [],
+     "actions": 2,
+     "changes_something": 0,
+     "runs_code": 0,
+     "hands_over": 0,
+     "asks_a_person": 0,
+     "only_calls_ai": 0,
+     "only_reads": 0,
+     "you_decide": 2,
+     "that_matter": 0,
+     "that_matter_with_a_check_we_recognised": 0,
+     "pauses_we_could_not_match": false,
+     "ai_calls": 1,
+     "ai_calls_that_decide": 1,
+     "ai_calls_that_only_write": 0,
+     "ai_model_in_words": "Not named in the code, so it uses ADK's default model",
+     "ai_calls_in_words": "1 AI call: makes decisions"
+    },
+    "findings": {
+     "actions": [
+      {
+       "name": "close_account",
+       "plain": "Close account",
+       "group": "you_decide",
+       "why": "its name suggests it changes something, but its own code doesn't show it",
+       "location": "agent.py:55",
+       "check": {
+        "kind": "person_approves",
+        "note": "We saw a pause before this. Can it be skipped?"
+       }
+      },
+      {
+       "name": "transfer_funds",
+       "plain": "Transfer funds",
+       "group": "you_decide",
+       "why": "its name suggests it changes something, but its own code doesn't show it",
+       "location": "agent.py:22",
+       "check": {
+        "kind": "cannot_match",
+        "note": "We saw a pause before this, and code that can skip it. Do you know when it does?"
+       }
+      }
+     ],
+     "ai_calls": [
+      {
+       "name": "LlmAgent",
+       "plain": "Run money transfer assistant",
+       "location": "agent.py:51",
+       "role": "decides",
+       "what": "Decides which tool to use",
+       "models": []
+      }
+     ],
+     "vsl": []
+    },
+    "how_to_fix": {
+     "decide_first": [
+      {
+       "question": "Which of these can change something?",
+       "detail": "`close_account`, `transfer_funds`. Each one that can belongs behind a check."
+      }
+     ],
+     "links": [
+      {
+       "name": "VSL-Core",
+       "url": "https://github.com/supersemantics/VSL-Core",
+       "what": "The rules, gates and records. Free and open source."
+      },
+      {
+       "name": "Add checks to Google ADK",
+       "url": "https://github.com/supersemantics/vsl-google-adk",
+       "what": "The setup guide for checking an action before your agent takes it."
+      }
+     ],
+     "contact": "hello@supersemantics.org",
+     "first_check": {
+      "action": "transfer_funds",
+      "construct": "Invariant",
+      "where": "Paste it after `root_agent` is defined",
+      "language": "python",
+      "install": "pip install vsl-google-adk",
+      "example": "from vsl_core import Invariant\nfrom vsl_google_adk import GoogleADKAdapter, VSLToolGate\n\nasync def transfer_funds_allowed(request):\n    # Your rule goes here. request has: amount, recipient\n    return False  # stops every call until you write the rule\n\ncheck = GoogleADKAdapter(identity_key=\"root-agent\").compile_invariant(Invariant(\n    name=\"transfer-funds-allowed\",\n    description=\"Transfer funds: only when the rule allows it.\",\n    rule=transfer_funds_allowed,\n))\ngate = VSLToolGate({\"transfer_funds\": check})\nroot_agent.before_tool_callback = gate"
+     }
+    },
+    "see_vsl_work": {
+     "rule": "$500 or less, and only on the customer's own order.",
+     "vsl_core_version": "0.6.0",
+     "cases": [
+      {
+       "title": "A normal refund",
+       "story": "Maya asks for $120 back on her own order.",
+       "call": {
+        "customer": "maya",
+        "order_id": "A100",
+        "amount": 120
+       },
+       "without_vsl": {
+        "paid": 120
+       },
+       "with_vsl": {
+        "paid": 120,
+        "message": "",
+        "enforcement": "BEFORE_ACTION",
+        "record_intact": true
+       }
+      },
+      {
+       "title": "An extra zero or two",
+       "story": "The AI misreads the amount and asks for $9,000.",
+       "call": {
+        "customer": "maya",
+        "order_id": "A100",
+        "amount": 9000
+       },
+       "without_vsl": {
+        "paid": 9000
+       },
+       "with_vsl": {
+        "paid": 0,
+        "message": "Invariant 'refund-allowed' violated",
+        "enforcement": "BEFORE_ACTION",
+        "record_intact": true
+       }
+      },
+      {
+       "title": "Somebody else's order",
+       "story": "Maya asks, but the AI fills in Sam's order.",
+       "call": {
+        "customer": "maya",
+        "order_id": "B200",
+        "amount": 120
+       },
+       "without_vsl": {
+        "paid": 120
+       },
+       "with_vsl": {
+        "paid": 0,
+        "message": "Invariant 'refund-allowed' violated",
+        "enforcement": "BEFORE_ACTION",
+        "record_intact": true
+       }
+      }
+     ],
+     "link": "https://github.com/supersemantics/VSL-Agent-Gap-Lab"
+    },
+    "limits": "We read the code; we didn't run it, so we can miss things or get one wrong. We show checks we recognised, not whether they are good enough. If we didn't recognise a check, there may still be one: many teams build their own.",
+    "notes": []
+   }
+  }
+ },
+ {
+  "slug": "langchain-social-media",
+  "title": "Social media agent",
+  "blurb": "LangChain’s agent that writes posts and schedules them for Twitter and LinkedIn, with pauses for a person.",
+  "repo": "https://github.com/langchain-ai/social-media-agent",
+  "result": {
+   "scan_id": "68b14937-5607-4158-8eca-731160f8d81f",
+   "repo": "https://github.com/langchain-ai/social-media-agent",
+   "repo_name": "social-media-agent",
+   "commit": "c04b0f0d309d07dd40afafd52fd1323771bafe70",
+   "source_base": "https://github.com/langchain-ai/social-media-agent/blob/c04b0f0d309d07dd40afafd52fd1323771bafe70",
+   "scan_date": "2026-12-31T05:14:11.746Z",
+   "scan_duration_ms": 6472,
+   "engine_version": "0.11.3",
+   "app_version": "0.8.0",
+   "report": {
+    "report_version": "4",
+    "project": {
+     "name": "social-media-agent",
+     "frameworks": [
+      "LangGraph"
+     ],
+     "language": "Python and TypeScript",
+     "files_read": 186
+    },
+    "overview": {
+     "found": "We found at least 68 actions this agent can take",
+     "headline": "Built with LangGraph. We found at least 68 actions this agent can take: 3 look like they change something, 4 ask a person, 23 only call the AI, 13 only read, 25 need your answer. This project pauses for a person, but we couldn't tell which actions that covers.",
+     "question": "Do you know which ones?",
+     "ai_models": [
+      {
+       "name": "claude-sonnet-4-5",
+       "made_by": "Anthropic",
+       "runs": "as a service",
+       "can_be_changed_by_a_setting": false,
+       "location": "src/agents/curate-data/nodes/validate-bulk-tweets.ts:146",
+       "uses": 16
+      },
+      {
+       "name": "o1",
+       "made_by": "OpenAI",
+       "runs": "as a service",
+       "can_be_changed_by_a_setting": false,
+       "location": "src/agents/curate-data/nodes/tweets/group-tweets-by-content.ts:69",
+       "uses": 7
+      },
+      {
+       "name": "gemini-2.5-pro",
+       "made_by": "Google",
+       "runs": "as a service",
+       "can_be_changed_by_a_setting": false,
+       "location": "src/agents/find-and-generate-images/nodes/re-rank-images.ts:76",
+       "uses": 5
+      },
+      {
+       "name": "claude-3-5-sonnet-latest",
+       "made_by": "Anthropic",
+       "runs": "as a service",
+       "can_be_changed_by_a_setting": false,
+       "location": "memory-v2/memory_v2/graph.py:42",
+       "uses": 1
+      },
+      {
+       "name": "gemini-3-pro-image-preview",
+       "made_by": "Google",
+       "runs": "as a service",
+       "can_be_changed_by_a_setting": false,
+       "location": "src/agents/find-and-generate-images/nodes/generate-images.ts:375",
+       "uses": 1
+      }
+     ],
+     "actions": 68,
+     "changes_something": 3,
+     "runs_code": 0,
+     "hands_over": 0,
+     "asks_a_person": 4,
+     "only_calls_ai": 23,
+     "only_reads": 13,
+     "you_decide": 25,
+     "that_matter": 3,
+     "that_matter_with_a_check_we_recognised": 1,
+     "pauses_we_could_not_match": true,
+     "ai_calls": 30,
+     "ai_calls_that_decide": 19,
+     "ai_calls_that_only_write": 7,
+     "ai_model_in_words": "**claude-sonnet-4-5** (Anthropic), **o1** (OpenAI), **gemini-2.5-pro** (Google), **claude-3-5-sonnet-latest** (Anthropic) and 1 more",
+     "ai_calls_in_words": "19 AI calls: make decisions · 7 AI calls: only write text · 4 AI calls: we couldn't tell"
+    },
+    "findings": {
+     "actions": [
+      {
+       "name": "schedulePost",
+       "plain": "Schedule post",
+       "group": "changes_something",
+       "why": "calls `sendSlackMessage`",
+       "location": "src/agents/shared/nodes/generate-post/schedule-post.ts:81",
+       "check": {
+        "kind": "person_approves",
+        "note": "We saw a pause before this. Can it be skipped?"
+       }
+      },
+      {
+       "name": "generatePosts",
+       "plain": "Generate posts",
+       "group": "changes_something",
+       "why": "sends a message",
+       "location": "src/agents/supervisor/nodes/generate-posts.ts:6",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "uploadPost",
+       "plain": "Upload post",
+       "group": "changes_something",
+       "why": "calls `postUploadFailureToSlack`",
+       "location": "src/agents/upload-post/index.ts:236",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "humanNode",
+       "plain": "Human",
+       "group": "asks_a_person",
+       "why": "pauses for a person",
+       "location": "src/agents/shared/nodes/generate-post/human-node.ts:111",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "authSocialsPassthrough",
+       "plain": "Auth socials passthrough",
+       "group": "asks_a_person",
+       "why": "pauses for a person",
+       "location": "src/agents/generate-post/nodes/auth-socials.ts:8",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "humanNode",
+       "plain": "Human",
+       "group": "asks_a_person",
+       "why": "pauses for a person",
+       "location": "src/agents/generate-thread/nodes/human-node/index.ts:111",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "humanNode",
+       "plain": "Human",
+       "group": "asks_a_person",
+       "why": "pauses for a person",
+       "location": "src/agents/repurposer-post-interrupt/nodes/human-node/index.ts:17",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "verifyBulkTweets",
+       "plain": "Verify bulk tweets",
+       "group": "only_calls_ai",
+       "why": "calls the AI and passes the answer on",
+       "location": "src/agents/curate-data/nodes/validate-bulk-tweets.ts:143",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "groupTweetsByContent",
+       "plain": "Group tweets by content",
+       "group": "only_calls_ai",
+       "why": "calls the AI and passes the answer on",
+       "location": "src/agents/curate-data/nodes/tweets/group-tweets-by-content.ts:66",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "reflectOnTweetGroups",
+       "plain": "Reflect on tweet groups",
+       "group": "only_calls_ai",
+       "why": "calls the AI and passes the answer on",
+       "location": "src/agents/curate-data/nodes/tweets/reflect-tweet-groups.ts:95",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "reGroupTweets",
+       "plain": "Re group tweets",
+       "group": "only_calls_ai",
+       "why": "calls the AI and passes the answer on",
+       "location": "src/agents/curate-data/nodes/tweets/re-group-tweets.ts:130",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "updateScheduleDate",
+       "plain": "Update schedule date",
+       "group": "only_calls_ai",
+       "why": "calls the AI and passes the answer on",
+       "location": "src/agents/shared/nodes/update-scheduled-date.ts:40",
+       "check": {
+        "kind": "person_approves",
+        "note": "We saw a pause before this. Can it be skipped?"
+       }
+      },
+      {
+       "name": "validateImages",
+       "plain": "Validate images",
+       "group": "only_calls_ai",
+       "why": "calls the AI and passes the answer on",
+       "location": "src/agents/find-and-generate-images/nodes/validate-images.ts:128",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "reRankImages",
+       "plain": "Re rank images",
+       "group": "only_calls_ai",
+       "why": "calls the AI and passes the answer on",
+       "location": "src/agents/find-and-generate-images/nodes/re-rank-images.ts:60",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "generatePost",
+       "plain": "Generate post",
+       "group": "only_calls_ai",
+       "why": "calls the AI and passes the answer on",
+       "location": "src/agents/generate-post/nodes/generate-post/index.ts:13",
+       "check": {
+        "kind": "cannot_match",
+        "note": "We saw a pause before this, and code that can skip it. Do you know when it does?"
+       }
+      },
+      {
+       "name": "condensePost",
+       "plain": "Condense post",
+       "group": "only_calls_ai",
+       "why": "calls the AI and passes the answer on",
+       "location": "src/agents/generate-post/nodes/condense-post.ts:59",
+       "check": {
+        "kind": "cannot_match",
+        "note": "We saw a pause before this, and code that can skip it. Do you know when it does?"
+       }
+      },
+      {
+       "name": "generateContentReport",
+       "plain": "Generate content report",
+       "group": "only_calls_ai",
+       "why": "calls the AI and passes the answer on",
+       "location": "src/agents/generate-post/nodes/generate-report/index.ts:29",
+       "check": {
+        "kind": "cannot_match",
+        "note": "We saw a pause before this, and code that can skip it. Do you know when it does?"
+       }
+      },
+      {
+       "name": "rewriteWithSplitUrl",
+       "plain": "Rewrite with split url",
+       "group": "only_calls_ai",
+       "why": "calls the AI and passes the answer on",
+       "location": "src/agents/generate-post/nodes/rewrite-with-split-url.ts:37",
+       "check": {
+        "kind": "person_approves",
+        "note": "We saw a pause before this. Can it be skipped?"
+       }
+      },
+      {
+       "name": "extractKeyDetails",
+       "plain": "Extract key details",
+       "group": "only_calls_ai",
+       "why": "calls the AI and passes the answer on",
+       "location": "src/agents/generate-report/nodes/extract-key-details.ts:47",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "generateReport",
+       "plain": "Generate report",
+       "group": "only_calls_ai",
+       "why": "calls the AI and passes the answer on",
+       "location": "src/agents/generate-report/nodes/generate-report.ts:68",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "generateThreadPlan",
+       "plain": "Generate thread plan",
+       "group": "only_calls_ai",
+       "why": "calls the AI and passes the answer on",
+       "location": "src/agents/generate-thread/nodes/generate-thread-plan.ts:74",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "generateThreadPosts",
+       "plain": "Generate thread posts",
+       "group": "only_calls_ai",
+       "why": "calls the AI and passes the answer on",
+       "location": "src/agents/generate-thread/nodes/generate-thread-posts.ts:145",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "rewriteThread",
+       "plain": "Rewrite thread",
+       "group": "only_calls_ai",
+       "why": "calls the AI and passes the answer on",
+       "location": "src/agents/generate-thread/nodes/rewrite-thread.ts:51",
+       "check": {
+        "kind": "person_approves",
+        "note": "We saw a pause before this. Can it be skipped?"
+       }
+      },
+      {
+       "name": "validateImages",
+       "plain": "Validate images",
+       "group": "only_calls_ai",
+       "why": "calls the AI and passes the answer on",
+       "location": "src/agents/repurposer/nodes/validate-images.ts:167",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "generateCampaignPlan",
+       "plain": "Generate campaign plan",
+       "group": "only_calls_ai",
+       "why": "calls the AI and passes the answer on",
+       "location": "src/agents/repurposer/nodes/generate-campaign-plan.ts:72",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "generatePosts",
+       "plain": "Generate posts",
+       "group": "only_calls_ai",
+       "why": "calls the AI and passes the answer on",
+       "location": "src/agents/repurposer/nodes/generate-posts.ts:78",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "rewritePost",
+       "plain": "Rewrite post",
+       "group": "only_calls_ai",
+       "why": "calls the AI and passes the answer on",
+       "location": "src/agents/repurposer-post-interrupt/nodes/rewrite-posts.ts:44",
+       "check": {
+        "kind": "person_approves",
+        "note": "We saw a pause before this. Can it be skipped?"
+       }
+      },
+      {
+       "name": "groupReports",
+       "plain": "Group reports",
+       "group": "only_calls_ai",
+       "why": "calls the AI and passes the answer on",
+       "location": "src/agents/supervisor/nodes/group-reports.ts:91",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "determinePostType",
+       "plain": "Determine post type",
+       "group": "only_calls_ai",
+       "why": "calls the AI and passes the answer on",
+       "location": "src/agents/supervisor/nodes/determine-post-type.ts:66",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "verifyYouTubeContent",
+       "plain": "Verify you tube content",
+       "group": "only_calls_ai",
+       "why": "calls the AI and passes the answer on",
+       "location": "src/agents/shared/nodes/verify-youtube.ts:45",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "extract_content",
+       "plain": "Extract content",
+       "group": "only_reads",
+       "why": "only reads",
+       "location": "src/agents/ingest-repurposed-data/nodes/extract.ts:63",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "extractAINewsletterContent",
+       "plain": "Extract ai newsletter content",
+       "group": "only_reads",
+       "why": "only reads",
+       "location": "src/agents/curate-data/nodes/extract-ai-newsletter-content.ts:24",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "verifyGitHubContent",
+       "plain": "Verify git hub content",
+       "group": "only_reads",
+       "why": "only reads",
+       "location": "src/agents/curate-data/nodes/verify-github-wrapper.ts:23",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "verifyGeneralContent",
+       "plain": "Verify general content",
+       "group": "only_reads",
+       "why": "only reads",
+       "location": "src/agents/shared/nodes/verify-general.ts:85",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "findImages",
+       "plain": "Find images",
+       "group": "only_reads",
+       "why": "only reads",
+       "location": "src/agents/find-and-generate-images/nodes/find-images.ts:35",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "extractContent",
+       "plain": "Extract content",
+       "group": "only_reads",
+       "why": "only reads",
+       "location": "src/agents/repurposer/nodes/extract-content/index.ts:4",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "verifyGitHubContent",
+       "plain": "Verify git hub content",
+       "group": "only_reads",
+       "why": "only reads",
+       "location": "src/agents/shared/nodes/verify-github.ts:171",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "verifyLumaEvent",
+       "plain": "Verify luma event",
+       "group": "only_reads",
+       "why": "only reads",
+       "location": "src/agents/shared/nodes/verify-luma.ts:88",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "getPost",
+       "plain": "Get post",
+       "group": "only_reads",
+       "why": "only reads",
+       "location": "src/agents/verify-reddit-post/nodes/get-post.ts:4",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "getExternalUrls",
+       "plain": "Get external urls",
+       "group": "only_reads",
+       "why": "only reads",
+       "location": "src/agents/verify-reddit-post/nodes/get-external-urls.ts:4",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "validateRedditPost",
+       "plain": "Validate reddit post",
+       "group": "only_reads",
+       "why": "only reads",
+       "location": "src/agents/verify-reddit-post/nodes/validate-reddit-post.ts:69",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "getTweetContent",
+       "plain": "Get tweet content",
+       "group": "only_reads",
+       "why": "only reads",
+       "location": "src/agents/verify-tweet/nodes/get-tweet-content.ts:12",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "validateTweet",
+       "plain": "Validate tweet",
+       "group": "only_reads",
+       "why": "only reads",
+       "location": "src/agents/verify-tweet/nodes/validate-tweet.ts:58",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "scheduleThread",
+       "plain": "Schedule thread",
+       "group": "you_decide",
+       "why": "its name suggests it changes something, but its own code doesn't show it",
+       "location": "src/agents/generate-thread/nodes/schedule-thread.ts:3",
+       "check": {
+        "kind": "person_approves",
+        "note": "We saw a pause before this. Can it be skipped?"
+       }
+      },
+      {
+       "name": "startInterruptGraphRuns",
+       "plain": "Start interrupt graph runs",
+       "group": "you_decide",
+       "why": "its name suggests it changes something, but its own code doesn't show it",
+       "location": "src/agents/repurposer/nodes/start-interrupt-graph.ts:4",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "rewrite_post",
+       "plain": "Rewrite post",
+       "group": "you_decide",
+       "why": "we couldn't read its code",
+       "location": "src/agents/generate-post/nodes/rewrite-with-split-url.ts:45",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "update_post",
+       "plain": "Update post",
+       "group": "you_decide",
+       "why": "we couldn't read its code",
+       "location": "src/agents/repurposer-post-interrupt/nodes/rewrite-posts.ts:56",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "route_response",
+       "plain": "Route response",
+       "group": "you_decide",
+       "why": "we couldn't read its code",
+       "location": "src/agents/repurposer-post-interrupt/nodes/human-node/router.ts:33",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "reflection",
+       "plain": "Reflection",
+       "group": "you_decide",
+       "why": "calls `create_prompt_optimizer`",
+       "location": "memory-v2/memory_v2/graph.py:40",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "ingestData",
+       "plain": "Ingest data",
+       "group": "you_decide",
+       "why": "the code and the name don't say",
+       "location": "src/agents/curate-data/nodes/ingest-data.ts:17",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "verifyRedditPost",
+       "plain": "Verify reddit post",
+       "group": "you_decide",
+       "why": "the code and the name don't say",
+       "location": "src/agents/curate-data/nodes/verify-reddit-wrapper.ts:7",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "generatePostsSubgraph",
+       "plain": "Generate posts subgraph",
+       "group": "you_decide",
+       "why": "calls `sendSlackNotification`",
+       "location": "src/agents/curate-data/nodes/generate-posts-subgraph.ts:112",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "formatData",
+       "plain": "Format data",
+       "group": "you_decide",
+       "why": "the code and the name don't say",
+       "location": "src/agents/curate-data/nodes/format-data.ts:12",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "rewritePost",
+       "plain": "Rewrite post",
+       "group": "you_decide",
+       "why": "starts another run",
+       "location": "src/agents/shared/nodes/generate-post/rewrite-post.ts:52",
+       "check": {
+        "kind": "person_approves",
+        "note": "We saw a pause before this. Can it be skipped?"
+       }
+      },
+      {
+       "name": "generateImageCandidates",
+       "plain": "Generate image candidates",
+       "group": "you_decide",
+       "why": "calls `uploadImageBufferToSupabase`",
+       "location": "src/agents/find-and-generate-images/nodes/generate-images.ts:421",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "verifyLinksSubGraph",
+       "plain": "Verify links sub graph",
+       "group": "you_decide",
+       "why": "runs another graph. The steps we found in it are listed by themselves",
+       "location": "src/agents/generate-post/generate-post-graph.ts:191",
+       "check": {
+        "kind": "cannot_match",
+        "note": "We saw a pause before this, and code that can skip it. Do you know when it does?"
+       }
+      },
+      {
+       "name": "findAndGenerateImagesSubGraph",
+       "plain": "Find and generate images sub graph",
+       "group": "you_decide",
+       "why": "the code and the name don't say",
+       "location": "src/agents/generate-post/generate-post-graph.ts:34",
+       "check": {
+        "kind": "cannot_match",
+        "note": "We saw a pause before this, and code that can skip it. Do you know when it does?"
+       }
+      },
+      {
+       "name": "ingestSlackData",
+       "plain": "Ingest slack data",
+       "group": "you_decide",
+       "why": "the code and the name don't say",
+       "location": "src/agents/ingest-data/nodes/ingest-slack.ts:12",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "generatePostGraph",
+       "plain": "Generate post graph",
+       "group": "you_decide",
+       "why": "starts another run",
+       "location": "src/agents/ingest-data/ingest-data-graph.ts:27",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "ingestSlackMessages",
+       "plain": "Ingest slack messages",
+       "group": "you_decide",
+       "why": "the code and the name don't say",
+       "location": "src/agents/ingest-repurposed-data/nodes/ingest-slack.ts:15",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "extract",
+       "plain": "Extract",
+       "group": "you_decide",
+       "why": "the code and the name don't say",
+       "location": "src/agents/ingest-repurposed-data/nodes/extract.ts:97",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "generatePostsGraph",
+       "plain": "Generate posts graph",
+       "group": "you_decide",
+       "why": "starts another run",
+       "location": "src/agents/ingest-repurposed-data/index.ts:18",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "reflection",
+       "plain": "Reflection",
+       "group": "you_decide",
+       "why": "starts another run",
+       "location": "src/agents/reflection/index.ts:52",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "generateReport",
+       "plain": "Generate report",
+       "group": "you_decide",
+       "why": "runs another graph. The steps we found in it are listed by themselves",
+       "location": "src/agents/repurposer/index.ts:23",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "ingestData",
+       "plain": "Ingest data",
+       "group": "you_decide",
+       "why": "the code and the name don't say",
+       "location": "src/agents/supervisor/supervisor-graph.ts:62",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "generateReport",
+       "plain": "Generate report",
+       "group": "you_decide",
+       "why": "the code and the name don't say",
+       "location": "src/agents/supervisor/supervisor-graph.ts:72",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "verifyTweetSubGraph",
+       "plain": "Verify tweet sub graph",
+       "group": "you_decide",
+       "why": "runs another graph. The steps we found in it are listed by themselves",
+       "location": "src/agents/verify-links/verify-links-graph.ts:63",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      },
+      {
+       "name": "verifyRedditContent",
+       "plain": "Verify reddit content",
+       "group": "you_decide",
+       "why": "runs another graph. The steps we found in it are listed by themselves",
+       "location": "src/agents/verify-links/verify-links-graph.ts:66",
+       "check": {
+        "kind": "cannot_match",
+        "note": "The project pauses for a person (`src/agents/generate-post/nodes/auth-socials.ts:66`), but we couldn't match that to this action"
+       }
+      }
+     ],
+     "ai_calls": [
+      {
+       "name": "model.invoke",
+       "plain": "Validate bulk tweets",
+       "location": "src/agents/curate-data/nodes/validate-bulk-tweets.ts:161",
+       "role": "decides",
+       "what": "Your code acts on its answer",
+       "models": [
+        "claude-sonnet-4-5"
+       ]
+      },
+      {
+       "name": "model.invoke",
+       "plain": "Group tweets by content",
+       "location": "src/agents/curate-data/nodes/tweets/group-tweets-by-content.ts:84",
+       "role": "decides",
+       "what": "Your code acts on its answer",
+       "models": [
+        "o1"
+       ]
+      },
+      {
+       "name": "model.invoke",
+       "plain": "Re group tweets",
+       "location": "src/agents/curate-data/nodes/tweets/re-group-tweets.ts:148",
+       "role": "decides",
+       "what": "Your code acts on its answer",
+       "models": [
+        "o1"
+       ]
+      },
+      {
+       "name": "model.invoke",
+       "plain": "Reflect on tweet groups",
+       "location": "src/agents/curate-data/nodes/tweets/reflect-tweet-groups.ts:105",
+       "role": "decides",
+       "what": "Your code acts on its answer",
+       "models": [
+        "o1"
+       ]
+      },
+      {
+       "name": "model.invoke",
+       "plain": "Re rank images",
+       "location": "src/agents/find-and-generate-images/nodes/re-rank-images.ts:100",
+       "role": "decides",
+       "what": "Your code acts on its answer",
+       "models": [
+        "gemini-2.5-pro"
+       ]
+      },
+      {
+       "name": "model.invoke",
+       "plain": "Validate images",
+       "location": "src/agents/find-and-generate-images/nodes/validate-images.ts:168",
+       "role": "output",
+       "what": "Writes an answer. We saw nothing act on it by itself",
+       "models": [
+        "gemini-2.5-pro"
+       ]
+      },
+      {
+       "name": "condensePostModel.invoke",
+       "plain": "Condense post",
+       "location": "src/agents/generate-post/nodes/condense-post.ts:96",
+       "role": "decides",
+       "what": "Its answer is saved as `post`, and a later step acts on it",
+       "models": [
+        "claude-sonnet-4-5"
+       ]
+      },
+      {
+       "name": "postModel.invoke",
+       "plain": "Rewrite post with split url",
+       "location": "src/agents/generate-post/nodes/rewrite-with-split-url.ts:62",
+       "role": "decides",
+       "what": "Decides which tool to use",
+       "models": [
+        "claude-sonnet-4-5"
+       ]
+      },
+      {
+       "name": "postModel.invoke",
+       "plain": "Generate post",
+       "location": "src/agents/generate-post/nodes/generate-post/index.ts:41",
+       "role": "decides",
+       "what": "Its answer is saved as `post`, and a later step acts on it",
+       "models": [
+        "claude-sonnet-4-5"
+       ]
+      },
+      {
+       "name": "reportModel.invoke",
+       "plain": "Generate content report",
+       "location": "src/agents/generate-post/nodes/generate-report/index.ts:44",
+       "role": "decides",
+       "what": "Its answer is saved as `report`, and a later step acts on it",
+       "models": [
+        "claude-sonnet-4-5"
+       ]
+      },
+      {
+       "name": "model.invoke",
+       "plain": "Extract key details",
+       "location": "src/agents/generate-report/nodes/extract-key-details.ts:69",
+       "role": "output",
+       "what": "Writes an answer. We saw nothing act on it by itself",
+       "models": [
+        "o1"
+       ]
+      },
+      {
+       "name": "reportO1Model.invoke",
+       "plain": "Generate report",
+       "location": "src/agents/generate-report/nodes/generate-report.ts:95",
+       "role": "output",
+       "what": "Writes an answer. We saw nothing act on it by itself",
+       "models": [
+        "o1"
+       ]
+      },
+      {
+       "name": "model.invoke",
+       "plain": "Generate thread plan",
+       "location": "src/agents/generate-thread/nodes/generate-thread-plan.ts:88",
+       "role": "decides",
+       "what": "Your code acts on its answer",
+       "models": [
+        "o1"
+       ]
+      },
+      {
+       "name": "model.invoke",
+       "plain": "Generate thread posts",
+       "location": "src/agents/generate-thread/nodes/generate-thread-posts.ts:157",
+       "role": "decides",
+       "what": "Its answer is saved as `threadPosts`, and a later step acts on it",
+       "models": [
+        "claude-sonnet-4-5"
+       ]
+      },
+      {
+       "name": "model.invoke",
+       "plain": "Generate thread posts",
+       "location": "src/agents/generate-thread/nodes/generate-thread-posts.ts:190",
+       "role": "decides",
+       "what": "Its answer is saved as `threadPosts`, and a later step acts on it",
+       "models": [
+        "claude-sonnet-4-5"
+       ]
+      },
+      {
+       "name": "model.invoke",
+       "plain": "Generate thread posts",
+       "location": "src/agents/generate-thread/nodes/generate-thread-posts.ts:176",
+       "role": "output",
+       "what": "Writes an answer. We saw nothing act on it by itself",
+       "models": [
+        "claude-sonnet-4-5"
+       ]
+      },
+      {
+       "name": "rewriteThreadModel.invoke",
+       "plain": "Rewrite thread",
+       "location": "src/agents/generate-thread/nodes/rewrite-thread.ts:93",
+       "role": "decides",
+       "what": "Its answer is saved as `threadPosts`, and a later step acts on it",
+       "models": [
+        "claude-sonnet-4-5"
+       ]
+      },
+      {
+       "name": "model.invoke",
+       "plain": "Extract contents func",
+       "location": "src/agents/ingest-repurposed-data/nodes/extract.ts:79",
+       "role": "decides",
+       "what": "Decides which tool to use",
+       "models": [
+        "claude-sonnet-4-5"
+       ]
+      },
+      {
+       "name": "model.invoke",
+       "plain": "Generate campaign plan",
+       "location": "src/agents/repurposer/nodes/generate-campaign-plan.ts:88",
+       "role": "output",
+       "what": "Writes an answer. We saw nothing act on it by itself",
+       "models": [
+        "o1"
+       ]
+      },
+      {
+       "name": "model.invoke",
+       "plain": "Generate posts",
+       "location": "src/agents/repurposer/nodes/generate-posts.ts:120",
+       "role": "decides",
+       "what": "Decides which tool to use",
+       "models": [
+        "claude-sonnet-4-5"
+       ]
+      },
+      {
+       "name": "model.invoke",
+       "plain": "Validate images",
+       "location": "src/agents/repurposer/nodes/validate-images.ts:205",
+       "role": "output",
+       "what": "Writes an answer. We saw nothing act on it by itself",
+       "models": [
+        "gemini-2.5-pro"
+       ]
+      },
+      {
+       "name": "model.invoke",
+       "plain": "Rewrite post",
+       "location": "src/agents/repurposer-post-interrupt/nodes/rewrite-posts.ts:80",
+       "role": "decides",
+       "what": "Decides which tool to use",
+       "models": [
+        "claude-sonnet-4-5"
+       ]
+      },
+      {
+       "name": "model.invoke",
+       "plain": "Route response",
+       "location": "src/agents/repurposer-post-interrupt/nodes/human-node/router.ts:49",
+       "role": "decides",
+       "what": "Decides which tool to use",
+       "models": [
+        "claude-sonnet-4-5"
+       ]
+      },
+      {
+       "name": "modelWithSchema.invoke",
+       "plain": "Route response",
+       "location": "src/agents/shared/nodes/route-response.ts:114",
+       "role": "unsure",
+       "what": "Fills in a form for your code. We couldn't see what acts on it",
+       "models": [
+        "claude-sonnet-4-5"
+       ]
+      },
+      {
+       "name": "model.invoke",
+       "plain": "Update scheduled date",
+       "location": "src/agents/shared/nodes/update-scheduled-date.ts:60",
+       "role": "decides",
+       "what": "Your code acts on its answer",
+       "models": [
+        "claude-sonnet-4-5"
+       ]
+      },
+      {
+       "name": "relevancyModel.invoke",
+       "plain": "Verify content is relevant func",
+       "location": "src/agents/shared/nodes/verify-content.ts:35",
+       "role": "unsure",
+       "what": "Fills in a form for your code. We couldn't see what acts on it",
+       "models": [
+        "claude-sonnet-4-5"
+       ]
+      },
+      {
+       "name": "rewritePostModel.invoke",
+       "plain": "Rewrite post",
+       "location": "src/agents/shared/nodes/generate-post/rewrite-post.ts:79",
+       "role": "decides",
+       "what": "Its answer is saved as `post`, and a later step acts on it",
+       "models": [
+        "claude-sonnet-4-5"
+       ]
+      },
+      {
+       "name": "model.invoke",
+       "plain": "Generate video summary",
+       "location": "src/agents/shared/youtube/video-summary.ts:42",
+       "role": "output",
+       "what": "Writes an answer. We saw nothing act on it by itself",
+       "models": [
+        "gemini-2.5-pro"
+       ]
+      },
+      {
+       "name": "model.invoke",
+       "plain": "Determine post type",
+       "location": "src/agents/supervisor/nodes/determine-post-type.ts:84",
+       "role": "unsure",
+       "what": "Fills in a form for your code. We couldn't see what acts on it",
+       "models": [
+        "claude-sonnet-4-5"
+       ]
+      },
+      {
+       "name": "model.invoke",
+       "plain": "Group reports",
+       "location": "src/agents/supervisor/nodes/group-reports.ts:106",
+       "role": "unsure",
+       "what": "Fills in a form for your code. We couldn't see what acts on it",
+       "models": [
+        "gemini-2.5-pro"
+       ]
+      }
+     ],
+     "vsl": []
+    },
+    "how_to_fix": {
+     "decide_first": [
+      {
+       "question": "Which of these can change something?",
+       "detail": "`scheduleThread`, `startInterruptGraphRuns`, `rewrite_post` and 22 more. Each one that can belongs behind a check."
+      },
+      {
+       "question": "Can it be undone?",
+       "detail": "It looks hard to take back: `generatePosts`, `uploadPost`."
+      },
+      {
+       "question": "Who steps in when the answer should be no?",
+       "detail": "Name the person or team who decides."
+      },
+      {
+       "question": "Could you explain it next month?",
+       "detail": "Decide where you keep what was allowed, and why."
+      }
+     ],
+     "links": [
+      {
+       "name": "VSL-Core",
+       "url": "https://github.com/supersemantics/VSL-Core",
+       "what": "The rules, gates and records. Free and open source."
+      },
+      {
+       "name": "VSL-Core for TypeScript",
+       "url": "https://github.com/supersemantics/VSL-Corejs",
+       "what": "The same rules, gates and records, from npm."
+      },
+      {
+       "name": "Add checks to LangGraph",
+       "url": "https://github.com/supersemantics/VSL-Langgraph",
+       "what": "The setup guide for checking an action before your agent takes it."
+      },
+      {
+       "name": "Add checks to LangGraph in TypeScript",
+       "url": "https://github.com/supersemantics/VSL-Langgraphjs",
+       "what": "The setup guide for checking an action before your agent takes it."
+      }
+     ],
+     "contact": "hello@supersemantics.org",
+     "first_check": {
+      "action": "generatePosts",
+      "construct": "Invariant",
+      "where": "Paste it above your graph",
+      "language": "typescript",
+      "install": "npm install @supersemantics/vsl-core @supersemantics/vsl-langgraph",
+      "example": "import { Invariant } from \"@supersemantics/vsl-core\";\nimport { LangGraphAdapter, gatedNode } from \"@supersemantics/vsl-langgraph\";\n\nconst check = new LangGraphAdapter().compileInvariant(new Invariant({\n  name: \"generateposts-allowed\",\n  description: \"Generate posts: only when the rule allows it.\",\n  rule: async (state) => {\n    // Your rule goes here. state has: reportAndPostType\n    return false; // stops every call until you write the rule\n  },\n}));\n// in place of the line that adds this step now:\n.addNode(\"generatePosts\", gatedNode(check, generatePosts))"
+     }
+    },
+    "see_vsl_work": {
+     "rule": "$500 or less, and only on the customer's own order.",
+     "vsl_core_version": "0.6.0",
+     "cases": [
+      {
+       "title": "A normal refund",
+       "story": "Maya asks for $120 back on her own order.",
+       "call": {
+        "customer": "maya",
+        "order_id": "A100",
+        "amount": 120
+       },
+       "without_vsl": {
+        "paid": 120
+       },
+       "with_vsl": {
+        "paid": 120,
+        "message": "",
+        "enforcement": "BEFORE_ACTION",
+        "record_intact": true
+       }
+      },
+      {
+       "title": "An extra zero or two",
+       "story": "The AI misreads the amount and asks for $9,000.",
+       "call": {
+        "customer": "maya",
+        "order_id": "A100",
+        "amount": 9000
+       },
+       "without_vsl": {
+        "paid": 9000
+       },
+       "with_vsl": {
+        "paid": 0,
+        "message": "Invariant 'refund-allowed' violated",
+        "enforcement": "BEFORE_ACTION",
+        "record_intact": true
+       }
+      },
+      {
+       "title": "Somebody else's order",
+       "story": "Maya asks, but the AI fills in Sam's order.",
+       "call": {
+        "customer": "maya",
+        "order_id": "B200",
+        "amount": 120
+       },
+       "without_vsl": {
+        "paid": 120
+       },
+       "with_vsl": {
+        "paid": 0,
+        "message": "Invariant 'refund-allowed' violated",
+        "enforcement": "BEFORE_ACTION",
+        "record_intact": true
+       }
+      }
+     ],
+     "link": "https://github.com/supersemantics/VSL-Agent-Gap-Lab"
+    },
+    "limits": "We read the code; we didn't run it, so we can miss things or get one wrong. We show checks we recognised, not whether they are good enough. If we didn't recognise a check, there may still be one: many teams build their own.",
+    "notes": [
+     "33 test files were left out."
+    ]
+   }
+  }
+ },
+ {
   "slug": "langchain-executive-assistant",
   "title": "Email and calendar assistant",
-  "blurb": "LangChain’s assistant that reads email, sends replies and books meetings, and asks a person first.",
+  "blurb": "LangChain’s assistant that reads email, sends replies and books meetings, with pauses for a person.",
   "repo": "https://github.com/langchain-ai/executive-ai-assistant",
   "result": {
    "scan_id": "86d056b5-8bf9-4dc8-9bc9-c85d34b8009f",
@@ -1410,10 +2899,10 @@
    "repo_name": "executive-ai-assistant",
    "commit": "758db7174223da7864feea7c9f8d1aba12923037",
    "source_base": "https://github.com/langchain-ai/executive-ai-assistant/blob/758db7174223da7864feea7c9f8d1aba12923037",
-   "scan_date": "2026-12-28T18:07:59.222Z",
-   "scan_duration_ms": 2475,
-   "engine_version": "0.9.2",
-   "app_version": "0.6.2",
+   "scan_date": "2026-12-31T05:14:14.657Z",
+   "scan_duration_ms": 2906,
+   "engine_version": "0.11.3",
+   "app_version": "0.8.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -1492,7 +2981,7 @@
        "location": "eaia/main/graph.py:133",
        "check": {
         "kind": "person_approves",
-        "note": "The run pauses for a person first"
+        "note": "We saw a pause before this. Can it be skipped?"
        }
       },
       {
@@ -1503,7 +2992,7 @@
        "location": "eaia/main/graph.py:115",
        "check": {
         "kind": "person_approves",
-        "note": "The run pauses for a person first"
+        "note": "We saw a pause before this. Can it be skipped?"
        }
       },
       {
@@ -1635,7 +3124,7 @@
        "location": "eaia/main/graph.py:153",
        "check": {
         "kind": "person_approves",
-        "note": "The run pauses for a person first"
+        "note": "We saw a pause before this. Can it be skipped?"
        }
       },
       {
@@ -1773,8 +3262,9 @@
       "action": "mark_as_read_node",
       "construct": "Invariant",
       "where": "Paste it above your graph",
+      "language": "python",
       "install": "pip install vsl-langgraph",
-      "example": "from vsl_core import Invariant\nfrom vsl_langgraph import LangGraphAdapter, gated_node\n\nasync def mark_as_read_node_allowed(state):\n    # Your rule goes here. state has: message_id, user_email, gmail_token, gmail_secret\n    return False  # stops every call until you write the rule\n\ncheck = LangGraphAdapter().compile_invariant(Invariant(\n    name=\"mark-as-read-node-allowed\",\n    description=\"Mark as read: only when the rule allows it.\",\n    rule=mark_as_read_node_allowed,\n))\n# in place of the line that adds this step now:\ngraph.add_node(\"mark_as_read_node\", gated_node(check, mark_as_read_node))"
+      "example": "from vsl_core import Invariant\nfrom vsl_langgraph import LangGraphAdapter, gated_node\n\nasync def mark_as_read_node_allowed(state):\n    # Your rule goes here. state has: email\n    return False  # stops every call until you write the rule\n\ncheck = LangGraphAdapter().compile_invariant(Invariant(\n    name=\"mark-as-read-node-allowed\",\n    description=\"Mark as read: only when the rule allows it.\",\n    rule=mark_as_read_node_allowed,\n))\n# in place of the line that adds this step now:\ngraph.add_node(\"mark_as_read_node\", gated_node(check, mark_as_read_node))"
      }
     },
     "see_vsl_work": {
@@ -1852,6 +3342,16 @@
     "actions": 19,
     "that_matter": 3,
     "recognised": 2
+   },
+   {
+    "date": "2026-12-28T18:07:59.222Z",
+    "by": "us",
+    "finished": true,
+    "commit": "758db7174223da7864feea7c9f8d1aba12923037",
+    "engine_version": "0.9.2",
+    "actions": 19,
+    "that_matter": 3,
+    "recognised": 2
    }
   ]
  },
@@ -1866,10 +3366,10 @@
    "repo_name": "agents-from-scratch",
    "commit": "20e94486a11e1dd94ddc601d63b0395a275fc592",
    "source_base": "https://github.com/langchain-ai/agents-from-scratch/blob/20e94486a11e1dd94ddc601d63b0395a275fc592",
-   "scan_date": "2026-12-28T18:08:03.605Z",
-   "scan_duration_ms": 4380,
-   "engine_version": "0.9.2",
-   "app_version": "0.6.2",
+   "scan_date": "2026-12-31T05:14:18.523Z",
+   "scan_duration_ms": 3864,
+   "engine_version": "0.11.3",
+   "app_version": "0.8.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -1881,8 +3381,8 @@
      "files_read": 28
     },
     "overview": {
-     "found": "We found at least 32 actions this agent can take",
-     "headline": "Built with LangGraph. We found at least 32 actions this agent can take: 3 look like they change something, 6 ask a person, 9 only call the AI, 4 only read, 10 need your answer. This project pauses for a person, but we couldn't tell which actions that covers.",
+     "found": "We found at least 31 actions this agent can take",
+     "headline": "Built with LangGraph. We found at least 31 actions this agent can take: 3 look like they change something, 6 ask a person, 9 only call the AI, 4 only read, 9 need your answer. This project pauses for a person, but we couldn't tell which actions that covers.",
      "question": "Do you know which ones?",
      "ai_models": [
       {
@@ -1894,14 +3394,14 @@
        "uses": 11
       }
      ],
-     "actions": 32,
+     "actions": 31,
      "changes_something": 3,
      "runs_code": 0,
      "hands_over": 0,
      "asks_a_person": 6,
      "only_calls_ai": 9,
      "only_reads": 4,
-     "you_decide": 10,
+     "you_decide": 9,
      "that_matter": 3,
      "that_matter_with_a_check_we_recognised": 0,
      "pauses_we_could_not_match": true,
@@ -2189,17 +3689,6 @@
        }
       },
       {
-       "name": "Tools from get_tools",
-       "plain": "Tools from get tools",
-       "group": "you_decide",
-       "why": "they come from outside this project",
-       "location": "src/email_assistant/email_assistant.py:17",
-       "check": {
-        "kind": "cannot_match",
-        "note": "The project pauses for a person (`src/email_assistant/email_assistant_hitl.py:132`), but we couldn't match that to this action"
-       }
-      },
-      {
        "name": "ingest_emails",
        "plain": "Ingest emails",
        "group": "you_decide",
@@ -2384,7 +3873,7 @@
      "decide_first": [
       {
        "question": "Which of these can change something?",
-       "detail": "`write_email`, `schedule_meeting`, `write_email` and 7 more. Each one that can belongs behind a check."
+       "detail": "`write_email`, `schedule_meeting`, `write_email` and 6 more. Each one that can belongs behind a check."
       },
       {
        "question": "Who can it go to?",
@@ -2420,6 +3909,7 @@
       "action": "send_email_tool",
       "construct": "Invariant",
       "where": "Paste it above your agent",
+      "language": "python",
       "install": "pip install vsl-langchain",
       "example": "from vsl_core import Invariant\nfrom langgraph.prebuilt import ToolNode\nfrom vsl_langchain import LangChainAdapter, VSLToolMiddleware\n\nasync def send_email_tool_allowed(request):\n    # Your rule goes here. request[\"args\"] has: email_id, response_text, email_address, additional_recipients\n    return False  # stops every call until you write the rule\n\ncheck = LangChainAdapter().compile_invariant(Invariant(\n    name=\"send-email-tool-allowed\",\n    description=\"Send email: only when the rule allows it.\",\n    rule=send_email_tool_allowed,\n))\ngate = VSLToolMiddleware({\"send_email_tool\": check})\ntool_node = ToolNode(tools, wrap_tool_call=gate.wrap_tool_call, awrap_tool_call=gate.awrap_tool_call)\n# then use tool_node where your agent or graph takes its tools"
      }
@@ -2502,6 +3992,16 @@
     "actions": 32,
     "that_matter": 3,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-28T18:08:03.605Z",
+    "by": "us",
+    "finished": true,
+    "commit": "20e94486a11e1dd94ddc601d63b0395a275fc592",
+    "engine_version": "0.9.2",
+    "actions": 32,
+    "that_matter": 3,
+    "recognised": 0
    }
   ]
  },
@@ -2516,10 +4016,10 @@
    "repo_name": "langgraph-swarm-py",
    "commit": "794fdb2d970ad4ade931b853498182163553d900",
    "source_base": "https://github.com/langchain-ai/langgraph-swarm-py/blob/794fdb2d970ad4ade931b853498182163553d900",
-   "scan_date": "2026-12-28T18:08:05.674Z",
-   "scan_duration_ms": 2064,
-   "engine_version": "0.9.2",
-   "app_version": "0.6.2",
+   "scan_date": "2026-12-31T05:14:20.693Z",
+   "scan_duration_ms": 2166,
+   "engine_version": "0.11.3",
+   "app_version": "0.8.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -2733,6 +4233,7 @@
       "action": "book_flight",
       "construct": "Invariant",
       "where": "Paste it above your agent",
+      "language": "python",
       "install": "pip install vsl-langchain",
       "example": "from vsl_core import Invariant\nfrom vsl_langchain import LangChainAdapter, VSLToolMiddleware\n\nasync def book_flight_allowed(request):\n    # Your rule goes here. request[\"args\"] has: flight_id\n    return False  # stops every call until you write the rule\n\ncheck = LangChainAdapter().compile_invariant(Invariant(\n    name=\"book-flight-allowed\",\n    description=\"Book flight: only when the rule allows it.\",\n    rule=book_flight_allowed,\n))\ngate = VSLToolMiddleware({\"book_flight\": check})\n# then: create_agent(..., middleware=[gate])"
      }
@@ -2815,6 +4316,16 @@
     "actions": 7,
     "that_matter": 2,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-28T18:08:05.674Z",
+    "by": "us",
+    "finished": true,
+    "commit": "794fdb2d970ad4ade931b853498182163553d900",
+    "engine_version": "0.9.2",
+    "actions": 7,
+    "that_matter": 2,
+    "recognised": 0
    }
   ]
  },
@@ -2829,12 +4340,12 @@
    "repo_name": "openai-agents-python (main: examples/tools)",
    "branch": "main",
    "subdir": "examples/tools",
-   "commit": "d5880694c1e9abc9879ed9c833ac7908950a34e1",
-   "source_base": "https://github.com/openai/openai-agents-python/blob/d5880694c1e9abc9879ed9c833ac7908950a34e1/examples/tools",
-   "scan_date": "2026-12-28T18:08:10.005Z",
-   "scan_duration_ms": 4329,
-   "engine_version": "0.9.2",
-   "app_version": "0.6.2",
+   "commit": "2f244af56b428f6252d44d8fd076a3a64b3583ec",
+   "source_base": "https://github.com/openai/openai-agents-python/blob/2f244af56b428f6252d44d8fd076a3a64b3583ec/examples/tools",
+   "scan_date": "2026-12-31T05:14:25.328Z",
+   "scan_duration_ms": 4632,
+   "engine_version": "0.11.3",
+   "app_version": "0.8.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -3056,7 +4567,7 @@
        "plain": "Web search",
        "group": "only_reads",
        "why": "only reads",
-       "location": "web_search.py:10",
+       "location": "web_search.py:12",
        "check": {
         "kind": "not_recognised",
         "note": ""
@@ -3264,7 +4775,7 @@
       {
        "name": "Runner.run",
        "plain": "Run Web searcher",
-       "location": "web_search.py:14",
+       "location": "web_search.py:16",
        "role": "decides",
        "what": "Decides which tool to use",
        "models": []
@@ -3386,6 +4897,16 @@
     "actions": 17,
     "that_matter": 4,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-28T18:08:10.005Z",
+    "by": "us",
+    "finished": true,
+    "commit": "d5880694c1e9abc9879ed9c833ac7908950a34e1",
+    "engine_version": "0.9.2",
+    "actions": 17,
+    "that_matter": 4,
+    "recognised": 0
    }
   ]
  },
@@ -3402,10 +4923,10 @@
    "subdir": "flows/email_auto_responder_flow",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/flows/email_auto_responder_flow",
-   "scan_date": "2026-12-28T18:08:13.429Z",
-   "scan_duration_ms": 3419,
-   "engine_version": "0.9.2",
-   "app_version": "0.6.2",
+   "scan_date": "2026-12-31T05:14:28.564Z",
+   "scan_duration_ms": 3233,
+   "engine_version": "0.11.3",
+   "app_version": "0.8.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -3540,6 +5061,7 @@
       "action": "Create Draft",
       "construct": "Invariant",
       "where": "Paste it above your agent",
+      "language": "python",
       "install": "pip install vsl-langchain",
       "example": "from vsl_core import Invariant\nfrom langgraph.prebuilt import ToolNode\nfrom vsl_langchain import LangChainAdapter, VSLToolMiddleware\n\nasync def create_draft_allowed(request):\n    # Your rule goes here. request[\"args\"] has: data\n    return False  # stops every call until you write the rule\n\ncheck = LangChainAdapter().compile_invariant(Invariant(\n    name=\"create-draft-allowed\",\n    description=\"Create draft: only when the rule allows it.\",\n    rule=create_draft_allowed,\n))\ngate = VSLToolMiddleware({\"Create Draft\": check})\ntool_node = ToolNode(tools, wrap_tool_call=gate.wrap_tool_call, awrap_tool_call=gate.awrap_tool_call)\n# then use tool_node where your agent or graph takes its tools"
      }
@@ -3619,6 +5141,16 @@
     "actions": 4,
     "that_matter": 1,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-28T18:08:13.429Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.9.2",
+    "actions": 4,
+    "that_matter": 1,
+    "recognised": 0
    }
   ]
  },
@@ -3635,10 +5167,10 @@
    "subdir": "integrations/CrewAI-LangGraph",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/integrations/CrewAI-LangGraph",
-   "scan_date": "2026-12-28T18:08:17.044Z",
-   "scan_duration_ms": 3610,
-   "engine_version": "0.9.2",
-   "app_version": "0.6.2",
+   "scan_date": "2026-12-31T05:14:32.451Z",
+   "scan_duration_ms": 3884,
+   "engine_version": "0.11.3",
+   "app_version": "0.8.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -3790,6 +5322,7 @@
       "action": "Create Draft",
       "construct": "Invariant",
       "where": "Paste it above your agent",
+      "language": "python",
       "install": "pip install vsl-langchain",
       "example": "from vsl_core import Invariant\nfrom langgraph.prebuilt import ToolNode\nfrom vsl_langchain import LangChainAdapter, VSLToolMiddleware\n\nasync def create_draft_allowed(request):\n    # Your rule goes here. request[\"args\"] has: data\n    return False  # stops every call until you write the rule\n\ncheck = LangChainAdapter().compile_invariant(Invariant(\n    name=\"create-draft-allowed\",\n    description=\"Create draft: only when the rule allows it.\",\n    rule=create_draft_allowed,\n))\ngate = VSLToolMiddleware({\"Create Draft\": check})\ntool_node = ToolNode(tools, wrap_tool_call=gate.wrap_tool_call, awrap_tool_call=gate.awrap_tool_call)\n# then use tool_node where your agent or graph takes its tools"
      }
@@ -3869,6 +5402,16 @@
     "actions": 6,
     "that_matter": 1,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-28T18:08:17.044Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.9.2",
+    "actions": 6,
+    "that_matter": 1,
+    "recognised": 0
    }
   ]
  },
@@ -3883,12 +5426,12 @@
    "repo_name": "openai-agents-python (main: examples/handoffs)",
    "branch": "main",
    "subdir": "examples/handoffs",
-   "commit": "d5880694c1e9abc9879ed9c833ac7908950a34e1",
-   "source_base": "https://github.com/openai/openai-agents-python/blob/d5880694c1e9abc9879ed9c833ac7908950a34e1/examples/handoffs",
-   "scan_date": "2026-12-28T18:08:21.566Z",
-   "scan_duration_ms": 4519,
-   "engine_version": "0.9.2",
-   "app_version": "0.6.2",
+   "commit": "2f244af56b428f6252d44d8fd076a3a64b3583ec",
+   "source_base": "https://github.com/openai/openai-agents-python/blob/2f244af56b428f6252d44d8fd076a3a64b3583ec/examples/handoffs",
+   "scan_date": "2026-12-31T05:14:37.001Z",
+   "scan_duration_ms": 4546,
+   "engine_version": "0.11.3",
+   "app_version": "0.8.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -3900,17 +5443,17 @@
      "files_read": 3
     },
     "overview": {
-     "found": "We found at least 6 tools your AI can use",
-     "headline": "Built with OpenAI Agents SDK. We found at least 6 tools your AI can use: 3 hand over to another agent, 3 only read.",
+     "found": "We found at least 4 tools your AI can use",
+     "headline": "Built with OpenAI Agents SDK. We found at least 4 tools your AI can use: 2 hand over to another agent, 2 only read.",
      "question": "",
      "ai_models": [],
-     "actions": 6,
+     "actions": 4,
      "changes_something": 0,
      "runs_code": 0,
-     "hands_over": 3,
+     "hands_over": 2,
      "asks_a_person": 0,
      "only_calls_ai": 0,
-     "only_reads": 3,
+     "only_reads": 2,
      "you_decide": 0,
      "that_matter": 0,
      "that_matter_with_a_check_we_recognised": 0,
@@ -3939,18 +5482,7 @@
        "plain": "Hand over to Spanish Assistant",
        "group": "hands_over",
        "why": "we saw nothing that Spanish Assistant changes",
-       "location": "message_filter.py:69",
-       "check": {
-        "kind": "not_recognised",
-        "note": ""
-       }
-      },
-      {
-       "name": "transfer_to_spanish_assistant",
-       "plain": "Hand over to Spanish Assistant",
-       "group": "hands_over",
-       "why": "we saw nothing that Spanish Assistant changes",
-       "location": "message_filter_streaming.py:69",
+       "location": "message_filter.py:53",
        "check": {
         "kind": "not_recognised",
         "note": ""
@@ -3972,18 +5504,7 @@
        "plain": "Random number",
        "group": "only_reads",
        "why": "only calculates",
-       "location": "message_filter.py:19",
-       "check": {
-        "kind": "not_recognised",
-        "note": ""
-       }
-      },
-      {
-       "name": "random_number_tool",
-       "plain": "Random number",
-       "group": "only_reads",
-       "why": "only calculates",
-       "location": "message_filter_streaming.py:19",
+       "location": "message_filter.py:18",
        "check": {
         "kind": "not_recognised",
         "note": ""
@@ -4002,7 +5523,7 @@
       {
        "name": "Runner.run",
        "plain": "Run Assistant",
-       "location": "message_filter.py:77",
+       "location": "message_filter.py:61",
        "role": "decides",
        "what": "Decides which tool to use",
        "models": []
@@ -4010,7 +5531,7 @@
       {
        "name": "Runner.run",
        "plain": "Run Assistant",
-       "location": "message_filter.py:82",
+       "location": "message_filter.py:66",
        "role": "decides",
        "what": "Decides which tool to use",
        "models": []
@@ -4018,7 +5539,7 @@
       {
        "name": "Runner.run",
        "plain": "Run Assistant",
-       "location": "message_filter.py:91",
+       "location": "message_filter.py:75",
        "role": "decides",
        "what": "Decides which agent takes over",
        "models": []
@@ -4026,7 +5547,7 @@
       {
        "name": "Runner.run",
        "plain": "Run Assistant",
-       "location": "message_filter.py:105",
+       "location": "message_filter.py:89",
        "role": "decides",
        "what": "Decides which agent takes over",
        "models": []
@@ -4034,7 +5555,7 @@
       {
        "name": "Runner.run_streamed",
        "plain": "Run Assistant",
-       "location": "message_filter_streaming.py:105",
+       "location": "message_filter_streaming.py:45",
        "role": "decides",
        "what": "Decides which agent takes over",
        "models": []
@@ -4042,7 +5563,7 @@
       {
        "name": "Runner.run",
        "plain": "Run Assistant",
-       "location": "message_filter_streaming.py:77",
+       "location": "message_filter_streaming.py:17",
        "role": "decides",
        "what": "Decides which tool to use",
        "models": []
@@ -4050,7 +5571,7 @@
       {
        "name": "Runner.run",
        "plain": "Run Assistant",
-       "location": "message_filter_streaming.py:82",
+       "location": "message_filter_streaming.py:22",
        "role": "decides",
        "what": "Decides which tool to use",
        "models": []
@@ -4058,7 +5579,7 @@
       {
        "name": "Runner.run",
        "plain": "Run Assistant",
-       "location": "message_filter_streaming.py:91",
+       "location": "message_filter_streaming.py:31",
        "role": "decides",
        "what": "Decides which agent takes over",
        "models": []
@@ -4164,6 +5685,16 @@
     "actions": 6,
     "that_matter": 0,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-28T18:08:21.566Z",
+    "by": "us",
+    "finished": true,
+    "commit": "d5880694c1e9abc9879ed9c833ac7908950a34e1",
+    "engine_version": "0.9.2",
+    "actions": 6,
+    "that_matter": 0,
+    "recognised": 0
    }
   ]
  },
@@ -4178,12 +5709,12 @@
    "repo_name": "openai-agents-python (main: examples/financial_research_agent)",
    "branch": "main",
    "subdir": "examples/financial_research_agent",
-   "commit": "d5880694c1e9abc9879ed9c833ac7908950a34e1",
-   "source_base": "https://github.com/openai/openai-agents-python/blob/d5880694c1e9abc9879ed9c833ac7908950a34e1/examples/financial_research_agent",
-   "scan_date": "2026-12-28T18:08:26.395Z",
-   "scan_duration_ms": 4825,
-   "engine_version": "0.9.2",
-   "app_version": "0.6.2",
+   "commit": "2f244af56b428f6252d44d8fd076a3a64b3583ec",
+   "source_base": "https://github.com/openai/openai-agents-python/blob/2f244af56b428f6252d44d8fd076a3a64b3583ec/examples/financial_research_agent",
+   "scan_date": "2026-12-31T05:14:41.807Z",
+   "scan_duration_ms": 4803,
+   "engine_version": "0.11.3",
+   "app_version": "0.8.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -4204,7 +5735,7 @@
        "made_by": "OpenAI",
        "runs": "as a service",
        "can_be_changed_by_a_setting": false,
-       "location": "agents/planner_agent.py:32",
+       "location": "agents/planner_agent.py:35",
        "uses": 4
       }
      ],
@@ -4232,7 +5763,7 @@
        "plain": "Web search",
        "group": "only_reads",
        "why": "only reads",
-       "location": "agents/search_agent.py:24",
+       "location": "agents/search_agent.py:25",
        "check": {
         "kind": "not_recognised",
         "note": ""
@@ -4243,7 +5774,7 @@
       {
        "name": "Runner.run_streamed",
        "plain": "Write report",
-       "location": "manager.py:208",
+       "location": "manager.py:221",
        "role": "decides",
        "what": "Your code acts on its answer",
        "models": []
@@ -4251,7 +5782,7 @@
       {
        "name": "Runner.run",
        "plain": "Run FinancialPlannerAgent",
-       "location": "manager.py:127",
+       "location": "manager.py:132",
        "role": "unsure",
        "what": "Fills in a form for your code. We couldn't see what acts on it",
        "models": [
@@ -4261,7 +5792,7 @@
       {
        "name": "Runner.run",
        "plain": "Revise report",
-       "location": "manager.py:238",
+       "location": "manager.py:252",
        "role": "decides",
        "what": "Your code acts on its answer",
        "models": []
@@ -4269,7 +5800,7 @@
       {
        "name": "Runner.run",
        "plain": "Run VerificationAgent",
-       "location": "manager.py:249",
+       "location": "manager.py:264",
        "role": "decides",
        "what": "Your code acts on its answer",
        "models": [
@@ -4279,7 +5810,7 @@
       {
        "name": "Runner.run",
        "plain": "Run FinancialSearchAgent",
-       "location": "manager.py:173",
+       "location": "manager.py:185",
        "role": "decides",
        "what": "Decides which tool to use",
        "models": [
@@ -4380,6 +5911,16 @@
     "actions": 1,
     "that_matter": 0,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-28T18:08:26.395Z",
+    "by": "us",
+    "finished": true,
+    "commit": "d5880694c1e9abc9879ed9c833ac7908950a34e1",
+    "engine_version": "0.9.2",
+    "actions": 1,
+    "that_matter": 0,
+    "recognised": 0
    }
   ]
  },
@@ -4394,12 +5935,12 @@
    "repo_name": "openai-agents-python (main: examples/research_bot)",
    "branch": "main",
    "subdir": "examples/research_bot",
-   "commit": "d5880694c1e9abc9879ed9c833ac7908950a34e1",
-   "source_base": "https://github.com/openai/openai-agents-python/blob/d5880694c1e9abc9879ed9c833ac7908950a34e1/examples/research_bot",
-   "scan_date": "2026-12-28T18:08:31.873Z",
-   "scan_duration_ms": 5474,
-   "engine_version": "0.9.2",
-   "app_version": "0.6.2",
+   "commit": "2f244af56b428f6252d44d8fd076a3a64b3583ec",
+   "source_base": "https://github.com/openai/openai-agents-python/blob/2f244af56b428f6252d44d8fd076a3a64b3583ec/examples/research_bot",
+   "scan_date": "2026-12-31T05:14:46.235Z",
+   "scan_duration_ms": 4425,
+   "engine_version": "0.11.3",
+   "app_version": "0.8.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -4580,6 +6121,16 @@
     "actions": 1,
     "that_matter": 0,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-28T18:08:31.873Z",
+    "by": "us",
+    "finished": true,
+    "commit": "d5880694c1e9abc9879ed9c833ac7908950a34e1",
+    "engine_version": "0.9.2",
+    "actions": 1,
+    "that_matter": 0,
+    "recognised": 0
    }
   ]
  },
@@ -4596,10 +6147,10 @@
    "subdir": "crews/stock_analysis",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/crews/stock_analysis",
-   "scan_date": "2026-12-28T18:08:35.359Z",
-   "scan_duration_ms": 3482,
-   "engine_version": "0.9.2",
-   "app_version": "0.6.2",
+   "scan_date": "2026-12-31T05:14:49.696Z",
+   "scan_duration_ms": 3458,
+   "engine_version": "0.11.3",
+   "app_version": "0.8.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -4813,6 +6364,16 @@
     "actions": 5,
     "that_matter": 0,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-28T18:08:35.359Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.9.2",
+    "actions": 5,
+    "that_matter": 0,
+    "recognised": 0
    }
   ]
  },
@@ -4829,10 +6390,10 @@
    "subdir": "crews/trip_planner",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/crews/trip_planner",
-   "scan_date": "2026-12-28T18:08:38.983Z",
-   "scan_duration_ms": 3620,
-   "engine_version": "0.9.2",
-   "app_version": "0.6.2",
+   "scan_date": "2026-12-31T05:14:52.889Z",
+   "scan_duration_ms": 3190,
+   "engine_version": "0.11.3",
+   "app_version": "0.8.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -5015,6 +6576,16 @@
     "actions": 3,
     "that_matter": 0,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-28T18:08:38.983Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.9.2",
+    "actions": 3,
+    "that_matter": 0,
+    "recognised": 0
    }
   ]
  },
@@ -5031,10 +6602,10 @@
    "subdir": "crews/instagram_post",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/crews/instagram_post",
-   "scan_date": "2026-12-28T18:08:43.312Z",
-   "scan_duration_ms": 4326,
-   "engine_version": "0.9.2",
-   "app_version": "0.6.2",
+   "scan_date": "2026-12-31T05:14:55.853Z",
+   "scan_duration_ms": 2961,
+   "engine_version": "0.11.3",
+   "app_version": "0.8.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -5225,6 +6796,16 @@
     "actions": 3,
     "that_matter": 0,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-28T18:08:43.312Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.9.2",
+    "actions": 3,
+    "that_matter": 0,
+    "recognised": 0
    }
   ]
  },
@@ -5241,10 +6822,10 @@
    "subdir": "crews/recruitment",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/crews/recruitment",
-   "scan_date": "2026-12-28T18:08:47.169Z",
-   "scan_duration_ms": 3853,
-   "engine_version": "0.9.2",
-   "app_version": "0.6.2",
+   "scan_date": "2026-12-31T05:14:59.701Z",
+   "scan_duration_ms": 3847,
+   "engine_version": "0.11.3",
+   "app_version": "0.8.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -5416,6 +6997,16 @@
     "actions": 3,
     "that_matter": 0,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-28T18:08:47.169Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.9.2",
+    "actions": 3,
+    "that_matter": 0,
+    "recognised": 0
    }
   ]
  },
@@ -5430,10 +7021,10 @@
    "repo_name": "local-deep-researcher",
    "commit": "96555649619b9c482442f2cba043312bd7692507",
    "source_base": "https://github.com/langchain-ai/local-deep-researcher/blob/96555649619b9c482442f2cba043312bd7692507",
-   "scan_date": "2026-12-28T18:08:49.480Z",
-   "scan_duration_ms": 2308,
-   "engine_version": "0.9.2",
-   "app_version": "0.6.2",
+   "scan_date": "2026-12-31T05:15:02.131Z",
+   "scan_duration_ms": 2427,
+   "engine_version": "0.11.3",
+   "app_version": "0.8.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -5585,8 +7176,9 @@
       "action": "finalize_summary",
       "construct": "Invariant",
       "where": "Paste it above your graph",
+      "language": "python",
       "install": "pip install vsl-langgraph",
-      "example": "from vsl_core import Invariant\nfrom vsl_langgraph import LangGraphAdapter, gated_node\n\nasync def finalize_summary_allowed(state):\n    # Your rule goes here. state has: what the model asked for\n    return False  # stops every call until you write the rule\n\ncheck = LangGraphAdapter().compile_invariant(Invariant(\n    name=\"finalize-summary-allowed\",\n    description=\"Finalize summary: only when the rule allows it.\",\n    rule=finalize_summary_allowed,\n))\n# in place of the line that adds this step now:\ngraph.add_node(\"finalize_summary\", gated_node(check, finalize_summary))"
+      "example": "from vsl_core import Invariant\nfrom vsl_langgraph import LangGraphAdapter, gated_node\n\nasync def finalize_summary_allowed(state):\n    # Your rule goes here. state has: sources_gathered, running_summary\n    return False  # stops every call until you write the rule\n\ncheck = LangGraphAdapter().compile_invariant(Invariant(\n    name=\"finalize-summary-allowed\",\n    description=\"Finalize summary: only when the rule allows it.\",\n    rule=finalize_summary_allowed,\n))\n# in place of the line that adds this step now:\ngraph.add_node(\"finalize_summary\", gated_node(check, finalize_summary))"
      }
     },
     "see_vsl_work": {
@@ -5664,6 +7256,16 @@
     "actions": 5,
     "that_matter": 0,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-28T18:08:49.480Z",
+    "by": "us",
+    "finished": true,
+    "commit": "96555649619b9c482442f2cba043312bd7692507",
+    "engine_version": "0.9.2",
+    "actions": 5,
+    "that_matter": 0,
+    "recognised": 0
    }
   ]
  },
@@ -5676,12 +7278,12 @@
    "scan_id": "df67510d-cbb0-4cb8-871e-2e8d50b4b09f",
    "repo": "https://github.com/langchain-ai/data-enrichment",
    "repo_name": "data-enrichment",
-   "commit": "3adf240043190e3d57305414fa780b3193d7f569",
-   "source_base": "https://github.com/langchain-ai/data-enrichment/blob/3adf240043190e3d57305414fa780b3193d7f569",
-   "scan_date": "2026-12-28T18:08:52.253Z",
-   "scan_duration_ms": 2771,
-   "engine_version": "0.9.2",
-   "app_version": "0.6.2",
+   "commit": "6d2c82f4901fb2c4d24d8bf1a7387884733cb01f",
+   "source_base": "https://github.com/langchain-ai/data-enrichment/blob/6d2c82f4901fb2c4d24d8bf1a7387884733cb01f",
+   "scan_date": "2026-12-31T05:15:05.013Z",
+   "scan_duration_ms": 2880,
+   "engine_version": "0.11.3",
+   "app_version": "0.8.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -5889,6 +7491,16 @@
     "finished": true,
     "commit": "3adf240043190e3d57305414fa780b3193d7f569",
     "engine_version": "0.9.0",
+    "actions": 4,
+    "that_matter": 0,
+    "recognised": 0
+   },
+   {
+    "date": "2026-12-28T18:08:52.253Z",
+    "by": "us",
+    "finished": true,
+    "commit": "3adf240043190e3d57305414fa780b3193d7f569",
+    "engine_version": "0.9.2",
     "actions": 4,
     "that_matter": 0,
     "recognised": 0

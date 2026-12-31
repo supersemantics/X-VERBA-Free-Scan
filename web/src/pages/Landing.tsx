@@ -51,10 +51,10 @@ export default function Landing() {
       <dl className="mx-auto mt-8 grid w-full max-w-2xl gap-x-8 gap-y-1 border-t border-line pt-7 text-left text-sm max-sm:[&>dd]:mb-3 sm:grid-cols-[auto_1fr] sm:gap-y-3">
         <dt className="font-medium text-white">Frameworks</dt>
         <dd><Ticks items={READS_TODAY.map((f) => f.name)} /></dd>
-        <dt className="font-medium text-white">Language</dt>
-        <dd><Ticks items={['Python']} /></dd>
+        <dt className="font-medium text-white">Languages</dt>
+        <dd><Ticks items={['Python', 'TypeScript and JavaScript (LangGraph and LangChain)']} /></dd>
         <dt className="text-soft">Can&rsquo;t scan yet</dt>
-        <dd className="text-soft">TypeScript, C#, and {NOT_READ_YET.length} more frameworks that VSL already works with. <Link to="/frameworks" className="text-mint hover:underline">See the list</Link></dd>
+        <dd className="text-soft">C#, and {NOT_READ_YET.length} more frameworks that VSL already works with. <Link to="/frameworks" className="text-mint hover:underline">See the list</Link></dd>
       </dl>
       <p className="mt-10 text-sm text-soft">
         Just looking? <Link to="/examples" className="font-medium text-mint hover:underline">Open an example report</Link>
