@@ -21,7 +21,7 @@ const framework = (name: string, guides: Record<string, string>, scans: string[]
 /** What the scanner reads today. TypeScript includes JavaScript. */
 export const READS_TODAY = [
   framework('LangGraph', { Python: 'VSL-Langgraph', TypeScript: 'VSL-Langgraphjs' }, ['Python', 'TypeScript']),
-  framework('LangChain', { Python: 'VSL-LangChain' }, ['Python', 'TypeScript']),
+  framework('LangChain', { Python: 'VSL-LangChain', TypeScript: 'VSL-LangChainjs' }, ['Python', 'TypeScript']),
   framework('OpenAI Agents SDK', { Python: 'vsl-openai-agents' }, ['Python']),
   framework('CrewAI', { Python: 'vsl-crewai' }, ['Python']),
   framework('Google ADK', { Python: 'vsl-google-adk' }, ['Python']),

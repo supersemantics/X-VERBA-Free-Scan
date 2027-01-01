@@ -2,6 +2,16 @@
 
 All notable changes to X-VERBA Free Scan. Versions follow [semantic versioning](https://semver.org/); the API and web packages share one version.
 
+## 0.8.1: LangChain in TypeScript gets its own first check
+
+**Engine:** x-verba 0.11.4 (was 0.11.3).
+
+- **"Add your first check" uses the new VSL adapter for LangChain in TypeScript,** `@supersemantics/vsl-langchain`. Before, it used the one for LangGraph. The report and the Frameworks page link its setup guide.
+- **The report recognises checks made with that adapter,** and shows the name of the rule.
+- **A VSL gate only counts for the agents it is given to.** If there is a way round it, such as a setting that switches it off, the report says "Can't tell" and why.
+- **Deep Agents:** the report says when a gate on the main agent leaves out its built-in helper agent, which has the same tools.
+- **All 21 example reports were scanned again.** One reads differently: our own refund agent runs with and without VSL, so the report now says there is a way round its gates. Its title and description say so too.
+
 ## 0.8.0: TypeScript and Google ADK
 
 **Engine:** x-verba 0.11.3 (was 0.9.2).
