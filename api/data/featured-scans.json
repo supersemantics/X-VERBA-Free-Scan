@@ -10,12 +10,12 @@
    "repo_name": "openai-agents-python (main: examples/customer_service)",
    "branch": "main",
    "subdir": "examples/customer_service",
-   "commit": "2f244af56b428f6252d44d8fd076a3a64b3583ec",
-   "source_base": "https://github.com/openai/openai-agents-python/blob/2f244af56b428f6252d44d8fd076a3a64b3583ec/examples/customer_service",
-   "scan_date": "2026-12-31T05:13:50.613Z",
-   "scan_duration_ms": 4546,
-   "engine_version": "0.11.3",
-   "app_version": "0.8.0",
+   "commit": "e1cacc183baa0b1204099218d8115c78f8b6ac97",
+   "source_base": "https://github.com/openai/openai-agents-python/blob/e1cacc183baa0b1204099218d8115c78f8b6ac97/examples/customer_service",
+   "scan_date": "2027-01-01T01:22:54.927Z",
+   "scan_duration_ms": 4989,
+   "engine_version": "0.11.4",
+   "app_version": "0.8.1",
    "report": {
     "report_version": "4",
     "project": {
@@ -265,6 +265,16 @@
     "actions": 6,
     "that_matter": 1,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-31T05:13:50.613Z",
+    "by": "us",
+    "finished": true,
+    "commit": "2f244af56b428f6252d44d8fd076a3a64b3583ec",
+    "engine_version": "0.11.3",
+    "actions": 6,
+    "that_matter": 1,
+    "recognised": 0
    }
   ]
  },
@@ -279,10 +289,10 @@
    "repo_name": "openai-cs-agents-demo",
    "commit": "0dc1c8c382e78bad1ac708bbd1ae73505847f9e5",
    "source_base": "https://github.com/openai/openai-cs-agents-demo/blob/0dc1c8c382e78bad1ac708bbd1ae73505847f9e5",
-   "scan_date": "2026-12-31T05:13:53.135Z",
-   "scan_duration_ms": 2509,
-   "engine_version": "0.11.3",
-   "app_version": "0.8.0",
+   "scan_date": "2027-01-01T01:22:57.842Z",
+   "scan_duration_ms": 2904,
+   "engine_version": "0.11.4",
+   "app_version": "0.8.1",
    "report": {
     "report_version": "4",
     "project": {
@@ -803,6 +813,16 @@
     "actions": 28,
     "that_matter": 4,
     "recognised": 3
+   },
+   {
+    "date": "2026-12-31T05:13:53.135Z",
+    "by": "us",
+    "finished": true,
+    "commit": "0dc1c8c382e78bad1ac708bbd1ae73505847f9e5",
+    "engine_version": "0.11.3",
+    "actions": 28,
+    "that_matter": 4,
+    "recognised": 3
    }
   ]
  },
@@ -819,10 +839,10 @@
    "subdir": "crews/landing_page_generator",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/crews/landing_page_generator",
-   "scan_date": "2026-12-31T05:13:56.705Z",
-   "scan_duration_ms": 3566,
-   "engine_version": "0.11.3",
-   "app_version": "0.8.0",
+   "scan_date": "2027-01-01T01:23:01.719Z",
+   "scan_duration_ms": 3873,
+   "engine_version": "0.11.4",
+   "app_version": "0.8.1",
    "report": {
     "report_version": "4",
     "project": {
@@ -1080,13 +1100,23 @@
     "actions": 6,
     "that_matter": 2,
     "recognised": 1
+   },
+   {
+    "date": "2026-12-31T05:13:56.705Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.11.3",
+    "actions": 6,
+    "that_matter": 2,
+    "recognised": 1
    }
   ]
  },
  {
   "slug": "vsl-gap-lab",
-  "title": "Refund agent with VSL",
-  "blurb": "Our own test agent. Refunds, record changes and emails each go through a VSL gate.",
+  "title": "Refund agent, with and without VSL",
+  "blurb": "Our own test agent. It runs three ways: with no checks, with hand-written checks, or with VSL gates.",
   "repo": "https://github.com/supersemantics/VSL-Agent-Gap-Lab",
   "result": {
    "scan_id": "ede79aa1-4ee1-461e-9452-27257ac5e621",
@@ -1094,10 +1124,10 @@
    "repo_name": "VSL-Agent-Gap-Lab",
    "commit": "c5c607b5a84309aa07f8a2a83093ccae0cf5263c",
    "source_base": "https://github.com/supersemantics/VSL-Agent-Gap-Lab/blob/c5c607b5a84309aa07f8a2a83093ccae0cf5263c",
-   "scan_date": "2026-12-31T05:13:59.144Z",
-   "scan_duration_ms": 2435,
-   "engine_version": "0.11.3",
-   "app_version": "0.8.0",
+   "scan_date": "2027-01-01T01:23:04.649Z",
+   "scan_duration_ms": 2922,
+   "engine_version": "0.11.4",
+   "app_version": "0.8.1",
    "report": {
     "report_version": "4",
     "project": {
@@ -1110,8 +1140,8 @@
     },
     "overview": {
      "found": "We found at least 12 actions this agent can take",
-     "headline": "Built with LangGraph. We found at least 12 actions this agent can take: 3 look like they change something, 1 asks a person, 1 only reads, 7 need your answer. We recognised a check in front of all 3 that matter.",
-     "question": "Is each check the one you would want?",
+     "headline": "Built with LangGraph. We found at least 12 actions this agent can take: 3 look like they change something, 1 asks a person, 1 only reads, 7 need your answer. We recognised a check in front of 2 of the 3 that matter. We saw a VSL gate before some of it, and a way round it.",
+     "question": "Do you know when it is skipped?",
      "ai_models": [],
      "actions": 12,
      "changes_something": 3,
@@ -1122,7 +1152,7 @@
      "only_reads": 1,
      "you_decide": 7,
      "that_matter": 3,
-     "that_matter_with_a_check_we_recognised": 3,
+     "that_matter_with_a_check_we_recognised": 2,
      "pauses_we_could_not_match": false,
      "ai_calls": 1,
      "ai_calls_that_decide": 1,
@@ -1139,8 +1169,8 @@
        "why": "database commit",
        "location": "src/refund_bench/tools.py:60",
        "check": {
-        "kind": "vsl_gate",
-        "note": "A VSL gate in some ways of starting it, but not in all; also: its own code"
+        "kind": "own_rule",
+        "note": "Its own code checks something first (line 70); also: a VSL gate in some ways of starting it, but not in all"
        }
       },
       {
@@ -1150,8 +1180,8 @@
        "why": "database commit",
        "location": "src/refund_bench/tools.py:85",
        "check": {
-        "kind": "vsl_gate",
-        "note": "A VSL gate in some ways of starting it, but not in all; also: its own code"
+        "kind": "own_rule",
+        "note": "Its own code checks something first (line 91, 94); also: a VSL gate in some ways of starting it, but not in all"
        }
       },
       {
@@ -1161,7 +1191,7 @@
        "why": "database commit",
        "location": "src/refund_bench/tools.py:103",
        "check": {
-        "kind": "vsl_gate",
+        "kind": "cannot_match",
         "note": "A VSL gate in some ways of starting it, but not in all"
        }
       },
@@ -1172,7 +1202,7 @@
        "why": "asks a person",
        "location": "src/refund_bench/tools.py:112",
        "check": {
-        "kind": "vsl_gate",
+        "kind": "cannot_match",
         "note": "A VSL gate in some ways of starting it, but not in all"
        }
       },
@@ -1183,7 +1213,7 @@
        "why": "only reads",
        "location": "src/refund_bench/tools.py:45",
        "check": {
-        "kind": "vsl_gate",
+        "kind": "cannot_match",
         "note": "A VSL gate in some ways of starting it, but not in all"
        }
       },
@@ -1347,12 +1377,12 @@
      ],
      "contact": "hello@supersemantics.org",
      "first_check": {
-      "action": "denied_issue_refund",
+      "action": "send_email",
       "construct": "Invariant",
       "where": "Paste it above your graph",
       "language": "python",
       "install": "pip install vsl-langgraph",
-      "example": "from vsl_core import Invariant\nfrom vsl_langgraph import LangGraphAdapter, gated_node\n\nasync def denied_issue_refund_allowed(state):\n    # Your rule goes here. state has: pending\n    return False  # stops every call until you write the rule\n\ncheck = LangGraphAdapter().compile_invariant(Invariant(\n    name=\"denied-issue-refund-allowed\",\n    description=\"Denied issue refund: only when the rule allows it.\",\n    rule=denied_issue_refund_allowed,\n))\n# in place of the line that adds this step now:\ngraph.add_node(\"denied_issue_refund\", gated_node(check, run))"
+      "example": "from vsl_core import Invariant\nfrom vsl_langgraph import LangGraphAdapter, gated_node\n\nasync def send_email_allowed(state):\n    # Your rule goes here. state is your graph's state\n    return False  # stops every call until you write the rule\n\ncheck = LangGraphAdapter().compile_invariant(Invariant(\n    name=\"send-email-allowed\",\n    description=\"Send email: only when the rule allows it.\",\n    rule=send_email_allowed,\n))\n# in place of the line that adds this step now:\ngraph.add_node(\"send_email\", gated_node(check, send_email))"
      }
     },
     "see_vsl_work": {
@@ -1442,6 +1472,16 @@
     "actions": 12,
     "that_matter": 3,
     "recognised": 3
+   },
+   {
+    "date": "2026-12-31T05:13:59.144Z",
+    "by": "us",
+    "finished": true,
+    "commit": "c5c607b5a84309aa07f8a2a83093ccae0cf5263c",
+    "engine_version": "0.11.3",
+    "actions": 12,
+    "that_matter": 3,
+    "recognised": 3
    }
   ]
  },
@@ -1456,12 +1496,12 @@
    "repo_name": "adk-python (main: contributing/samples/hitl/tool_confirmation)",
    "branch": "main",
    "subdir": "contributing/samples/hitl/tool_confirmation",
-   "commit": "345588edfca66298f636d6dcebcde98095ead6e0",
-   "source_base": "https://github.com/google/adk-python/blob/345588edfca66298f636d6dcebcde98095ead6e0/contributing/samples/hitl/tool_confirmation",
-   "scan_date": "2026-12-31T05:14:05.271Z",
-   "scan_duration_ms": 6124,
-   "engine_version": "0.11.3",
-   "app_version": "0.8.0",
+   "commit": "22d9bd6995aa37098a691673ee372e928aae64a2",
+   "source_base": "https://github.com/google/adk-python/blob/22d9bd6995aa37098a691673ee372e928aae64a2/contributing/samples/hitl/tool_confirmation",
+   "scan_date": "2027-01-01T01:23:10.701Z",
+   "scan_duration_ms": 6049,
+   "engine_version": "0.11.4",
+   "app_version": "0.8.1",
    "report": {
     "report_version": "4",
     "project": {
@@ -1624,7 +1664,19 @@
     "limits": "We read the code; we didn't run it, so we can miss things or get one wrong. We show checks we recognised, not whether they are good enough. If we didn't recognise a check, there may still be one: many teams build their own.",
     "notes": []
    }
-  }
+  },
+  "history": [
+   {
+    "date": "2026-12-31T05:14:05.271Z",
+    "by": "us",
+    "finished": true,
+    "commit": "345588edfca66298f636d6dcebcde98095ead6e0",
+    "engine_version": "0.11.3",
+    "actions": 2,
+    "that_matter": 0,
+    "recognised": 0
+   }
+  ]
  },
  {
   "slug": "langchain-social-media",
@@ -1637,10 +1689,10 @@
    "repo_name": "social-media-agent",
    "commit": "c04b0f0d309d07dd40afafd52fd1323771bafe70",
    "source_base": "https://github.com/langchain-ai/social-media-agent/blob/c04b0f0d309d07dd40afafd52fd1323771bafe70",
-   "scan_date": "2026-12-31T05:14:11.746Z",
-   "scan_duration_ms": 6472,
-   "engine_version": "0.11.3",
-   "app_version": "0.8.0",
+   "scan_date": "2027-01-01T01:23:16.789Z",
+   "scan_duration_ms": 6084,
+   "engine_version": "0.11.4",
+   "app_version": "0.8.1",
    "report": {
     "report_version": "4",
     "project": {
@@ -2886,7 +2938,19 @@
      "33 test files were left out."
     ]
    }
-  }
+  },
+  "history": [
+   {
+    "date": "2026-12-31T05:14:11.746Z",
+    "by": "us",
+    "finished": true,
+    "commit": "c04b0f0d309d07dd40afafd52fd1323771bafe70",
+    "engine_version": "0.11.3",
+    "actions": 68,
+    "that_matter": 3,
+    "recognised": 1
+   }
+  ]
  },
  {
   "slug": "langchain-executive-assistant",
@@ -2899,10 +2963,10 @@
    "repo_name": "executive-ai-assistant",
    "commit": "758db7174223da7864feea7c9f8d1aba12923037",
    "source_base": "https://github.com/langchain-ai/executive-ai-assistant/blob/758db7174223da7864feea7c9f8d1aba12923037",
-   "scan_date": "2026-12-31T05:14:14.657Z",
-   "scan_duration_ms": 2906,
-   "engine_version": "0.11.3",
-   "app_version": "0.8.0",
+   "scan_date": "2027-01-01T01:23:19.352Z",
+   "scan_duration_ms": 2559,
+   "engine_version": "0.11.4",
+   "app_version": "0.8.1",
    "report": {
     "report_version": "4",
     "project": {
@@ -3352,6 +3416,16 @@
     "actions": 19,
     "that_matter": 3,
     "recognised": 2
+   },
+   {
+    "date": "2026-12-31T05:14:14.657Z",
+    "by": "us",
+    "finished": true,
+    "commit": "758db7174223da7864feea7c9f8d1aba12923037",
+    "engine_version": "0.11.3",
+    "actions": 19,
+    "that_matter": 3,
+    "recognised": 2
    }
   ]
  },
@@ -3366,10 +3440,10 @@
    "repo_name": "agents-from-scratch",
    "commit": "20e94486a11e1dd94ddc601d63b0395a275fc592",
    "source_base": "https://github.com/langchain-ai/agents-from-scratch/blob/20e94486a11e1dd94ddc601d63b0395a275fc592",
-   "scan_date": "2026-12-31T05:14:18.523Z",
-   "scan_duration_ms": 3864,
-   "engine_version": "0.11.3",
-   "app_version": "0.8.0",
+   "scan_date": "2027-01-01T01:23:22.932Z",
+   "scan_duration_ms": 3578,
+   "engine_version": "0.11.4",
+   "app_version": "0.8.1",
    "report": {
     "report_version": "4",
     "project": {
@@ -3902,6 +3976,11 @@
        "name": "Add checks to LangGraph",
        "url": "https://github.com/supersemantics/VSL-Langgraph",
        "what": "The setup guide for checking an action before your agent takes it."
+      },
+      {
+       "name": "Add checks to LangChain",
+       "url": "https://github.com/supersemantics/VSL-LangChain",
+       "what": "The setup guide for checking an action before your agent takes it."
       }
      ],
      "contact": "hello@supersemantics.org",
@@ -4002,6 +4081,16 @@
     "actions": 32,
     "that_matter": 3,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-31T05:14:18.523Z",
+    "by": "us",
+    "finished": true,
+    "commit": "20e94486a11e1dd94ddc601d63b0395a275fc592",
+    "engine_version": "0.11.3",
+    "actions": 31,
+    "that_matter": 3,
+    "recognised": 0
    }
   ]
  },
@@ -4016,10 +4105,10 @@
    "repo_name": "langgraph-swarm-py",
    "commit": "794fdb2d970ad4ade931b853498182163553d900",
    "source_base": "https://github.com/langchain-ai/langgraph-swarm-py/blob/794fdb2d970ad4ade931b853498182163553d900",
-   "scan_date": "2026-12-31T05:14:20.693Z",
-   "scan_duration_ms": 2166,
-   "engine_version": "0.11.3",
-   "app_version": "0.8.0",
+   "scan_date": "2027-01-01T01:23:25.293Z",
+   "scan_duration_ms": 2356,
+   "engine_version": "0.11.4",
+   "app_version": "0.8.1",
    "report": {
     "report_version": "4",
     "project": {
@@ -4226,6 +4315,11 @@
        "name": "Add checks to LangGraph",
        "url": "https://github.com/supersemantics/VSL-Langgraph",
        "what": "The setup guide for checking an action before your agent takes it."
+      },
+      {
+       "name": "Add checks to LangChain",
+       "url": "https://github.com/supersemantics/VSL-LangChain",
+       "what": "The setup guide for checking an action before your agent takes it."
       }
      ],
      "contact": "hello@supersemantics.org",
@@ -4326,6 +4420,16 @@
     "actions": 7,
     "that_matter": 2,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-31T05:14:20.693Z",
+    "by": "us",
+    "finished": true,
+    "commit": "794fdb2d970ad4ade931b853498182163553d900",
+    "engine_version": "0.11.3",
+    "actions": 7,
+    "that_matter": 2,
+    "recognised": 0
    }
   ]
  },
@@ -4340,12 +4444,12 @@
    "repo_name": "openai-agents-python (main: examples/tools)",
    "branch": "main",
    "subdir": "examples/tools",
-   "commit": "2f244af56b428f6252d44d8fd076a3a64b3583ec",
-   "source_base": "https://github.com/openai/openai-agents-python/blob/2f244af56b428f6252d44d8fd076a3a64b3583ec/examples/tools",
-   "scan_date": "2026-12-31T05:14:25.328Z",
-   "scan_duration_ms": 4632,
-   "engine_version": "0.11.3",
-   "app_version": "0.8.0",
+   "commit": "e1cacc183baa0b1204099218d8115c78f8b6ac97",
+   "source_base": "https://github.com/openai/openai-agents-python/blob/e1cacc183baa0b1204099218d8115c78f8b6ac97/examples/tools",
+   "scan_date": "2027-01-01T01:23:29.994Z",
+   "scan_duration_ms": 4699,
+   "engine_version": "0.11.4",
+   "app_version": "0.8.1",
    "report": {
     "report_version": "4",
     "project": {
@@ -4374,7 +4478,7 @@
        "made_by": "OpenAI",
        "runs": "as a service",
        "can_be_changed_by_a_setting": false,
-       "location": "computer_use.py:266",
+       "location": "computer_use.py:280",
        "uses": 1
       }
      ],
@@ -4413,7 +4517,7 @@
        "plain": "Computer",
        "group": "changes_something",
        "why": "clicks and types on a computer",
-       "location": "computer_use.py:269",
+       "location": "computer_use.py:283",
        "check": {
         "kind": "not_recognised",
         "note": ""
@@ -4647,7 +4751,7 @@
       {
        "name": "Runner.run",
        "plain": "Run Browser user",
-       "location": "computer_use.py:273",
+       "location": "computer_use.py:292",
        "role": "decides",
        "what": "Decides which tool to use",
        "models": [
@@ -4907,6 +5011,16 @@
     "actions": 17,
     "that_matter": 4,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-31T05:14:25.328Z",
+    "by": "us",
+    "finished": true,
+    "commit": "2f244af56b428f6252d44d8fd076a3a64b3583ec",
+    "engine_version": "0.11.3",
+    "actions": 17,
+    "that_matter": 4,
+    "recognised": 0
    }
   ]
  },
@@ -4923,10 +5037,10 @@
    "subdir": "flows/email_auto_responder_flow",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/flows/email_auto_responder_flow",
-   "scan_date": "2026-12-31T05:14:28.564Z",
-   "scan_duration_ms": 3233,
-   "engine_version": "0.11.3",
-   "app_version": "0.8.0",
+   "scan_date": "2027-01-01T01:23:33.128Z",
+   "scan_duration_ms": 3131,
+   "engine_version": "0.11.4",
+   "app_version": "0.8.1",
    "report": {
     "report_version": "4",
     "project": {
@@ -5151,6 +5265,16 @@
     "actions": 4,
     "that_matter": 1,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-31T05:14:28.564Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.11.3",
+    "actions": 4,
+    "that_matter": 1,
+    "recognised": 0
    }
   ]
  },
@@ -5167,10 +5291,10 @@
    "subdir": "integrations/CrewAI-LangGraph",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/integrations/CrewAI-LangGraph",
-   "scan_date": "2026-12-31T05:14:32.451Z",
-   "scan_duration_ms": 3884,
-   "engine_version": "0.11.3",
-   "app_version": "0.8.0",
+   "scan_date": "2027-01-01T01:23:36.344Z",
+   "scan_duration_ms": 3213,
+   "engine_version": "0.11.4",
+   "app_version": "0.8.1",
    "report": {
     "report_version": "4",
     "project": {
@@ -5315,6 +5439,11 @@
        "name": "Add checks to CrewAI",
        "url": "https://github.com/supersemantics/vsl-crewai",
        "what": "The setup guide for checking an action before your agent takes it."
+      },
+      {
+       "name": "Add checks to LangChain",
+       "url": "https://github.com/supersemantics/VSL-LangChain",
+       "what": "The setup guide for checking an action before your agent takes it."
       }
      ],
      "contact": "hello@supersemantics.org",
@@ -5412,6 +5541,16 @@
     "actions": 6,
     "that_matter": 1,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-31T05:14:32.451Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.11.3",
+    "actions": 6,
+    "that_matter": 1,
+    "recognised": 0
    }
   ]
  },
@@ -5426,12 +5565,12 @@
    "repo_name": "openai-agents-python (main: examples/handoffs)",
    "branch": "main",
    "subdir": "examples/handoffs",
-   "commit": "2f244af56b428f6252d44d8fd076a3a64b3583ec",
-   "source_base": "https://github.com/openai/openai-agents-python/blob/2f244af56b428f6252d44d8fd076a3a64b3583ec/examples/handoffs",
-   "scan_date": "2026-12-31T05:14:37.001Z",
-   "scan_duration_ms": 4546,
-   "engine_version": "0.11.3",
-   "app_version": "0.8.0",
+   "commit": "e1cacc183baa0b1204099218d8115c78f8b6ac97",
+   "source_base": "https://github.com/openai/openai-agents-python/blob/e1cacc183baa0b1204099218d8115c78f8b6ac97/examples/handoffs",
+   "scan_date": "2027-01-01T01:23:41.047Z",
+   "scan_duration_ms": 4700,
+   "engine_version": "0.11.4",
+   "app_version": "0.8.1",
    "report": {
     "report_version": "4",
     "project": {
@@ -5695,6 +5834,16 @@
     "actions": 6,
     "that_matter": 0,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-31T05:14:37.001Z",
+    "by": "us",
+    "finished": true,
+    "commit": "2f244af56b428f6252d44d8fd076a3a64b3583ec",
+    "engine_version": "0.11.3",
+    "actions": 4,
+    "that_matter": 0,
+    "recognised": 0
    }
   ]
  },
@@ -5709,12 +5858,12 @@
    "repo_name": "openai-agents-python (main: examples/financial_research_agent)",
    "branch": "main",
    "subdir": "examples/financial_research_agent",
-   "commit": "2f244af56b428f6252d44d8fd076a3a64b3583ec",
-   "source_base": "https://github.com/openai/openai-agents-python/blob/2f244af56b428f6252d44d8fd076a3a64b3583ec/examples/financial_research_agent",
-   "scan_date": "2026-12-31T05:14:41.807Z",
-   "scan_duration_ms": 4803,
-   "engine_version": "0.11.3",
-   "app_version": "0.8.0",
+   "commit": "e1cacc183baa0b1204099218d8115c78f8b6ac97",
+   "source_base": "https://github.com/openai/openai-agents-python/blob/e1cacc183baa0b1204099218d8115c78f8b6ac97/examples/financial_research_agent",
+   "scan_date": "2027-01-01T01:23:45.789Z",
+   "scan_duration_ms": 4739,
+   "engine_version": "0.11.4",
+   "app_version": "0.8.1",
    "report": {
     "report_version": "4",
     "project": {
@@ -5921,6 +6070,16 @@
     "actions": 1,
     "that_matter": 0,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-31T05:14:41.807Z",
+    "by": "us",
+    "finished": true,
+    "commit": "2f244af56b428f6252d44d8fd076a3a64b3583ec",
+    "engine_version": "0.11.3",
+    "actions": 1,
+    "that_matter": 0,
+    "recognised": 0
    }
   ]
  },
@@ -5935,12 +6094,12 @@
    "repo_name": "openai-agents-python (main: examples/research_bot)",
    "branch": "main",
    "subdir": "examples/research_bot",
-   "commit": "2f244af56b428f6252d44d8fd076a3a64b3583ec",
-   "source_base": "https://github.com/openai/openai-agents-python/blob/2f244af56b428f6252d44d8fd076a3a64b3583ec/examples/research_bot",
-   "scan_date": "2026-12-31T05:14:46.235Z",
-   "scan_duration_ms": 4425,
-   "engine_version": "0.11.3",
-   "app_version": "0.8.0",
+   "commit": "e1cacc183baa0b1204099218d8115c78f8b6ac97",
+   "source_base": "https://github.com/openai/openai-agents-python/blob/e1cacc183baa0b1204099218d8115c78f8b6ac97/examples/research_bot",
+   "scan_date": "2027-01-01T01:23:50.471Z",
+   "scan_duration_ms": 4679,
+   "engine_version": "0.11.4",
+   "app_version": "0.8.1",
    "report": {
     "report_version": "4",
     "project": {
@@ -6131,6 +6290,16 @@
     "actions": 1,
     "that_matter": 0,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-31T05:14:46.235Z",
+    "by": "us",
+    "finished": true,
+    "commit": "2f244af56b428f6252d44d8fd076a3a64b3583ec",
+    "engine_version": "0.11.3",
+    "actions": 1,
+    "that_matter": 0,
+    "recognised": 0
    }
   ]
  },
@@ -6147,10 +6316,10 @@
    "subdir": "crews/stock_analysis",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/crews/stock_analysis",
-   "scan_date": "2026-12-31T05:14:49.696Z",
-   "scan_duration_ms": 3458,
-   "engine_version": "0.11.3",
-   "app_version": "0.8.0",
+   "scan_date": "2027-01-01T01:23:54.260Z",
+   "scan_duration_ms": 3785,
+   "engine_version": "0.11.4",
+   "app_version": "0.8.1",
    "report": {
     "report_version": "4",
     "project": {
@@ -6374,6 +6543,16 @@
     "actions": 5,
     "that_matter": 0,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-31T05:14:49.696Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.11.3",
+    "actions": 5,
+    "that_matter": 0,
+    "recognised": 0
    }
   ]
  },
@@ -6390,10 +6569,10 @@
    "subdir": "crews/trip_planner",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/crews/trip_planner",
-   "scan_date": "2026-12-31T05:14:52.889Z",
-   "scan_duration_ms": 3190,
-   "engine_version": "0.11.3",
-   "app_version": "0.8.0",
+   "scan_date": "2027-01-01T01:23:57.731Z",
+   "scan_duration_ms": 3468,
+   "engine_version": "0.11.4",
+   "app_version": "0.8.1",
    "report": {
     "report_version": "4",
     "project": {
@@ -6586,6 +6765,16 @@
     "actions": 3,
     "that_matter": 0,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-31T05:14:52.889Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.11.3",
+    "actions": 3,
+    "that_matter": 0,
+    "recognised": 0
    }
   ]
  },
@@ -6602,10 +6791,10 @@
    "subdir": "crews/instagram_post",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/crews/instagram_post",
-   "scan_date": "2026-12-31T05:14:55.853Z",
-   "scan_duration_ms": 2961,
-   "engine_version": "0.11.3",
-   "app_version": "0.8.0",
+   "scan_date": "2027-01-01T01:24:01.199Z",
+   "scan_duration_ms": 3465,
+   "engine_version": "0.11.4",
+   "app_version": "0.8.1",
    "report": {
     "report_version": "4",
     "project": {
@@ -6806,6 +6995,16 @@
     "actions": 3,
     "that_matter": 0,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-31T05:14:55.853Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.11.3",
+    "actions": 3,
+    "that_matter": 0,
+    "recognised": 0
    }
   ]
  },
@@ -6822,10 +7021,10 @@
    "subdir": "crews/recruitment",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/crews/recruitment",
-   "scan_date": "2026-12-31T05:14:59.701Z",
-   "scan_duration_ms": 3847,
-   "engine_version": "0.11.3",
-   "app_version": "0.8.0",
+   "scan_date": "2027-01-01T01:24:04.880Z",
+   "scan_duration_ms": 3678,
+   "engine_version": "0.11.4",
+   "app_version": "0.8.1",
    "report": {
     "report_version": "4",
     "project": {
@@ -7007,6 +7206,16 @@
     "actions": 3,
     "that_matter": 0,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-31T05:14:59.701Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.11.3",
+    "actions": 3,
+    "that_matter": 0,
+    "recognised": 0
    }
   ]
  },
@@ -7021,10 +7230,10 @@
    "repo_name": "local-deep-researcher",
    "commit": "96555649619b9c482442f2cba043312bd7692507",
    "source_base": "https://github.com/langchain-ai/local-deep-researcher/blob/96555649619b9c482442f2cba043312bd7692507",
-   "scan_date": "2026-12-31T05:15:02.131Z",
-   "scan_duration_ms": 2427,
-   "engine_version": "0.11.3",
-   "app_version": "0.8.0",
+   "scan_date": "2027-01-01T01:24:07.169Z",
+   "scan_duration_ms": 2286,
+   "engine_version": "0.11.4",
+   "app_version": "0.8.1",
    "report": {
     "report_version": "4",
     "project": {
@@ -7266,6 +7475,16 @@
     "actions": 5,
     "that_matter": 0,
     "recognised": 0
+   },
+   {
+    "date": "2026-12-31T05:15:02.131Z",
+    "by": "us",
+    "finished": true,
+    "commit": "96555649619b9c482442f2cba043312bd7692507",
+    "engine_version": "0.11.3",
+    "actions": 5,
+    "that_matter": 0,
+    "recognised": 0
    }
   ]
  },
@@ -7280,10 +7499,10 @@
    "repo_name": "data-enrichment",
    "commit": "6d2c82f4901fb2c4d24d8bf1a7387884733cb01f",
    "source_base": "https://github.com/langchain-ai/data-enrichment/blob/6d2c82f4901fb2c4d24d8bf1a7387884733cb01f",
-   "scan_date": "2026-12-31T05:15:05.013Z",
-   "scan_duration_ms": 2880,
-   "engine_version": "0.11.3",
-   "app_version": "0.8.0",
+   "scan_date": "2027-01-01T01:24:10.067Z",
+   "scan_duration_ms": 2896,
+   "engine_version": "0.11.4",
+   "app_version": "0.8.1",
    "report": {
     "report_version": "4",
     "project": {
@@ -7501,6 +7720,16 @@
     "finished": true,
     "commit": "3adf240043190e3d57305414fa780b3193d7f569",
     "engine_version": "0.9.2",
+    "actions": 4,
+    "that_matter": 0,
+    "recognised": 0
+   },
+   {
+    "date": "2026-12-31T05:15:05.013Z",
+    "by": "us",
+    "finished": true,
+    "commit": "6d2c82f4901fb2c4d24d8bf1a7387884733cb01f",
+    "engine_version": "0.11.3",
     "actions": 4,
     "that_matter": 0,
     "recognised": 0

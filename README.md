@@ -32,7 +32,7 @@ You don't need VSL to run a scan. Adding checks is a separate step: each link in
 | Framework | Free Scan | Add checks with |
 |---|---|---|
 | LangGraph | Python, TypeScript | [Python](https://github.com/supersemantics/VSL-Langgraph), [TypeScript](https://github.com/supersemantics/VSL-Langgraphjs) |
-| LangChain | Python, TypeScript | [Python](https://github.com/supersemantics/VSL-LangChain) |
+| LangChain | Python, TypeScript | [Python](https://github.com/supersemantics/VSL-LangChain), [TypeScript](https://github.com/supersemantics/VSL-LangChainjs) |
 | OpenAI Agents SDK | Python | [Python](https://github.com/supersemantics/vsl-openai-agents) |
 | CrewAI | Python | [Python](https://github.com/supersemantics/vsl-crewai) |
 | Google ADK | Python | [Python](https://github.com/supersemantics/vsl-google-adk) |
@@ -72,7 +72,7 @@ Questions? [hello@supersemantics.org](mailto:hello@supersemantics.org)
 You need Node.js 22, Python 3.10 or later, and git.
 
 ```bash
-pip install "x-verba>=0.11.3"
+pip install "x-verba>=0.11.4"
 
 # Terminal 1: the API, on http://localhost:3001
 cd api
