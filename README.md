@@ -36,7 +36,7 @@ You don't need VSL to run a scan. Adding checks is a separate step: each link in
 | OpenAI Agents SDK | Python | [Python](https://github.com/supersemantics/vsl-openai-agents) |
 | CrewAI | Python | [Python](https://github.com/supersemantics/vsl-crewai) |
 | Google ADK | Python | [Python](https://github.com/supersemantics/vsl-google-adk) |
-| Microsoft Agent Framework | Not yet | [Python](https://github.com/supersemantics/VSL-Microsoft-agent-framework), [.NET](https://github.com/supersemantics/VSL-Microsoft-agent-framework.NET) |
+| Microsoft Agent Framework | Python | [Python](https://github.com/supersemantics/VSL-Microsoft-agent-framework), [.NET](https://github.com/supersemantics/VSL-Microsoft-agent-framework.NET) |
 | Microsoft Agent Governance Toolkit | Not yet | [Python](https://github.com/supersemantics/VSL-agent-governance-toolkit) |
 | AWS Strands | Not yet | [Python](https://github.com/supersemantics/vsl-strands), [TypeScript](https://github.com/supersemantics/vsl-strandsjs) |
 | AWS Bedrock AgentCore | Not yet | [Python](https://github.com/supersemantics/vsl-agentcore), [TypeScript](https://github.com/supersemantics/vsl-agentcorejs) |
@@ -72,7 +72,7 @@ Questions? [hello@supersemantics.org](mailto:hello@supersemantics.org)
 You need Node.js 22, Python 3.10 or later, and git.
 
 ```bash
-pip install "x-verba>=0.11.4"
+pip install "x-verba>=0.12.1"
 
 # Terminal 1: the API, on http://localhost:3001
 cd api
