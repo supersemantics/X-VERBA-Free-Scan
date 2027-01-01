@@ -10,12 +10,12 @@
    "repo_name": "openai-agents-python (main: examples/customer_service)",
    "branch": "main",
    "subdir": "examples/customer_service",
-   "commit": "e1cacc183baa0b1204099218d8115c78f8b6ac97",
-   "source_base": "https://github.com/openai/openai-agents-python/blob/e1cacc183baa0b1204099218d8115c78f8b6ac97/examples/customer_service",
-   "scan_date": "2027-01-01T01:22:54.927Z",
-   "scan_duration_ms": 4989,
-   "engine_version": "0.11.4",
-   "app_version": "0.8.1",
+   "commit": "1f447a8bb80038fcd9e7db494eb5b86b84a4d34b",
+   "source_base": "https://github.com/openai/openai-agents-python/blob/1f447a8bb80038fcd9e7db494eb5b86b84a4d34b/examples/customer_service",
+   "scan_date": "2027-01-01T07:10:37.051Z",
+   "scan_duration_ms": 4416,
+   "engine_version": "0.12.1",
+   "app_version": "0.9.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -275,6 +275,16 @@
     "actions": 6,
     "that_matter": 1,
     "recognised": 0
+   },
+   {
+    "date": "2027-01-01T01:22:54.927Z",
+    "by": "us",
+    "finished": true,
+    "commit": "e1cacc183baa0b1204099218d8115c78f8b6ac97",
+    "engine_version": "0.11.4",
+    "actions": 6,
+    "that_matter": 1,
+    "recognised": 0
    }
   ]
  },
@@ -289,10 +299,10 @@
    "repo_name": "openai-cs-agents-demo",
    "commit": "0dc1c8c382e78bad1ac708bbd1ae73505847f9e5",
    "source_base": "https://github.com/openai/openai-cs-agents-demo/blob/0dc1c8c382e78bad1ac708bbd1ae73505847f9e5",
-   "scan_date": "2027-01-01T01:22:57.842Z",
-   "scan_duration_ms": 2904,
-   "engine_version": "0.11.4",
-   "app_version": "0.8.1",
+   "scan_date": "2027-01-01T07:10:39.578Z",
+   "scan_duration_ms": 2515,
+   "engine_version": "0.12.1",
+   "app_version": "0.9.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -823,6 +833,16 @@
     "actions": 28,
     "that_matter": 4,
     "recognised": 3
+   },
+   {
+    "date": "2027-01-01T01:22:57.842Z",
+    "by": "us",
+    "finished": true,
+    "commit": "0dc1c8c382e78bad1ac708bbd1ae73505847f9e5",
+    "engine_version": "0.11.4",
+    "actions": 28,
+    "that_matter": 4,
+    "recognised": 3
    }
   ]
  },
@@ -839,10 +859,10 @@
    "subdir": "crews/landing_page_generator",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/crews/landing_page_generator",
-   "scan_date": "2027-01-01T01:23:01.719Z",
-   "scan_duration_ms": 3873,
-   "engine_version": "0.11.4",
-   "app_version": "0.8.1",
+   "scan_date": "2027-01-01T07:10:42.651Z",
+   "scan_duration_ms": 3070,
+   "engine_version": "0.12.1",
+   "app_version": "0.9.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -1110,6 +1130,16 @@
     "actions": 6,
     "that_matter": 2,
     "recognised": 1
+   },
+   {
+    "date": "2027-01-01T01:23:01.719Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.11.4",
+    "actions": 6,
+    "that_matter": 2,
+    "recognised": 1
    }
   ]
  },
@@ -1124,10 +1154,10 @@
    "repo_name": "VSL-Agent-Gap-Lab",
    "commit": "c5c607b5a84309aa07f8a2a83093ccae0cf5263c",
    "source_base": "https://github.com/supersemantics/VSL-Agent-Gap-Lab/blob/c5c607b5a84309aa07f8a2a83093ccae0cf5263c",
-   "scan_date": "2027-01-01T01:23:04.649Z",
-   "scan_duration_ms": 2922,
-   "engine_version": "0.11.4",
-   "app_version": "0.8.1",
+   "scan_date": "2027-01-01T07:10:45.091Z",
+   "scan_duration_ms": 2436,
+   "engine_version": "0.12.1",
+   "app_version": "0.9.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -1482,6 +1512,16 @@
     "actions": 12,
     "that_matter": 3,
     "recognised": 3
+   },
+   {
+    "date": "2027-01-01T01:23:04.649Z",
+    "by": "us",
+    "finished": true,
+    "commit": "c5c607b5a84309aa07f8a2a83093ccae0cf5263c",
+    "engine_version": "0.11.4",
+    "actions": 12,
+    "that_matter": 3,
+    "recognised": 2
    }
   ]
  },
@@ -1498,10 +1538,10 @@
    "subdir": "contributing/samples/hitl/tool_confirmation",
    "commit": "22d9bd6995aa37098a691673ee372e928aae64a2",
    "source_base": "https://github.com/google/adk-python/blob/22d9bd6995aa37098a691673ee372e928aae64a2/contributing/samples/hitl/tool_confirmation",
-   "scan_date": "2027-01-01T01:23:10.701Z",
-   "scan_duration_ms": 6049,
-   "engine_version": "0.11.4",
-   "app_version": "0.8.1",
+   "scan_date": "2027-01-01T07:10:50.986Z",
+   "scan_duration_ms": 5892,
+   "engine_version": "0.12.1",
+   "app_version": "0.9.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -1514,7 +1554,7 @@
     },
     "overview": {
      "found": "We found at least 2 tools your AI can use",
-     "headline": "Built with Google ADK. We found at least 2 tools your AI can use: 2 need your answer. We saw a pause before some of it, and code that can skip it.",
+     "headline": "Built with Google ADK. We found at least 2 tools your AI can use: 2 need your answer. We saw a pause before some of it, but it may not cover every case.",
      "question": "Do you know when nobody is asked?",
      "ai_models": [],
      "actions": 2,
@@ -1675,8 +1715,288 @@
     "actions": 2,
     "that_matter": 0,
     "recognised": 0
+   },
+   {
+    "date": "2027-01-01T01:23:10.701Z",
+    "by": "us",
+    "finished": true,
+    "commit": "22d9bd6995aa37098a691673ee372e928aae64a2",
+    "engine_version": "0.11.4",
+    "actions": 2,
+    "that_matter": 0,
+    "recognised": 0
    }
   ]
+ },
+ {
+  "slug": "maf-finance-assistant",
+  "title": "Personal finance assistant",
+  "blurb": "Microsoft’s sample. It places practice trades, writes files and runs commands, with pauses for a person. The code it writes itself runs without one.",
+  "repo": "https://github.com/microsoft/agent-framework/tree/main/python/samples/02-agents/harness/build_your_own_claw/claw_step04_production_ready",
+  "result": {
+   "scan_id": "314353db-ef64-4a1b-a364-0ab49b1b3e6a",
+   "repo": "https://github.com/microsoft/agent-framework/tree/main/python/samples/02-agents/harness/build_your_own_claw/claw_step04_production_ready",
+   "repo_name": "agent-framework (main: python/samples/02-agents/harness/build_your_own_claw/claw_step04_production_ready)",
+   "branch": "main",
+   "subdir": "python/samples/02-agents/harness/build_your_own_claw/claw_step04_production_ready",
+   "commit": "ad780750a9ef4f39efcf28c93973100c6359ea79",
+   "source_base": "https://github.com/microsoft/agent-framework/blob/ad780750a9ef4f39efcf28c93973100c6359ea79/python/samples/02-agents/harness/build_your_own_claw/claw_step04_production_ready",
+   "scan_date": "2027-01-01T07:13:10.494Z",
+   "scan_duration_ms": 10442,
+   "engine_version": "0.12.1",
+   "app_version": "0.9.0",
+   "report": {
+    "report_version": "4",
+    "project": {
+     "name": "claw_step04_production_ready",
+     "frameworks": [
+      "Microsoft Agent Framework"
+     ],
+     "language": "Python",
+     "files_read": 7
+    },
+    "overview": {
+     "found": "We found at least 9 tools your AI can use",
+     "headline": "Built with Microsoft Agent Framework. We found at least 9 tools your AI can use: 1 looks like it changes something, 3 run code or commands, 1 hands over to another agent, 2 only read, 2 need your answer. We recognised a check in front of 2 of the 4 that matter. We saw a pause before some of it, but it may not cover every case.",
+     "question": "Do you know when nobody is asked?",
+     "ai_models": [],
+     "actions": 9,
+     "changes_something": 1,
+     "runs_code": 3,
+     "hands_over": 1,
+     "asks_a_person": 0,
+     "only_calls_ai": 0,
+     "only_reads": 2,
+     "you_decide": 2,
+     "that_matter": 4,
+     "that_matter_with_a_check_we_recognised": 2,
+     "pauses_we_could_not_match": false,
+     "ai_calls": 2,
+     "ai_calls_that_decide": 2,
+     "ai_calls_that_only_write": 0,
+     "ai_model_in_words": "Not named in the code",
+     "ai_calls_in_words": "2 AI calls: make decisions"
+    },
+    "findings": {
+     "actions": [
+      {
+       "name": "File access",
+       "plain": "File access",
+       "group": "changes_something",
+       "why": "writes files",
+       "location": "agent.py:398",
+       "check": {
+        "kind": "person_approves",
+        "note": "We saw a pause before this. Can it be skipped?"
+       }
+      },
+      {
+       "name": "Execute code",
+       "plain": "Execute code",
+       "group": "runs_code",
+       "why": "runs code the model writes, in a sandbox",
+       "location": "agent.py:386",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "Skills",
+       "plain": "Skills",
+       "group": "runs_code",
+       "why": "runs the scripts that come with a skill",
+       "location": "agent.py:225",
+       "check": {
+        "kind": "cannot_match",
+        "note": "Newer versions of Microsoft Agent Framework pause for a person before a skill runs a script. Does yours?"
+       }
+      },
+      {
+       "name": "Shell",
+       "plain": "Shell",
+       "group": "runs_code",
+       "why": "runs commands the model writes",
+       "location": "agent.py:398",
+       "check": {
+        "kind": "person_approves",
+        "note": "We saw a pause before this. Can it be skipped?"
+       }
+      },
+      {
+       "name": "transfer_to_ticker_research_agent",
+       "plain": "Hand over to ticker research agent",
+       "group": "hands_over",
+       "why": "we saw nothing that ticker research agent changes",
+       "location": "agent.py:398",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "Web search",
+       "plain": "Web search",
+       "group": "only_reads",
+       "why": "only reads",
+       "location": "agent.py:238",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "get_stock_price",
+       "plain": "Get stock price",
+       "group": "only_reads",
+       "why": "only reads",
+       "location": "agent.py:129",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "FoundryToolbox",
+       "plain": "Foundry toolbox",
+       "group": "you_decide",
+       "why": "a ready-made tool we don't know",
+       "location": "agent.py:203",
+       "check": {
+        "kind": "not_recognised",
+        "note": ""
+       }
+      },
+      {
+       "name": "place_trade",
+       "plain": "Place trade",
+       "group": "you_decide",
+       "why": "its name suggests it changes something, but its own code doesn't show it",
+       "location": "agent.py:156",
+       "check": {
+        "kind": "person_approves",
+        "note": "We saw a pause before this. Can it be skipped?"
+       }
+      }
+     ],
+     "ai_calls": [
+      {
+       "name": "Agent",
+       "plain": "Run ticker research agent",
+       "location": "agent.py:234",
+       "role": "decides",
+       "what": "Decides which tool to use",
+       "models": []
+      },
+      {
+       "name": "Agent",
+       "plain": "Run claw finance assistant",
+       "location": "agent.py:398",
+       "role": "decides",
+       "what": "Decides which tool to use, and which agent takes over",
+       "models": []
+      }
+     ],
+     "vsl": []
+    },
+    "how_to_fix": {
+     "decide_first": [
+      {
+       "question": "Which of these can change something?",
+       "detail": "`FoundryToolbox`, `place_trade`. Each one that can belongs behind a check."
+      },
+      {
+       "question": "When may it hand over?",
+       "detail": "The next agent may be able to do things this one can't."
+      },
+      {
+       "question": "Who steps in when the answer should be no?",
+       "detail": "Name the person or team who decides."
+      },
+      {
+       "question": "Could you explain it next month?",
+       "detail": "Decide where you keep what was allowed, and why."
+      }
+     ],
+     "links": [
+      {
+       "name": "VSL-Core",
+       "url": "https://github.com/supersemantics/VSL-Core",
+       "what": "The rules, gates and records. Free and open source."
+      },
+      {
+       "name": "Add checks to Microsoft Agent Framework",
+       "url": "https://github.com/supersemantics/VSL-Microsoft-agent-framework",
+       "what": "The setup guide for checking an action before your agent takes it."
+      }
+     ],
+     "contact": "hello@supersemantics.org"
+    },
+    "see_vsl_work": {
+     "rule": "$500 or less, and only on the customer's own order.",
+     "vsl_core_version": "0.6.0",
+     "cases": [
+      {
+       "title": "A normal refund",
+       "story": "Maya asks for $120 back on her own order.",
+       "call": {
+        "customer": "maya",
+        "order_id": "A100",
+        "amount": 120
+       },
+       "without_vsl": {
+        "paid": 120
+       },
+       "with_vsl": {
+        "paid": 120,
+        "message": "",
+        "enforcement": "BEFORE_ACTION",
+        "record_intact": true
+       }
+      },
+      {
+       "title": "An extra zero or two",
+       "story": "The AI misreads the amount and asks for $9,000.",
+       "call": {
+        "customer": "maya",
+        "order_id": "A100",
+        "amount": 9000
+       },
+       "without_vsl": {
+        "paid": 9000
+       },
+       "with_vsl": {
+        "paid": 0,
+        "message": "Invariant 'refund-allowed' violated",
+        "enforcement": "BEFORE_ACTION",
+        "record_intact": true
+       }
+      },
+      {
+       "title": "Somebody else's order",
+       "story": "Maya asks, but the AI fills in Sam's order.",
+       "call": {
+        "customer": "maya",
+        "order_id": "B200",
+        "amount": 120
+       },
+       "without_vsl": {
+        "paid": 120
+       },
+       "with_vsl": {
+        "paid": 0,
+        "message": "Invariant 'refund-allowed' violated",
+        "enforcement": "BEFORE_ACTION",
+        "record_intact": true
+       }
+      }
+     ],
+     "link": "https://github.com/supersemantics/VSL-Agent-Gap-Lab"
+    },
+    "limits": "We read the code; we didn't run it, so we can miss things or get one wrong. We show checks we recognised, not whether they are good enough. If we didn't recognise a check, there may still be one: many teams build their own.",
+    "notes": []
+   }
+  }
  },
  {
   "slug": "langchain-social-media",
@@ -1689,10 +2009,10 @@
    "repo_name": "social-media-agent",
    "commit": "c04b0f0d309d07dd40afafd52fd1323771bafe70",
    "source_base": "https://github.com/langchain-ai/social-media-agent/blob/c04b0f0d309d07dd40afafd52fd1323771bafe70",
-   "scan_date": "2027-01-01T01:23:16.789Z",
-   "scan_duration_ms": 6084,
-   "engine_version": "0.11.4",
-   "app_version": "0.8.1",
+   "scan_date": "2027-01-01T07:11:07.541Z",
+   "scan_duration_ms": 5909,
+   "engine_version": "0.12.1",
+   "app_version": "0.9.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -2949,6 +3269,16 @@
     "actions": 68,
     "that_matter": 3,
     "recognised": 1
+   },
+   {
+    "date": "2027-01-01T01:23:16.789Z",
+    "by": "us",
+    "finished": true,
+    "commit": "c04b0f0d309d07dd40afafd52fd1323771bafe70",
+    "engine_version": "0.11.4",
+    "actions": 68,
+    "that_matter": 3,
+    "recognised": 1
    }
   ]
  },
@@ -2963,10 +3293,10 @@
    "repo_name": "executive-ai-assistant",
    "commit": "758db7174223da7864feea7c9f8d1aba12923037",
    "source_base": "https://github.com/langchain-ai/executive-ai-assistant/blob/758db7174223da7864feea7c9f8d1aba12923037",
-   "scan_date": "2027-01-01T01:23:19.352Z",
-   "scan_duration_ms": 2559,
-   "engine_version": "0.11.4",
-   "app_version": "0.8.1",
+   "scan_date": "2027-01-01T07:11:09.942Z",
+   "scan_duration_ms": 2396,
+   "engine_version": "0.12.1",
+   "app_version": "0.9.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -3426,6 +3756,16 @@
     "actions": 19,
     "that_matter": 3,
     "recognised": 2
+   },
+   {
+    "date": "2027-01-01T01:23:19.352Z",
+    "by": "us",
+    "finished": true,
+    "commit": "758db7174223da7864feea7c9f8d1aba12923037",
+    "engine_version": "0.11.4",
+    "actions": 19,
+    "that_matter": 3,
+    "recognised": 2
    }
   ]
  },
@@ -3440,10 +3780,10 @@
    "repo_name": "agents-from-scratch",
    "commit": "20e94486a11e1dd94ddc601d63b0395a275fc592",
    "source_base": "https://github.com/langchain-ai/agents-from-scratch/blob/20e94486a11e1dd94ddc601d63b0395a275fc592",
-   "scan_date": "2027-01-01T01:23:22.932Z",
-   "scan_duration_ms": 3578,
-   "engine_version": "0.11.4",
-   "app_version": "0.8.1",
+   "scan_date": "2027-01-01T07:11:13.702Z",
+   "scan_duration_ms": 3758,
+   "engine_version": "0.12.1",
+   "app_version": "0.9.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -4091,6 +4431,16 @@
     "actions": 31,
     "that_matter": 3,
     "recognised": 0
+   },
+   {
+    "date": "2027-01-01T01:23:22.932Z",
+    "by": "us",
+    "finished": true,
+    "commit": "20e94486a11e1dd94ddc601d63b0395a275fc592",
+    "engine_version": "0.11.4",
+    "actions": 31,
+    "that_matter": 3,
+    "recognised": 0
    }
   ]
  },
@@ -4105,10 +4455,10 @@
    "repo_name": "langgraph-swarm-py",
    "commit": "794fdb2d970ad4ade931b853498182163553d900",
    "source_base": "https://github.com/langchain-ai/langgraph-swarm-py/blob/794fdb2d970ad4ade931b853498182163553d900",
-   "scan_date": "2027-01-01T01:23:25.293Z",
-   "scan_duration_ms": 2356,
-   "engine_version": "0.11.4",
-   "app_version": "0.8.1",
+   "scan_date": "2027-01-01T07:11:15.870Z",
+   "scan_duration_ms": 2164,
+   "engine_version": "0.12.1",
+   "app_version": "0.9.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -4430,6 +4780,16 @@
     "actions": 7,
     "that_matter": 2,
     "recognised": 0
+   },
+   {
+    "date": "2027-01-01T01:23:25.293Z",
+    "by": "us",
+    "finished": true,
+    "commit": "794fdb2d970ad4ade931b853498182163553d900",
+    "engine_version": "0.11.4",
+    "actions": 7,
+    "that_matter": 2,
+    "recognised": 0
    }
   ]
  },
@@ -4444,12 +4804,12 @@
    "repo_name": "openai-agents-python (main: examples/tools)",
    "branch": "main",
    "subdir": "examples/tools",
-   "commit": "e1cacc183baa0b1204099218d8115c78f8b6ac97",
-   "source_base": "https://github.com/openai/openai-agents-python/blob/e1cacc183baa0b1204099218d8115c78f8b6ac97/examples/tools",
-   "scan_date": "2027-01-01T01:23:29.994Z",
-   "scan_duration_ms": 4699,
-   "engine_version": "0.11.4",
-   "app_version": "0.8.1",
+   "commit": "1f447a8bb80038fcd9e7db494eb5b86b84a4d34b",
+   "source_base": "https://github.com/openai/openai-agents-python/blob/1f447a8bb80038fcd9e7db494eb5b86b84a4d34b/examples/tools",
+   "scan_date": "2027-01-01T07:11:20.625Z",
+   "scan_duration_ms": 4753,
+   "engine_version": "0.12.1",
+   "app_version": "0.9.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -5021,6 +5381,16 @@
     "actions": 17,
     "that_matter": 4,
     "recognised": 0
+   },
+   {
+    "date": "2027-01-01T01:23:29.994Z",
+    "by": "us",
+    "finished": true,
+    "commit": "e1cacc183baa0b1204099218d8115c78f8b6ac97",
+    "engine_version": "0.11.4",
+    "actions": 17,
+    "that_matter": 4,
+    "recognised": 0
    }
   ]
  },
@@ -5037,10 +5407,10 @@
    "subdir": "flows/email_auto_responder_flow",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/flows/email_auto_responder_flow",
-   "scan_date": "2027-01-01T01:23:33.128Z",
-   "scan_duration_ms": 3131,
-   "engine_version": "0.11.4",
-   "app_version": "0.8.1",
+   "scan_date": "2027-01-01T07:11:23.852Z",
+   "scan_duration_ms": 3224,
+   "engine_version": "0.12.1",
+   "app_version": "0.9.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -5275,6 +5645,16 @@
     "actions": 4,
     "that_matter": 1,
     "recognised": 0
+   },
+   {
+    "date": "2027-01-01T01:23:33.128Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.11.4",
+    "actions": 4,
+    "that_matter": 1,
+    "recognised": 0
    }
   ]
  },
@@ -5291,10 +5671,10 @@
    "subdir": "integrations/CrewAI-LangGraph",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/integrations/CrewAI-LangGraph",
-   "scan_date": "2027-01-01T01:23:36.344Z",
-   "scan_duration_ms": 3213,
-   "engine_version": "0.11.4",
-   "app_version": "0.8.1",
+   "scan_date": "2027-01-01T07:11:28.066Z",
+   "scan_duration_ms": 4211,
+   "engine_version": "0.12.1",
+   "app_version": "0.9.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -5551,6 +5931,16 @@
     "actions": 6,
     "that_matter": 1,
     "recognised": 0
+   },
+   {
+    "date": "2027-01-01T01:23:36.344Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.11.4",
+    "actions": 6,
+    "that_matter": 1,
+    "recognised": 0
    }
   ]
  },
@@ -5565,12 +5955,12 @@
    "repo_name": "openai-agents-python (main: examples/handoffs)",
    "branch": "main",
    "subdir": "examples/handoffs",
-   "commit": "e1cacc183baa0b1204099218d8115c78f8b6ac97",
-   "source_base": "https://github.com/openai/openai-agents-python/blob/e1cacc183baa0b1204099218d8115c78f8b6ac97/examples/handoffs",
-   "scan_date": "2027-01-01T01:23:41.047Z",
-   "scan_duration_ms": 4700,
-   "engine_version": "0.11.4",
-   "app_version": "0.8.1",
+   "commit": "1f447a8bb80038fcd9e7db494eb5b86b84a4d34b",
+   "source_base": "https://github.com/openai/openai-agents-python/blob/1f447a8bb80038fcd9e7db494eb5b86b84a4d34b/examples/handoffs",
+   "scan_date": "2027-01-01T07:11:32.973Z",
+   "scan_duration_ms": 4904,
+   "engine_version": "0.12.1",
+   "app_version": "0.9.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -5844,6 +6234,16 @@
     "actions": 4,
     "that_matter": 0,
     "recognised": 0
+   },
+   {
+    "date": "2027-01-01T01:23:41.047Z",
+    "by": "us",
+    "finished": true,
+    "commit": "e1cacc183baa0b1204099218d8115c78f8b6ac97",
+    "engine_version": "0.11.4",
+    "actions": 4,
+    "that_matter": 0,
+    "recognised": 0
    }
   ]
  },
@@ -5858,12 +6258,12 @@
    "repo_name": "openai-agents-python (main: examples/financial_research_agent)",
    "branch": "main",
    "subdir": "examples/financial_research_agent",
-   "commit": "e1cacc183baa0b1204099218d8115c78f8b6ac97",
-   "source_base": "https://github.com/openai/openai-agents-python/blob/e1cacc183baa0b1204099218d8115c78f8b6ac97/examples/financial_research_agent",
-   "scan_date": "2027-01-01T01:23:45.789Z",
-   "scan_duration_ms": 4739,
-   "engine_version": "0.11.4",
-   "app_version": "0.8.1",
+   "commit": "1f447a8bb80038fcd9e7db494eb5b86b84a4d34b",
+   "source_base": "https://github.com/openai/openai-agents-python/blob/1f447a8bb80038fcd9e7db494eb5b86b84a4d34b/examples/financial_research_agent",
+   "scan_date": "2027-01-01T07:11:37.558Z",
+   "scan_duration_ms": 4582,
+   "engine_version": "0.12.1",
+   "app_version": "0.9.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -6080,6 +6480,16 @@
     "actions": 1,
     "that_matter": 0,
     "recognised": 0
+   },
+   {
+    "date": "2027-01-01T01:23:45.789Z",
+    "by": "us",
+    "finished": true,
+    "commit": "e1cacc183baa0b1204099218d8115c78f8b6ac97",
+    "engine_version": "0.11.4",
+    "actions": 1,
+    "that_matter": 0,
+    "recognised": 0
    }
   ]
  },
@@ -6094,12 +6504,12 @@
    "repo_name": "openai-agents-python (main: examples/research_bot)",
    "branch": "main",
    "subdir": "examples/research_bot",
-   "commit": "e1cacc183baa0b1204099218d8115c78f8b6ac97",
-   "source_base": "https://github.com/openai/openai-agents-python/blob/e1cacc183baa0b1204099218d8115c78f8b6ac97/examples/research_bot",
-   "scan_date": "2027-01-01T01:23:50.471Z",
-   "scan_duration_ms": 4679,
-   "engine_version": "0.11.4",
-   "app_version": "0.8.1",
+   "commit": "1f447a8bb80038fcd9e7db494eb5b86b84a4d34b",
+   "source_base": "https://github.com/openai/openai-agents-python/blob/1f447a8bb80038fcd9e7db494eb5b86b84a4d34b/examples/research_bot",
+   "scan_date": "2027-01-01T07:11:42.366Z",
+   "scan_duration_ms": 4805,
+   "engine_version": "0.12.1",
+   "app_version": "0.9.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -6300,6 +6710,16 @@
     "actions": 1,
     "that_matter": 0,
     "recognised": 0
+   },
+   {
+    "date": "2027-01-01T01:23:50.471Z",
+    "by": "us",
+    "finished": true,
+    "commit": "e1cacc183baa0b1204099218d8115c78f8b6ac97",
+    "engine_version": "0.11.4",
+    "actions": 1,
+    "that_matter": 0,
+    "recognised": 0
    }
   ]
  },
@@ -6316,10 +6736,10 @@
    "subdir": "crews/stock_analysis",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/crews/stock_analysis",
-   "scan_date": "2027-01-01T01:23:54.260Z",
-   "scan_duration_ms": 3785,
-   "engine_version": "0.11.4",
-   "app_version": "0.8.1",
+   "scan_date": "2027-01-01T07:11:45.463Z",
+   "scan_duration_ms": 3095,
+   "engine_version": "0.12.1",
+   "app_version": "0.9.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -6553,6 +6973,16 @@
     "actions": 5,
     "that_matter": 0,
     "recognised": 0
+   },
+   {
+    "date": "2027-01-01T01:23:54.260Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.11.4",
+    "actions": 5,
+    "that_matter": 0,
+    "recognised": 0
    }
   ]
  },
@@ -6569,10 +6999,10 @@
    "subdir": "crews/trip_planner",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/crews/trip_planner",
-   "scan_date": "2027-01-01T01:23:57.731Z",
-   "scan_duration_ms": 3468,
-   "engine_version": "0.11.4",
-   "app_version": "0.8.1",
+   "scan_date": "2027-01-01T07:11:48.344Z",
+   "scan_duration_ms": 2878,
+   "engine_version": "0.12.1",
+   "app_version": "0.9.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -6775,6 +7205,16 @@
     "actions": 3,
     "that_matter": 0,
     "recognised": 0
+   },
+   {
+    "date": "2027-01-01T01:23:57.731Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.11.4",
+    "actions": 3,
+    "that_matter": 0,
+    "recognised": 0
    }
   ]
  },
@@ -6791,10 +7231,10 @@
    "subdir": "crews/instagram_post",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/crews/instagram_post",
-   "scan_date": "2027-01-01T01:24:01.199Z",
-   "scan_duration_ms": 3465,
-   "engine_version": "0.11.4",
-   "app_version": "0.8.1",
+   "scan_date": "2027-01-01T07:11:51.700Z",
+   "scan_duration_ms": 3355,
+   "engine_version": "0.12.1",
+   "app_version": "0.9.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -7005,6 +7445,16 @@
     "actions": 3,
     "that_matter": 0,
     "recognised": 0
+   },
+   {
+    "date": "2027-01-01T01:24:01.199Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.11.4",
+    "actions": 3,
+    "that_matter": 0,
+    "recognised": 0
    }
   ]
  },
@@ -7021,10 +7471,10 @@
    "subdir": "crews/recruitment",
    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
    "source_base": "https://github.com/crewAIInc/crewAI-examples/blob/da94a91e691e1cf5b3151416bb15b5b62729bea8/crews/recruitment",
-   "scan_date": "2027-01-01T01:24:04.880Z",
-   "scan_duration_ms": 3678,
-   "engine_version": "0.11.4",
-   "app_version": "0.8.1",
+   "scan_date": "2027-01-01T07:11:54.902Z",
+   "scan_duration_ms": 3198,
+   "engine_version": "0.12.1",
+   "app_version": "0.9.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -7216,6 +7666,16 @@
     "actions": 3,
     "that_matter": 0,
     "recognised": 0
+   },
+   {
+    "date": "2027-01-01T01:24:04.880Z",
+    "by": "us",
+    "finished": true,
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "engine_version": "0.11.4",
+    "actions": 3,
+    "that_matter": 0,
+    "recognised": 0
    }
   ]
  },
@@ -7230,10 +7690,10 @@
    "repo_name": "local-deep-researcher",
    "commit": "96555649619b9c482442f2cba043312bd7692507",
    "source_base": "https://github.com/langchain-ai/local-deep-researcher/blob/96555649619b9c482442f2cba043312bd7692507",
-   "scan_date": "2027-01-01T01:24:07.169Z",
-   "scan_duration_ms": 2286,
-   "engine_version": "0.11.4",
-   "app_version": "0.8.1",
+   "scan_date": "2027-01-01T07:11:57.000Z",
+   "scan_duration_ms": 2095,
+   "engine_version": "0.12.1",
+   "app_version": "0.9.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -7485,6 +7945,16 @@
     "actions": 5,
     "that_matter": 0,
     "recognised": 0
+   },
+   {
+    "date": "2027-01-01T01:24:07.169Z",
+    "by": "us",
+    "finished": true,
+    "commit": "96555649619b9c482442f2cba043312bd7692507",
+    "engine_version": "0.11.4",
+    "actions": 5,
+    "that_matter": 0,
+    "recognised": 0
    }
   ]
  },
@@ -7499,10 +7969,10 @@
    "repo_name": "data-enrichment",
    "commit": "6d2c82f4901fb2c4d24d8bf1a7387884733cb01f",
    "source_base": "https://github.com/langchain-ai/data-enrichment/blob/6d2c82f4901fb2c4d24d8bf1a7387884733cb01f",
-   "scan_date": "2027-01-01T01:24:10.067Z",
-   "scan_duration_ms": 2896,
-   "engine_version": "0.11.4",
-   "app_version": "0.8.1",
+   "scan_date": "2027-01-01T07:11:59.560Z",
+   "scan_duration_ms": 2558,
+   "engine_version": "0.12.1",
+   "app_version": "0.9.0",
    "report": {
     "report_version": "4",
     "project": {
@@ -7730,6 +8200,16 @@
     "finished": true,
     "commit": "6d2c82f4901fb2c4d24d8bf1a7387884733cb01f",
     "engine_version": "0.11.3",
+    "actions": 4,
+    "that_matter": 0,
+    "recognised": 0
+   },
+   {
+    "date": "2027-01-01T01:24:10.067Z",
+    "by": "us",
+    "finished": true,
+    "commit": "6d2c82f4901fb2c4d24d8bf1a7387884733cb01f",
+    "engine_version": "0.11.4",
     "actions": 4,
     "that_matter": 0,
     "recognised": 0

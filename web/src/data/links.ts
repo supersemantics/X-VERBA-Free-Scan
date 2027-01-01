@@ -25,11 +25,11 @@ export const READS_TODAY = [
   framework('OpenAI Agents SDK', { Python: 'vsl-openai-agents' }, ['Python']),
   framework('CrewAI', { Python: 'vsl-crewai' }, ['Python']),
   framework('Google ADK', { Python: 'vsl-google-adk' }, ['Python']),
+  framework('Microsoft Agent Framework', { Python: 'VSL-Microsoft-agent-framework', '.NET': 'VSL-Microsoft-agent-framework.NET' }, ['Python']),
 ];
 
 /** VSL works with these, but the scanner can't read them yet. Except for ROS 2, the CLI's report names them too, in the same words. */
 export const NOT_READ_YET = [
-  framework('Microsoft Agent Framework', { Python: 'VSL-Microsoft-agent-framework', '.NET': 'VSL-Microsoft-agent-framework.NET' }),
   framework('Microsoft Agent Governance Toolkit', { Python: 'VSL-agent-governance-toolkit' }),
   framework('AWS Strands', { Python: 'vsl-strands', TypeScript: 'vsl-strandsjs' }),
   framework('AWS Bedrock AgentCore', { Python: 'vsl-agentcore', TypeScript: 'vsl-agentcorejs' }),

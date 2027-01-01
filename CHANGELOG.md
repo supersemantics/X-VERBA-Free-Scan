@@ -2,6 +2,16 @@
 
 All notable changes to X-VERBA Free Scan. Versions follow [semantic versioning](https://semver.org/); the API and web packages share one version.
 
+## 0.9.0: reads Microsoft Agent Framework
+
+**Engine:** x-verba 0.12.1 (was 0.11.4).
+
+- **Reads Microsoft Agent Framework** agents written in Python: their tools, the agents they hand over to, and the checks in front of them. Agents in C# can't be scanned yet.
+- **The New scan and Frameworks pages** list it as ready to scan.
+- **"Add your first check" is written for Microsoft Agent Framework** too, and links its setup guide.
+- **New example report:** Microsoft's personal finance assistant. That makes 22.
+- **The other 21 were scanned again.** They found the same actions and checks. One headline is clearer: when a pause may not cover every case, it says so.
+
 ## 0.8.1: LangChain in TypeScript gets its own first check
 
 **Engine:** x-verba 0.11.4 (was 0.11.3).
